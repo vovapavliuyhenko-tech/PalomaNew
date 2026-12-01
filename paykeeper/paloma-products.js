@@ -5766,7 +5766,6 @@ window.PALOMA_PRODUCTS = [
     "slug": "xrizantema-bigudi-mama",
     "name": "Хризантема бигуди",
     "categories": [
-      "mothersday",
       "mono"
     ],
     "composition": "Хризантема бигуди",
@@ -5805,7 +5804,6 @@ window.PALOMA_PRODUCTS = [
     "slug": "golubaya-gortenziya-buket",
     "name": "Букет из голубых гортензий",
     "categories": [
-      "mothersday",
       "mono"
     ],
     "composition": "Гортензия",
@@ -5844,7 +5842,6 @@ window.PALOMA_PRODUCTS = [
     "slug": "rozovaya-xrizantema",
     "name": "Хризантема розовая",
     "categories": [
-      "mothersday",
       "mono"
     ],
     "composition": "Хризантема розовая",
@@ -5881,13 +5878,12 @@ window.PALOMA_PRODUCTS = [
     "badge": "Новинка",
     "id": "p1793200000004",
     "slug": "avtorskiy-den-materi",
-    "name": "Авторский ко Дню матери",
+    "name": "Авторский букет с туберозой",
     "categories": [
-      "mothersday",
       "authors"
     ],
     "composition": "Пионовидная роза, хризантема, антуриум, львиный зев, тубероза, орнитогалум, голландская гортензия, шафердия",
-    "desc": "Авторский букет ко Дню матери: пионовидная роза, хризантема, антуриум, львиный зев, тубероза, орнитогалум, голландская гортензия и шафердия. Собирает флорист в единственном экземпляре — точный состав и итоговую стоимость согласует менеджер.",
+    "desc": "Авторский букет: пионовидная роза, хризантема, антуриум, львиный зев, тубероза, орнитогалум, голландская гортензия и шафердия. Собирает флорист в единственном экземпляре — точный состав и итоговую стоимость согласует менеджер.",
     "image": "images/paloma/catalog/mday-avtorskiy-1.jpg",
     "price": 10940,
     "priceFrom": true,

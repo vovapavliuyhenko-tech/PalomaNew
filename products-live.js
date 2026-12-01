@@ -79,6 +79,14 @@
 
   function pinCategories(list) {
     return list.filter(function (p) { return !(p && HIDDEN_IDS[p.id]); }).map(function (p) {
+      if (p && Array.isArray(p.categories) && p.categories.includes("mothersday")) {
+        p = Object.assign({}, p, { categories: p.categories.filter(function (c) { return c !== "mothersday"; }) });
+      }
+      if (p && p.id === "p1793200000004") {
+        p = Object.assign({}, p);
+        if (p.name === "Авторский ко Дню матери") p.name = "Авторский букет с туберозой";
+        if (p.desc) p.desc = p.desc.replace("Авторский букет ко Дню матери:", "Авторский букет:");
+      }
       var extra = p && PINNED_CATEGORIES[p.id];
       var over = p && PRODUCT_OVERRIDES[p.id];
       if (!extra && !over) return p;

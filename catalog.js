@@ -571,14 +571,7 @@
     const qp = new URLSearchParams(window.location.search);
     /* /katalog/<раздел>/ — статическая SEO-страница раздела: <html data-cat> */
     let cat = qp.get("cat") || document.documentElement.dataset.cat || "";
-    /* Без параметров каталог открывается на «День матери» — праздничная
-       подборка важнее общего списка. Когда категория опустеет (праздник
-       прошёл, товары убрали) — молча откатываемся на «Все». */
-    if (!cat) {
-      cat = window.PALOMA_CATALOG.getByCategory("mothersday").length
-        ? "mothersday"
-        : "all";
-    }
+    if (!cat || cat === "mothersday") cat = "all";
     const resolved = window.PALOMA_CATALOG.resolveFilter(cat);
 
     const targetBtn =
