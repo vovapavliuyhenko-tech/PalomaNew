@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-01 10:22">
+<yml_catalog date="2026-12-04 13:20">
   <shop>
     <name>PALOMA</name>
     <company>PALOMA — студия цветов и кофе, Новороссийск</company>
@@ -2330,6 +2330,214 @@
         <name>Подвес «Ветка из кристаллов» зелёного оттенка</name>
         <vendor>PALOMA</vendor>
         <description>Подвес в форме ветви с кристаллами — изящное акцентное украшение. Множество граней идеальных капель, выполненных из акрилового стекла, создали безупречную игру света. Изделие лёгкое, поэтому варианты его использования безграничны.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny28" available="true">
+        <url>https://paloma.website/buket/ny-vetka-kristally-bezh/</url>
+        <price>420</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-vetka-kristally-bezh.jpg</picture>
+        <name>Подвес «Ветка из кристаллов», бежевый</name>
+        <vendor>PALOMA</vendor>
+        <description>Лёгкая ветка с гранёными каплями из акрилового стекла.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny29" available="true">
+        <url>https://paloma.website/buket/ny-karlsbach-serebristo-zeleny/</url>
+        <price>1000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-karlsbach-serebristo-zeleny.jpg</picture>
+        <name>Подвес Karlsbach, серебристо-зелёный</name>
+        <vendor>PALOMA</vendor>
+        <description>Подвес Karlsbach, серебристо-зелёный.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny30" available="true">
+        <url>https://paloma.website/buket/ny-karlsbach-zolotaya-sosulka/</url>
+        <price>1200</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-karlsbach-zolotaya-sosulka.jpg</picture>
+        <name>Золотистый подвес Karlsbach с каплей</name>
+        <vendor>PALOMA</vendor>
+        <description>Золотистый подвес Karlsbach с каплей.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny31" available="true">
+        <url>https://paloma.website/buket/ny-karlsbach-biryuzovy/</url>
+        <price>1180</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-karlsbach-biryuzovy.jpg</picture>
+        <name>Бирюзовый фигурный подвес Karlsbach</name>
+        <vendor>PALOMA</vendor>
+        <description>Бирюзовый фигурный подвес Karlsbach.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny32" available="true">
+        <url>https://paloma.website/buket/ny-karlsbach-konus/</url>
+        <price>1500</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-karlsbach-konus.jpg</picture>
+        <name>Бело-голубой конус Karlsbach</name>
+        <vendor>PALOMA</vendor>
+        <description>Полосатый подвес в цирковой стилистике.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny33" available="true">
+        <url>https://paloma.website/buket/ny-karlsbach-tsirk/</url>
+        <price>1700</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-karlsbach-tsirk.jpg</picture>
+        <name>Бело-голубой фигурный подвес Karlsbach</name>
+        <vendor>PALOMA</vendor>
+        <description>Полосатое ёлочное украшение в цирковой стилистике.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny34" available="true">
+        <url>https://paloma.website/buket/ny-karlsbach-konfeta/</url>
+        <price>1200</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-karlsbach-konfeta.jpg</picture>
+        <name>Синяя глянцевая конфета Karlsbach, 6×15 см</name>
+        <vendor>PALOMA</vendor>
+        <description>Синяя глянцевая конфета Karlsbach, 6×15 см.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny35" available="true">
+        <url>https://paloma.website/buket/ny-serdtse-zoloto/</url>
+        <price>1400</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-serdtse-zoloto.jpg</picture>
+        <name>Золотое металлическое сердце, 22 см</name>
+        <vendor>PALOMA</vendor>
+        <description>Золотое металлическое сердце, 22 см.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny36" available="true">
+        <url>https://paloma.website/buket/ny-shar-kristally-shnur/</url>
+        <price>2600</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-shar-kristally-shnur.jpg</picture>
+        <name>Шар с кристаллами и плетёным шнуром, 10 см</name>
+        <vendor>PALOMA</vendor>
+        <description>Шар с кристаллами и плетёным шнуром, 10 см.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny37" available="true">
+        <url>https://paloma.website/buket/ny-shar-paetki-shampan/</url>
+        <price>800</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-shar-paetki-shampan.jpg</picture>
+        <name>Шар с пайетками «Шампань», 10 см</name>
+        <vendor>PALOMA</vendor>
+        <description>Лёгкий шар из пенопласта с разноцветными блестящими пайетками.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny38" available="true">
+        <url>https://paloma.website/buket/ny-flok-bezh-lukovitsa/</url>
+        <price>370</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-flok-bezh-lukovitsa.jpg</picture>
+        <name>Бежевое украшение «Флок», луковица</name>
+        <vendor>PALOMA</vendor>
+        <description>Бежевое украшение «Флок», луковица.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny39" available="true">
+        <url>https://paloma.website/buket/ny-flok-bezh-polosy/</url>
+        <price>370</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-flok-bezh-polosy.jpg</picture>
+        <name>Бежевое украшение «Флок», полосы</name>
+        <vendor>PALOMA</vendor>
+        <description>Бежевое украшение «Флок», полосы.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny40" available="true">
+        <url>https://paloma.website/buket/ny-flok-bezh-romby/</url>
+        <price>370</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-flok-bezh-romby.jpg</picture>
+        <name>Бежевое украшение «Флок», ромбы</name>
+        <vendor>PALOMA</vendor>
+        <description>Бежевое украшение «Флок», ромбы.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny41" available="true">
+        <url>https://paloma.website/buket/ny-flok-bezh-shar/</url>
+        <price>370</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-flok-bezh-shar.jpg</picture>
+        <name>Бежевое украшение «Флок», гладкий шар</name>
+        <vendor>PALOMA</vendor>
+        <description>Бежевое украшение «Флок», гладкий шар.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny42" available="true">
+        <url>https://paloma.website/buket/ny-rakushka-zhemchug/</url>
+        <price>1500</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-rakushka-zhemchug.jpg</picture>
+        <name>Подвес «Ракушка» с жемчужинами, 9×10 см</name>
+        <vendor>PALOMA</vendor>
+        <description>Стеклянная ракушка оттенка белого шампанского с выкладкой из жемчужин.</description>
+        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
+        <delivery>true</delivery>
+        <pickup>true</pickup>
+      </offer>
+      <offer id="ny43" available="true">
+        <url>https://paloma.website/buket/ny-serdtse-serebro/</url>
+        <price>580</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>10</categoryId>
+        <picture>https://paloma.website/images/paloma/catalog/ny-serdtse-serebro.jpg</picture>
+        <name>Серебряное металлическое сердце, 13 см</name>
+        <vendor>PALOMA</vendor>
+        <description>Серебряное металлическое сердце, 13 см.</description>
         <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
         <delivery>true</delivery>
         <pickup>true</pickup>

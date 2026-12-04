@@ -1,4 +1,4 @@
-/* PALOMA — запасная копия каталога: снимок базы на 2026-12-01 (tools/build-seo.mjs при публикации).
+/* PALOMA — запасная копия каталога: снимок базы на 2026-12-04 (tools/build-seo.mjs при публикации).
    Сайт берёт каталог из базы (products-live.js); эта копия видна, только если сервер не ответил. */
 window.PALOMA_PRODUCTS = [
   {
@@ -6804,5 +6804,357 @@ window.PALOMA_PRODUCTS = [
       "newyear"
     ],
     "composition": "Акриловое стекло"
+  },
+  {
+    "id": "ny28",
+    "slug": "ny-vetka-kristally-bezh",
+    "name": "Подвес «Ветка из кристаллов», бежевый",
+    "desc": "Лёгкая ветка с гранёными каплями из акрилового стекла.",
+    "price": 420,
+    "image": "images/paloma/catalog/ny-vetka-kristally-bezh.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny29",
+    "slug": "ny-karlsbach-serebristo-zeleny",
+    "name": "Подвес Karlsbach, серебристо-зелёный",
+    "desc": "Подвес Karlsbach, серебристо-зелёный.",
+    "price": 1000,
+    "image": "images/paloma/catalog/ny-karlsbach-serebristo-zeleny.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny30",
+    "slug": "ny-karlsbach-zolotaya-sosulka",
+    "name": "Золотистый подвес Karlsbach с каплей",
+    "desc": "Золотистый подвес Karlsbach с каплей.",
+    "price": 1200,
+    "image": "images/paloma/catalog/ny-karlsbach-zolotaya-sosulka.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny31",
+    "slug": "ny-karlsbach-biryuzovy",
+    "name": "Бирюзовый фигурный подвес Karlsbach",
+    "desc": "Бирюзовый фигурный подвес Karlsbach.",
+    "price": 1180,
+    "image": "images/paloma/catalog/ny-karlsbach-biryuzovy.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny32",
+    "slug": "ny-karlsbach-konus",
+    "name": "Бело-голубой конус Karlsbach",
+    "desc": "Полосатый подвес в цирковой стилистике.",
+    "price": 1500,
+    "image": "images/paloma/catalog/ny-karlsbach-konus.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny33",
+    "slug": "ny-karlsbach-tsirk",
+    "name": "Бело-голубой фигурный подвес Karlsbach",
+    "desc": "Полосатое ёлочное украшение в цирковой стилистике.",
+    "price": 1700,
+    "image": "images/paloma/catalog/ny-karlsbach-tsirk.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny34",
+    "slug": "ny-karlsbach-konfeta",
+    "name": "Синяя глянцевая конфета Karlsbach, 6×15 см",
+    "desc": "Синяя глянцевая конфета Karlsbach, 6×15 см.",
+    "price": 1200,
+    "image": "images/paloma/catalog/ny-karlsbach-konfeta.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny35",
+    "slug": "ny-serdtse-zoloto",
+    "name": "Золотое металлическое сердце, 22 см",
+    "desc": "Золотое металлическое сердце, 22 см.",
+    "price": 1400,
+    "image": "images/paloma/catalog/ny-serdtse-zoloto.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny36",
+    "slug": "ny-shar-kristally-shnur",
+    "name": "Шар с кристаллами и плетёным шнуром, 10 см",
+    "desc": "Шар с кристаллами и плетёным шнуром, 10 см.",
+    "price": 2600,
+    "image": "images/paloma/catalog/ny-shar-kristally-shnur.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny37",
+    "slug": "ny-shar-paetki-shampan",
+    "name": "Шар с пайетками «Шампань», 10 см",
+    "desc": "Лёгкий шар из пенопласта с разноцветными блестящими пайетками.",
+    "price": 800,
+    "image": "images/paloma/catalog/ny-shar-paetki-shampan.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny38",
+    "slug": "ny-flok-bezh-lukovitsa",
+    "name": "Бежевое украшение «Флок», луковица",
+    "desc": "Бежевое украшение «Флок», луковица.",
+    "price": 370,
+    "image": "images/paloma/catalog/ny-flok-bezh-lukovitsa.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny39",
+    "slug": "ny-flok-bezh-polosy",
+    "name": "Бежевое украшение «Флок», полосы",
+    "desc": "Бежевое украшение «Флок», полосы.",
+    "price": 370,
+    "image": "images/paloma/catalog/ny-flok-bezh-polosy.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny40",
+    "slug": "ny-flok-bezh-romby",
+    "name": "Бежевое украшение «Флок», ромбы",
+    "desc": "Бежевое украшение «Флок», ромбы.",
+    "price": 370,
+    "image": "images/paloma/catalog/ny-flok-bezh-romby.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny41",
+    "slug": "ny-flok-bezh-shar",
+    "name": "Бежевое украшение «Флок», гладкий шар",
+    "desc": "Бежевое украшение «Флок», гладкий шар.",
+    "price": 370,
+    "image": "images/paloma/catalog/ny-flok-bezh-shar.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny42",
+    "slug": "ny-rakushka-zhemchug",
+    "name": "Подвес «Ракушка» с жемчужинами, 9×10 см",
+    "desc": "Стеклянная ракушка оттенка белого шампанского с выкладкой из жемчужин.",
+    "price": 1500,
+    "image": "images/paloma/catalog/ny-rakushka-zhemchug.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny43",
+    "slug": "ny-serdtse-serebro",
+    "name": "Серебряное металлическое сердце, 13 см",
+    "desc": "Серебряное металлическое сердце, 13 см.",
+    "price": 580,
+    "image": "images/paloma/catalog/ny-serdtse-serebro.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
   }
 ];
