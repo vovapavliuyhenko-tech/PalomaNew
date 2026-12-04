@@ -12,7 +12,15 @@
 const NEW = { badge: "Новинка" };
 const one = [{ code: "base", label: "Базовый", priceDelta: 0 }];
 
+global.window = global.window || {};
+require("./paloma-products.js");
+const decemberOrnaments = new Set([
+  "ny28", "ny29", "ny30", "ny31", "ny32", "ny33", "ny34", "ny35",
+  "ny36", "ny37", "ny38", "ny39", "ny40", "ny41", "ny42", "ny43",
+]);
+
 module.exports = [
+  ...global.window.PALOMA_PRODUCTS.filter(product => decemberOrnaments.has(product.id)),
   Object.assign({}, NEW, {
     id: "p1791800000001", name: "Георгин", categories: ["online", "mono"],
     composition: "Георгин",
