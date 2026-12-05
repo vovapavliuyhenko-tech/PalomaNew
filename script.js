@@ -84,7 +84,7 @@
         trigger?.setAttribute("aria-expanded", "true");
         return;
       }
-      window.location.href = "catalog.html";
+      window.location.href = "/catalog.html";
     });
 
     document.addEventListener("click", (e) => {
@@ -262,7 +262,7 @@
           if (ev.target.closest("a")) return;
           const productId = card.dataset.id;
           if (productId) {
-            location.href = `product.html?id=${encodeURIComponent(productId)}`;
+            location.href = `/product.html?id=${encodeURIComponent(productId)}`;
           }
         });
       }

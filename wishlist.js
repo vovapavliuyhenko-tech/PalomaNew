@@ -322,7 +322,7 @@ window.PalomaWishlist = (function () {
   function openDrawer() {
     const d = document.getElementById("wishlistDrawer");
     if (!d) {
-      location.href = "wishlist.html";
+      location.href = "/wishlist.html";
       return;
     }
     renderDrawer();

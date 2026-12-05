@@ -85,7 +85,7 @@
     let nextUrl;
 
     try {
-      nextUrl = new URL(href, window.location.href);
+      nextUrl = new URL(href, document.baseURI);
     } catch (error) {
       return false;
     }
@@ -235,7 +235,7 @@
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
         const href = link.getAttribute("href");
-        const nextUrl = new URL(href, window.location.href);
+        const nextUrl = new URL(href, document.baseURI);
 
         event.preventDefault();
         showTransitionAndNavigate(nextUrl.href);
