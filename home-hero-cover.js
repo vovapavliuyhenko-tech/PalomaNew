@@ -17,6 +17,13 @@
     var section = document.querySelector('.paloma-cover');
     if (!section) return;
 
+    var snow = section.querySelector('.paloma-cover__snow');
+    if (snow && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        snow.classList.toggle('is-paused', !entries[0].isIntersecting);
+      }).observe(section);
+    }
+
     var word    = section.querySelector('.paloma-cover__word');
     var bg      = section.querySelector('.paloma-cover__bg');
     var tagline = section.querySelector('.paloma-cover__tagline');
