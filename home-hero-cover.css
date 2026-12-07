@@ -72,64 +72,6 @@ body.is-home .site-header:not(.is-scrolled) .site-header__actions svg {
     rgba(27, 26, 24, 0.28);
 }
 
-/* Two sparse layers on the cover, below the text and controls. */
-.paloma-cover__snow {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.paloma-cover__snow::before,
-.paloma-cover__snow::after {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--snow-tile-height)) -16px 0;
-  background-size: var(--snow-tile-width) var(--snow-tile-height);
-  animation: coverSnowFall var(--snow-duration) linear infinite;
-}
-
-.paloma-cover__snow::before {
-  --snow-tile-width: 320px;
-  --snow-tile-height: 270px;
-  --snow-duration: 27s;
-  opacity: .46;
-  background-image:
-    radial-gradient(circle at 12% 18%, #fff8f1 0 1px, transparent 1.7px),
-    radial-gradient(circle at 41% 53%, #fff8f1 0 1px, transparent 1.7px),
-    radial-gradient(circle at 78% 28%, #fff8f1 0 1px, transparent 1.7px),
-    radial-gradient(circle at 66% 84%, #fff8f1 0 1.3px, transparent 2px),
-    radial-gradient(circle at 92% 70%, #fff8f1 0 .7px, transparent 1.5px);
-}
-
-.paloma-cover__snow::after {
-  --snow-tile-width: 460px;
-  --snow-tile-height: 360px;
-  --snow-duration: 21s;
-  animation-delay: -9s;
-  opacity: .58;
-  background-image:
-    radial-gradient(circle at 23% 69%, #fff8f1 0 1.7px, transparent 2.6px),
-    radial-gradient(circle at 53% 11%, #fff8f1 0 1.2px, transparent 2px),
-    radial-gradient(circle at 81% 51%, #fff8f1 0 1.6px, transparent 2.5px);
-}
-
-.paloma-cover__snow.is-paused::before,
-.paloma-cover__snow.is-paused::after {
-  animation-play-state: paused;
-}
-
-@keyframes coverSnowFall {
-  0% { transform: translate(0, 0); }
-  50% { transform: translate(12px, calc(var(--snow-tile-height) / 2)); }
-  100% { transform: translate(0, var(--snow-tile-height)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .paloma-cover__snow { display: none; }
-}
-
 /* ── Center content group ────────────────────────────── */
 
 .paloma-cover__center {

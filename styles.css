@@ -9130,3 +9130,62 @@ body.has-footer-curtain .site-footer {
 }
 /* жираф на паузе, пока подвал не на экране (класс ставит footer-mobile.js) */
 .footer-giraffe.is-paused, .footer-giraffe.is-paused img { animation-play-state: paused !important; }
+
+
+/* Fixed decorative snow. Dark feathered edges keep flakes visible on light
+   pages, and two layers give different fall speeds without extra DOM. */
+@media (prefers-reduced-motion: no-preference) {
+  html::before,
+  html::after {
+    content: "";
+    position: fixed;
+    inset: calc(-1 * var(--snow-height)) -52px 0;
+    z-index: 40;
+    pointer-events: none;
+    background-repeat: repeat;
+    background-size: var(--snow-width) var(--snow-height);
+    animation: palomaSnowfall var(--snow-time) linear infinite;
+  }
+
+  html::before {
+    --snow-width: 263px;
+    --snow-height: 291px;
+    --snow-time: 19s;
+    --snow-drift: 28px;
+    --snow-small: #fff 0 .85px, #f8fbffcc 1.15px, #51647c69 1.6px, transparent 2.45px;
+    opacity: .8;
+    background-image:
+      radial-gradient(circle at 5% 22%, var(--snow-small)),
+      radial-gradient(circle at 22% 64%, var(--snow-small)),
+      radial-gradient(circle at 37% 14%, var(--snow-small)),
+      radial-gradient(circle at 52% 83%, var(--snow-small)),
+      radial-gradient(circle at 63% 41%, var(--snow-small)),
+      radial-gradient(circle at 79% 71%, var(--snow-small)),
+      radial-gradient(circle at 94% 46%, var(--snow-small));
+  }
+
+  html::after {
+    --snow-width: 357px;
+    --snow-height: 346px;
+    --snow-time: 12s;
+    --snow-drift: -33px;
+    --snow-medium: #fff 0 1.35px, #fffdf6de 1.9px, #6c748766 2.5px, transparent 3.65px;
+    --snow-near: #fffdf6ef 0 .9px, #fffdf6db 1.95px, #f9f8f6ad 2.6px, #56688255 3.35px, transparent 4.65px;
+    animation-delay: -5.3s;
+    opacity: .91;
+    background-image:
+      radial-gradient(ellipse at 9% 33%, var(--snow-medium)),
+      radial-gradient(circle at 28% 72%, var(--snow-near)),
+      radial-gradient(circle at 46% 52%, var(--snow-medium)),
+      radial-gradient(circle at 59% 9%, var(--snow-near)),
+      radial-gradient(ellipse at 72% 86%, var(--snow-medium)),
+      radial-gradient(circle at 91% 58%, var(--snow-medium));
+  }
+
+  @keyframes palomaSnowfall {
+    0% { transform: translate(0, 0); }
+    28% { transform: translate(var(--snow-drift), calc(var(--snow-height) * .28)); }
+    64% { transform: translate(calc(var(--snow-drift) * -.5), calc(var(--snow-height) * .64)); }
+    100% { transform: translate(0, var(--snow-height)); }
+  }
+}
