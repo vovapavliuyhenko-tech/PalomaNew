@@ -5,7 +5,7 @@
    ════════════════════════════════════════════════════════ */
 
 .wpb-page {
-  --paloma-accent: #591c2b;
+  --paloma-accent: #6f0f11;
   overflow-x: clip;
 }
 
@@ -26,7 +26,7 @@
   text-decoration: none;
 }
 .wpb-crumbs a:hover {
-  color: #591c2b;
+  color: #6f0f11;
 }
 
 /* вводный абзац */
@@ -58,8 +58,8 @@
 }
 .wpb-input:focus {
   outline: none;
-  border-color: #591c2b;
-  box-shadow: 0 0 0 3px rgba(89, 28, 43, 0.12);
+  border-color: #6f0f11;
+  box-shadow: 0 0 0 3px rgba(111, 15, 17, 0.12);
 }
 /* пожелание — многострочное поле */
 .wpb-textarea {
@@ -101,8 +101,8 @@
 
 /* состояние ошибки */
 .wpb-err {
-  border-color: #591c2b !important;
-  box-shadow: 0 0 0 3px rgba(89, 28, 43, 0.16) !important;
+  border-color: #6f0f11 !important;
+  box-shadow: 0 0 0 3px rgba(111, 15, 17, 0.16) !important;
   animation: wpbShake 0.4s ease;
   border-radius: 12px;
 }
@@ -168,7 +168,7 @@
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #591c2b;
+  color: #6f0f11;
   margin-bottom: 14px;
 }
 .wpb-how__title {
@@ -179,7 +179,7 @@
   font-size: clamp(26px, 3vw, 42px);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: #591c2b;
+  color: #6f0f11;
 }
 .wpb-how__grid {
   display: grid;
@@ -192,7 +192,7 @@
   flex-direction: column;
   min-height: clamp(240px, 22vw, 300px);
   background: #fff;
-  border: 1px solid rgba(89, 28, 43, 0.28);
+  border: 1px solid rgba(111, 15, 17, 0.28);
   border-radius: 18px;
   padding: clamp(26px, 2.2vw, 38px) clamp(24px, 2vw, 34px);
 }
@@ -201,8 +201,8 @@
   margin-bottom: clamp(14px, 1.4vw, 20px);
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(89, 28, 43, 0.1);
-  color: #591c2b;
+  background: rgba(111, 15, 17, 0.1);
+  color: #6f0f11;
   font-family: var(--mono, "JetBrains Mono", monospace);
   font-size: 12px;
   font-weight: 500;
@@ -236,7 +236,7 @@
   gap: clamp(24px, 4vw, 64px);
   padding: clamp(28px, 3vw, 48px) clamp(28px, 3.4vw, 56px);
   background: #0e0d0c;
-  border: 1px solid rgba(89, 28, 43, 0.28);
+  border: 1px solid rgba(111, 15, 17, 0.28);
   border-radius: 20px;
 }
 .wpb-cta__title {
@@ -246,7 +246,7 @@
   font-style: italic;
   font-size: clamp(26px, 2.6vw, 40px);
   line-height: 1.35; /* скрипт-шрифт с высокими росчерками — нужен запас, чтобы не налезал на текст */
-  color: #591c2b;
+  color: #6f0f11;
 }
 .wpb-cta__desc {
   margin: 0;
@@ -264,8 +264,8 @@
   min-width: clamp(220px, 20vw, 320px);
   padding: 18px 56px;
   border-radius: 14px;
-  border: 2px solid #591c2b;
-  background: #591c2b;
+  border: 2px solid #6f0f11;
+  background: #6f0f11;
   color: #fff;
   font-family: var(--sans, "Montserrat", sans-serif);
   font-size: 14px;
@@ -276,7 +276,7 @@
   white-space: nowrap;
   transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
-.wpb-cta__btn:hover { background: transparent; color: #591c2b; border-color: #591c2b; }
+.wpb-cta__btn:hover { background: transparent; color: #6f0f11; border-color: #6f0f11; }
 @media (max-width: 720px) {
   .wpb-cta { flex-direction: column; align-items: flex-start; text-align: left; }
   .wpb-cta__btn { width: 100%; }
@@ -299,7 +299,7 @@
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #591c2b;
+  color: #6f0f11;
   margin-bottom: 16px;
 }
 .wpb-create__title {
@@ -327,7 +327,7 @@
   font-family: var(--sans, "Montserrat", sans-serif);
   font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.6;
-  color: #591c2b;
+  color: #6f0f11;
 }
 .wpb-create__actions {
   display: flex;
@@ -342,13 +342,13 @@
 }
 /* главная кнопка — акцентная (на тёмном фоне graphite-кнопка теряется) */
 .wpb-create .btn--dark {
-  background: #591c2b;
-  border-color: #591c2b;
+  background: #6f0f11;
+  border-color: #6f0f11;
   color: #fff;
 }
 .wpb-create .btn--dark:hover {
-  background: #42131f;
-  border-color: #42131f;
+  background: #560b0d;
+  border-color: #560b0d;
 }
 /* кнопки-контуры на тёмном фоне */
 .wpb-create .btn--outline {
@@ -380,7 +380,7 @@
   margin-top: clamp(14px, 1.6vw, 20px);
   padding: clamp(28px, 3vw, 48px) clamp(28px, 3.4vw, 56px);
   background: #0e0d0c;
-  border: 1px solid rgba(89, 28, 43, 0.28);
+  border: 1px solid rgba(111, 15, 17, 0.28);
   border-radius: 20px;
 }
 .wpb-qr__row {
@@ -454,7 +454,7 @@
   font-size: 13px;
   color: rgba(255, 255, 255, 0.55);
 }
-.wpb-qr__alt a { color: #591c2b; }
+.wpb-qr__alt a { color: #6f0f11; }
 
 /* Кнопки внутри тёмного блока копилки.
    .subscription-option рассчитан на светлую подложку: тёмный текст на
@@ -467,36 +467,36 @@
 }
 .wpb-qr .subscription-option:hover,
 .wpb-qr .subscription-option:focus-visible {
-  background: #591c2b;
-  border-color: #591c2b;
+  background: #6f0f11;
+  border-color: #6f0f11;
   color: #fff;
 }
 /* Главное действие блока выделяем заливкой — его ищут глазами первым.
-   Оттенок чуть темнее фирменного #591c2b: на нём белый текст 12px даёт
+   Оттенок чуть темнее фирменного #6f0f11: на нём белый текст 12px даёт
    контраст 5.1 вместо 4.1, то есть проходит норму читаемости. */
 .wpb-qr .wpb-qr__make {
-  background: #591c2b;
-  border-color: #591c2b;
+  background: #6f0f11;
+  border-color: #6f0f11;
   color: #fff;
   font-weight: 600;
 }
 .wpb-qr .wpb-qr__make:hover,
 .wpb-qr .wpb-qr__make:focus-visible {
-  background: #743347;
-  border-color: #743347;
+  background: #8a2224;
+  border-color: #8a2224;
 }
 
 /* «Скачать QR» — то, ради чего блок и нужен: код уходит в пригласительные.
    Делаем заливкой, как «Сделать», чтобы действие было видно сразу.
    «Скопировать ссылку» рядом остаётся второстепенной, с обводкой. */
 .wpb-qr #wpbQrDownload {
-  background: #591c2b;
-  border-color: #591c2b;
+  background: #6f0f11;
+  border-color: #6f0f11;
   color: #fff;
   font-weight: 600;
 }
 .wpb-qr #wpbQrDownload:hover,
 .wpb-qr #wpbQrDownload:focus-visible {
-  background: #743347;
-  border-color: #743347;
+  background: #8a2224;
+  border-color: #8a2224;
 }

@@ -9,8 +9,8 @@
 <style>
   :root{
     --ink:#1b1a18; --paper:#fff; --bg:#faf8f5; --line:#e6e0d8;
-    --muted:#8a857c; --accent:#591c2b; --accent-dark:#42131f;
-    --ok:#1e8f5f; --err:#42131f;
+    --muted:#8a857c; --accent:#6f0f11; --accent-dark:#560b0d;
+    --ok:#1e8f5f; --err:#560b0d;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
@@ -270,7 +270,7 @@
     if (!el || !out) return;
     var n = el.value.trim().length;
     out.textContent = n ? "· " + n + " из 56" : "";
-    out.style.color = n > 56 ? "#591c2b" : "#8a8580";
+    out.style.color = n > 56 ? "#6f0f11" : "#8a8580";
   }
   document.addEventListener("input", function (e) { if (e.target && e.target.id === "fAdTitle") adTitleLen(); });
   var KEY = "paloma:catalog-admin:pass";

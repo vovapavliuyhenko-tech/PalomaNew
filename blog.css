@@ -807,9 +807,9 @@ main.blog-page {
   color: var(--color-text, #1B1A18);
 }
 .blog-page .blog-filters .filter-chip.is-active {
-  background: var(--color-accent, #591c2b);
+  background: var(--color-accent, #6f0f11);
   color: #FFFFFF;
-  border-color: var(--color-accent, #591c2b);
+  border-color: var(--color-accent, #6f0f11);
 }
 
 /* Кнопки «Читать» — прижаты к низу карточки (выровнены по одной линии)
@@ -820,8 +820,8 @@ main.blog-page {
   border-color: var(--color-border, rgba(27, 26, 24, 0.22));
 }
 .blog-page .blog-card__link:hover {
-  background: var(--color-accent, #591c2b);
-  border-color: var(--color-accent, #591c2b);
+  background: var(--color-accent, #6f0f11);
+  border-color: var(--color-accent, #6f0f11);
   color: #FFFFFF;
 }
 
@@ -893,4 +893,4 @@ main.blog-page {
   font-family: var(--font-sans); font-size: 15px; font-weight: 500; letter-spacing: .02em;
   transition: transform .3s cubic-bezier(.22,1,.36,1), background .3s;
 }
-.article-body__inner .a-cta:hover { transform: translateY(-2px); background: #42131f; }
+.article-body__inner .a-cta:hover { transform: translateY(-2px); background: #560b0d; }

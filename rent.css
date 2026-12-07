@@ -6,7 +6,7 @@
 body.rent-page { padding-top: var(--paloma-header-offset, calc(34px + 88px)); }
 .rn {
   --rn-ink: #1B1A18; --rn-muted: rgba(27, 26, 24, .6); --rn-line: rgba(27, 26, 24, .1);
-  --rn-accent: #591c2b; --rn-cream: #F7F3EE; --rn-ease: cubic-bezier(.22, 1, .36, 1);
+  --rn-accent: #6f0f11; --rn-cream: #F7F3EE; --rn-ease: cubic-bezier(.22, 1, .36, 1);
   padding-bottom: 110px;
 }
 

@@ -5,9 +5,9 @@ body.subscription-page {
   overflow-x: clip;
 }
 
-/* ── Розовый акцент как на главной (#591c2b) на всей странице подписки ── */
+/* ── Розовый акцент как на главной (#6f0f11) на всей странице подписки ── */
 body.subscription-page {
-  --paloma-accent: #591c2b;
+  --paloma-accent: #6f0f11;
 }
 
 /* Убираем белый зазор между шапкой и фото: фото-колонка поднимается под
@@ -107,13 +107,13 @@ body.subscription-page main.subscription-page {
 .sub-trial-note {
   margin: 12px 0 0;
   padding: 10px 14px;
-  border: 1px solid rgba(89, 28, 43, 0.28);
+  border: 1px solid rgba(111, 15, 17, 0.28);
   border-radius: 12px;
-  background: rgba(89, 28, 43, 0.06);
+  background: rgba(111, 15, 17, 0.06);
   font-family: var(--sans, "Montserrat", sans-serif);
   font-size: 13px;
   line-height: 1.45;
-  color: #591c2b;
+  color: #6f0f11;
 }
 
 /* Заголовок героя — приподнят, с запасом снизу под хвосты букв */
@@ -132,12 +132,12 @@ body.subscription-page main.subscription-page {
   letter-spacing: 0.14em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: #591c2b;
+  color: #6f0f11;
 }
 
 .subscription-hero__price {
   font-weight: 600;
-  color: #591c2b;
+  color: #6f0f11;
 }
 
 /* Плашка-уведомление о согласовании доставки */
@@ -200,12 +200,12 @@ body.subscription-page main.subscription-page {
 }
 
 .subscription-size.is-active {
-  border-color: #591c2b;
-  background: rgba(89, 28, 43, 0.08);
+  border-color: #6f0f11;
+  background: rgba(111, 15, 17, 0.08);
 }
 
 [data-sum-discount] {
-  color: #591c2b;
+  color: #6f0f11;
 }
 
 /* ── Чуть больше воздуха между группами и легендой ── */
@@ -261,7 +261,7 @@ body.subscription-page main.subscription-page {
   font-style: normal;
   font-weight: 700;
   letter-spacing: 0;
-  color: #591c2b;
+  color: #6f0f11;
 }
 
 /* ── Согласие перед оформлением ── */
@@ -281,11 +281,11 @@ body.subscription-page main.subscription-page {
   margin-top: 1px;
   width: 18px;
   height: 18px;
-  accent-color: #591c2b;
+  accent-color: #6f0f11;
   cursor: pointer;
 }
 .sub-consent a {
-  color: #591c2b;
+  color: #6f0f11;
   text-decoration: underline;
 }
 

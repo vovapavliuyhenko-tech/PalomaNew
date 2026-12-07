@@ -861,7 +861,7 @@
 
 /* ── Hero / Философия: заметная кнопка как на главной + центровка списков ── */
 
-/* кнопка-CTA: как на странице «Оформление» — РОЗОВАЯ (#591c2b), скруглённая,
+/* кнопка-CTA: как на странице «Оформление» — РОЗОВАЯ (#6f0f11), скруглённая,
    широкая (во всю колонку), Montserrat ЗАГЛАВНЫЕ белые */
 .cf-hero .ea-hero__right .ea-btn,
 .cf-philo .ea-hero__right .ea-btn,
@@ -874,9 +874,9 @@
   width: min(100%, 560px);
   margin-top: clamp(20px, 2.4vw, 32px);
   padding: 20px 38px;
-  background: var(--wine, #591c2b);
+  background: var(--wine, #6f0f11);
   color: #FFFFFF;
-  border: 1px solid var(--wine, #591c2b);
+  border: 1px solid var(--wine, #6f0f11);
   border-radius: 12px;
   font-family: "Montserrat", system-ui, sans-serif;
   font-size: 13px;
@@ -884,7 +884,7 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 14px 34px rgba(89, 28, 43, 0.26);
+  box-shadow: 0 14px 34px rgba(111, 15, 17, 0.26);
   transition:
     background 0.35s ease,
     color 0.35s ease,
@@ -898,10 +898,10 @@
 .cf-lemon .ea-hero__right .ea-btn:hover,
 .cf-sweetblock .ea-hero__right .ea-btn:hover {
   background: transparent;
-  color: var(--wine, #591c2b);
-  border-color: var(--wine, #591c2b);
+  color: var(--wine, #6f0f11);
+  border-color: var(--wine, #6f0f11);
   transform: translateY(-2px);
-  box-shadow: 0 18px 40px rgba(89, 28, 43, 0.18);
+  box-shadow: 0 18px 40px rgba(111, 15, 17, 0.18);
 }
 
 .cf-hero .ea-hero__right .ea-btn svg,
@@ -952,7 +952,7 @@
   font-family: "Montserrat", Arial, sans-serif;
   font-style: normal;
   font-weight: 500;
-  color: #591c2b;
+  color: #6f0f11;
   text-transform: uppercase;
   letter-spacing: 0.015em;
   line-height: 1.14;
@@ -1002,7 +1002,7 @@
 .cfm-eye {
   font-family: 'Classica One', 'Italiana', cursive;
   font-size: clamp(18px, 1.7vw, 24px);
-  color: var(--wine, #591c2b);
+  color: var(--wine, #6f0f11);
   line-height: 1;
 }
 .cfm-title {
@@ -1039,7 +1039,7 @@
 .cfm-name {
   font-family: var(--fhead, 'Montserrat', Arial, sans-serif);
   font-size: clamp(16px, 1.7vw, 22px); font-weight: 500; line-height: 1.15;
-  color: var(--wine, #591c2b); letter-spacing: .005em;
+  color: var(--wine, #6f0f11); letter-spacing: .005em;
   padding: 2px 0;
 }
 .cfm-vol { font-family: var(--fdisplay, 'Montserrat', Arial, sans-serif); font-size: 11.5px; letter-spacing: .05em; color: #9a8f84; white-space: nowrap; }
@@ -1051,9 +1051,9 @@
   display: flex; align-items: center; justify-content: center; transition: .25s ease; padding: 0;
 }
 .cfm-add::before { content: "+"; font-size: 20px; line-height: 1; font-weight: 300; transition: transform .3s ease; }
-.cfm-row:hover .cfm-add { border-color: var(--wine, #591c2b); color: var(--wine, #591c2b); }
-.cfm-add:hover { background: var(--wine, #591c2b); color: #FFFFFF; transform: rotate(90deg); }
-.cfm-add.is-done { background: var(--wine, #591c2b); border-color: var(--wine, #591c2b); color: #FFFFFF; transform: none; }
+.cfm-row:hover .cfm-add { border-color: var(--wine, #6f0f11); color: var(--wine, #6f0f11); }
+.cfm-add:hover { background: var(--wine, #6f0f11); color: #FFFFFF; transform: rotate(90deg); }
+.cfm-add.is-done { background: var(--wine, #6f0f11); border-color: var(--wine, #6f0f11); color: #FFFFFF; transform: none; }
 .cfm-add.is-done::before { content: "✓"; font-size: 16px; }
 
 .cfm-tray {
@@ -1068,7 +1068,7 @@
   color: var(--ink, #1B1A18); border-radius: 28px; padding: 9px 16px; cursor: pointer;
   display: flex; align-items: center; gap: 9px; transition: .2s ease;
 }
-.cfm-chip:hover { border-color: var(--wine, #591c2b); color: var(--wine, #591c2b); transform: translateY(-1px); }
+.cfm-chip:hover { border-color: var(--wine, #6f0f11); color: var(--wine, #6f0f11); transform: translateY(-1px); }
 .cfm-chip b { font-weight: 500; }
 .cfm-chip span { color: #9a8f84; }
 
@@ -1095,7 +1095,7 @@
   --color-accent: #3B4B96;
   --burgundy: #3B4B96;
 }
-/* заголовки Montserrat (были заданы #591c2b напрямую, минуя переменную) */
+/* заголовки Montserrat (были заданы #6f0f11 напрямую, минуя переменную) */
 .coffee-page .coffee-ea .ea-title,
 .coffee-page .coffee-ea .ea-hero__h1,
 .coffee-page .coffee-ea .cf-menu__name,
@@ -1124,7 +1124,7 @@
 /* меню: розовая заливка строки при наведении → голубая */
 .coffee-page .cfm-row:hover { background: #EAEDF7; }
 
-/* контент кофейни с «зашитым» #591c2b из общего event-author.css
+/* контент кофейни с «зашитым» #6f0f11 из общего event-author.css
    (этот файл нельзя править — заденет «Оформление»), переопределяем scoped */
 .coffee-page .ea-serv__ctitle { color: var(--wine, #3B4B96) !important; }
 .coffee-page .ea-serv__slash { color: rgba(59, 75, 150, 0.85) !important; }

@@ -184,7 +184,7 @@
 }
 
 .legal__req mark {
-  background: rgba(89, 28, 43, 0.12);
+  background: rgba(111, 15, 17, 0.12);
   color: var(--color-accent);
   padding: 1px 6px;
   border-radius: 5px;
@@ -270,12 +270,12 @@
 }
 
 .cookie-bar__btn--accept {
-  background: #591c2b;
+  background: #6f0f11;
   color: #fff;
 }
 
 .cookie-bar__btn--accept:hover {
-  background: #42131f;
+  background: #560b0d;
 }
 
 .cookie-bar__btn--decline {
@@ -354,7 +354,7 @@
   font-weight: 400;
   font-size: clamp(26px, 2.6vw, 38px);
   line-height: 1;
-  color: #591c2b;
+  color: #6f0f11;
   min-width: 1.1em;
   text-align: center;
 }

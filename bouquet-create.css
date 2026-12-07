@@ -2,9 +2,9 @@
    bouquet-create.css — конструктор «Соберите букет» (v2)
    Телефон: букет сверху (прилипает), под ним вкладки-шаги и список.
    Компьютер: букет слева (липкий), вкладки справа.
-   Стиль PALOMA: белый фон, графит #1B1A18, розовый акцент #591c2b.
+   Стиль PALOMA: белый фон, графит #1B1A18, розовый акцент #6f0f11.
    ════════════════════════════════════════════════════════ */
-.bc { --ink: #1B1A18; --mute: rgba(27, 26, 24, .55); --line: #ECE7E1; --pink: #591c2b; --soft: #FBF7F4;
+.bc { --ink: #1B1A18; --mute: rgba(27, 26, 24, .55); --line: #ECE7E1; --pink: #6f0f11; --soft: #FBF7F4;
   background: #fff; color: var(--ink); margin-top: 0; padding: 92px 16px 56px; }
 .bc-app { max-width: 1760px; margin: 0 auto; }
 /* Заголовок — как в каталоге: слева, шрифт сайта (Classica One), без курсива */
@@ -179,7 +179,7 @@ main.bc { overflow: visible !important; overflow-x: clip !important; }
 .bc-ico .i-steam path:nth-child(2) { animation-delay: .5s; }
 .bc-ico .i-steam path:nth-child(3) { animation-delay: 1s; }
 .bc-ico .i-hop { transform-box: fill-box; transform-origin: bottom; animation: bcHop 2.8s cubic-bezier(.3, 0, .3, 1) infinite; }
-.bc-extra:hover .bc-ico { border-color: #d6b8bf; }
+.bc-extra:hover .bc-ico { border-color: #dcb8b5; }
 .bc-extra:hover .bc-ico * { animation-duration: 1.4s; }
 @keyframes bcSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes bcTwinkle { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }

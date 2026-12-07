@@ -39,10 +39,10 @@
       "transform:translateY(-100%);transition:transform .5s cubic-bezier(.22,1,.36,1)}" +
       ".paloma-maint.is-shown{transform:translateY(0)}" +
       ".paloma-maint__dot{flex:none;width:8px;height:8px;border-radius:50%;" +
-      "background:#743347;box-shadow:0 0 0 0 rgba(116, 51, 71,.5);" +
+      "background:#8a2224;box-shadow:0 0 0 0 rgba(138, 34, 36,.5);" +
       "animation:palomaMaintPulse 1.8s ease-out infinite}" +
-      "@keyframes palomaMaintPulse{0%{box-shadow:0 0 0 0 rgba(116, 51, 71,.5)}" +
-      "70%{box-shadow:0 0 0 8px rgba(116, 51, 71,0)}100%{box-shadow:0 0 0 0 rgba(116, 51, 71,0)}}" +
+      "@keyframes palomaMaintPulse{0%{box-shadow:0 0 0 0 rgba(138, 34, 36,.5)}" +
+      "70%{box-shadow:0 0 0 8px rgba(138, 34, 36,0)}100%{box-shadow:0 0 0 0 rgba(138, 34, 36,0)}}" +
       ".paloma-maint__text{max-width:900px}" +
       ".paloma-maint__close{position:absolute;top:50%;right:12px;transform:translateY(-50%);" +
       "width:26px;height:26px;border:0;border-radius:50%;cursor:pointer;background:transparent;" +

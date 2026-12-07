@@ -29,14 +29,14 @@
   --ink-30: rgba(27, 26, 24, 0.3);
   --line: rgba(27, 26, 24, 0.12);
   --line-strong: rgba(27, 26, 24, 0.22);
-  --burgundy: #591c2b;       /* бордовый акцент сайта */
-  --bord-deep: #42131f;      /* тёмный бордовый для hover/active */
-  --orange: #591c2b;
-  --orange-deep: #42131f;
-  --magenta: #591c2b;
-  --ochre: #591c2b;
-  --olive: #591c2b;
-  --coffee-tone: #591c2b;
+  --burgundy: #6f0f11;       /* бордовый акцент сайта */
+  --bord-deep: #560b0d;      /* тёмный бордовый для hover/active */
+  --orange: #6f0f11;
+  --orange-deep: #560b0d;
+  --magenta: #6f0f11;
+  --ochre: #6f0f11;
+  --olive: #6f0f11;
+  --coffee-tone: #6f0f11;
   --pollen: #FFFFFF;
 
   /* Логотип PALOMA — высококонтрастный сериф, как в нарисованном файле */
@@ -711,7 +711,7 @@ body.is-paloma-loading .custom-cursor {
   }
 
   .site-header__phone:hover {
-    color: #591c2b;
+    color: #6f0f11;
   }
 }
 
@@ -1199,8 +1199,8 @@ body.is-nav-open {
 
 .product-card__wishlist.is-active svg,
 #pdpWishlist.is-active svg {
-  fill: #591c2b;
-  stroke: #591c2b;
+  fill: #6f0f11;
+  stroke: #6f0f11;
 }
 
 .product-card__wishlist:hover,
@@ -5078,9 +5078,9 @@ body.is-home .site-header:not(.is-scrolled) .site-header__actions svg {
   overflow: hidden;
   max-width: 100%;
   background: #FFFFFF;
-  color: #591c2b;
-  border-top: 1px solid rgba(89, 28, 43, 0.3);
-  border-bottom: 1px solid rgba(89, 28, 43, 0.3);
+  color: #6f0f11;
+  border-top: 1px solid rgba(111, 15, 17, 0.3);
+  border-bottom: 1px solid rgba(111, 15, 17, 0.3);
 }
 
 .home-marquee__viewport {
@@ -5115,7 +5115,7 @@ body.is-home .site-header:not(.is-scrolled) .site-header__actions svg {
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: none;
-  color: #591c2b;
+  color: #6f0f11;
 }
 
 .home-marquee__separator {
@@ -5125,7 +5125,7 @@ body.is-home .site-header:not(.is-scrolled) .site-header__actions svg {
   margin: 0 clamp(18px, 2.6vw, 38px);
   font-size: 12px;
   line-height: 1;
-  color: rgba(89, 28, 43, 0.5);
+  color: rgba(111, 15, 17, 0.5);
 }
 
 @keyframes homeMarqueeMove {
@@ -8861,7 +8861,7 @@ body.event-decoration-page .client-hero {
    Тёмная версия — на светлом фоне, светлая — на тёмном.
    ═══════════════════════════════════════════════════════════════════ */
 :root{
-  --logo-img: url('images/paloma/logo/paloma-wordmark-burgundy.png');
+  --logo-img: url('images/paloma/logo/paloma-wordmark-burgundy.png?v=6f0f11');
   --logo-img-light: url('images/paloma/logo/paloma-wordmark-light.png');
 }
 .site-header__logo, .footer-logo, .paloma-page-loader__logo, .paloma-cover__word, .footer-brand{
@@ -8905,19 +8905,19 @@ body.is-home .site-header:not(.is-scrolled) .site-header__logo{background-image:
 .sf2-form{display:flex;align-items:center;gap:10px;max-width:380px}
 .sf2-input{flex:1;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;padding:0 16px;font-size:14px;font-family:inherit;outline:none;transition:border-color .25s}
 .sf2-input::placeholder{color:rgba(255,255,255,.35)}
-.sf2-input:focus{border-color:#591c2b}
-.sf2-send{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#d9aab5;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.sf2-input:focus{border-color:#6f0f11}
+.sf2-send{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#e3aaa7;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .sf2-send svg{width:15px;height:15px}
-.sf2-send:hover{background:#591c2b;border-color:#591c2b;color:#fff}
+.sf2-send:hover{background:#6f0f11;border-color:#6f0f11;color:#fff}
 .sf2-consent{display:flex;align-items:flex-start;gap:9px;margin-top:12px;max-width:380px;cursor:pointer}
-.sf2-consent input{flex:0 0 auto;width:15px;height:15px;margin-top:2px;accent-color:#591c2b}
+.sf2-consent input{flex:0 0 auto;width:15px;height:15px;margin-top:2px;accent-color:#6f0f11}
 .sf2-consent span{font-size:11px;line-height:1.5;color:rgba(255,255,255,.4)}
 .sf2-consent a{color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:2px}
-.sf2-consent a:hover{color:#d9aab5}
-.sf2-form--err .sf2-input{border-color:#591c2b;animation:sf2shake .4s ease}
-.sf2-consent--err span{color:#d9aab5}
+.sf2-consent a:hover{color:#e3aaa7}
+.sf2-form--err .sf2-input{border-color:#6f0f11;animation:sf2shake .4s ease}
+.sf2-consent--err span{color:#e3aaa7}
 @keyframes sf2shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.sf2-ok{font-family:var(--font-sans,'Manrope',sans-serif);font-size:14px;line-height:1.5;color:#fff;background:rgba(89, 28, 43,.14);border:1px solid rgba(89, 28, 43,.45);border-radius:12px;padding:14px 18px;max-width:380px;margin:0}
+.sf2-ok{font-family:var(--font-sans,'Manrope',sans-serif);font-size:14px;line-height:1.5;color:#fff;background:rgba(111, 15, 17,.14);border:1px solid rgba(111, 15, 17,.45);border-radius:12px;padding:14px 18px;max-width:380px;margin:0}
 
 /* соцсети-миниатюры */
 .sf2-socials{display:flex;gap:18px;margin-top:auto;padding-top:clamp(36px,5vw,72px);flex-wrap:wrap}
@@ -8933,17 +8933,17 @@ body.is-home .site-header:not(.is-scrolled) .site-header__logo{background-image:
 .sf2-links{list-style:none;margin:0 0 clamp(22px,2.4vw,32px);padding:0;display:flex;flex-direction:column;gap:clamp(10px,0.9vw,13px)}
 .sf2-links a{font-size:clamp(13px,0.95vw,14.5px);color:rgba(255,255,255,.62);text-decoration:none;transition:color .25s}
 .sf2-links a:hover{color:#fff}
-.sf2-badge{font-size:8px;font-weight:700;letter-spacing:.05em;color:#d9aab5;margin-left:5px;vertical-align:super}
+.sf2-badge{font-size:8px;font-weight:700;letter-spacing:.05em;color:#e3aaa7;margin-left:5px;vertical-align:super}
 
 .sf2-phone{display:inline-block;font-family:var(--font-sans,'Manrope',sans-serif);font-weight:500;font-size:clamp(18px,1.5vw,23px);color:#fff;text-decoration:none;letter-spacing:.01em}
-.sf2-phone:hover{color:#d9aab5}
+.sf2-phone:hover{color:#e3aaa7}
 .sf2-addr{font-family:var(--font-sans,'Manrope',sans-serif);font-weight:500;font-size:clamp(16px,1.3vw,21px);color:#fff;margin:0;line-height:1.3}
 .sf2-undertext{font-size:12px;color:rgba(255,255,255,.4);margin:7px 0 0}
 
 .sf2-round{display:flex;gap:10px;margin-top:clamp(18px,2vw,26px)}
-.sf2-round__btn{width:40px;height:40px;border-radius:50%;background:#591c2b;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,transform .25s}
+.sf2-round__btn{width:40px;height:40px;border-radius:50%;background:#6f0f11;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,transform .25s}
 .sf2-round__btn svg{width:15px;height:15px}
-.sf2-round__btn:hover{background:#42131f;transform:translateY(-3px)}
+.sf2-round__btn:hover{background:#560b0d;transform:translateY(-3px)}
 
 @media(max-width:900px){
   .sf2{grid-template-columns:1fr 1fr;gap:36px}
@@ -8959,7 +8959,7 @@ body.is-home .site-header:not(.is-scrolled) .site-header__logo{background-image:
 /* розовый бейдж-счётчик избранного в шапке */
 .header-wishlist-count,
 .site-header__icon--wishlist .site-header__badge {
-  background: #591c2b;
+  background: #6f0f11;
 }
 
 /* кнопка «В корзину» внутри карточки избранного */
@@ -8988,8 +8988,8 @@ body.is-home .site-header:not(.is-scrolled) .site-header__logo{background-image:
   color: #fff;
 }
 .wishlist-drawer__incart.is-done {
-  background: #591c2b;
-  border-color: #591c2b;
+  background: #6f0f11;
+  border-color: #6f0f11;
   color: #fff;
 }
 .wishlist-drawer__item .cart-drawer__item-name a {
@@ -9012,8 +9012,8 @@ body.is-home .site-header:not(.is-scrolled) .site-header__logo{background-image:
   font-family: var(--mono, 'JetBrains Mono', monospace);
   font-size: 11px; letter-spacing: .12em; font-weight: 500;
   color: #FFFFFF; text-decoration: none;
-  background: rgba(89, 28, 43, 0.16);
-  border: 1px solid rgba(89, 28, 43, 0.55);
+  background: rgba(111, 15, 17, 0.16);
+  border: 1px solid rgba(111, 15, 17, 0.55);
   border-radius: 999px;
   transition: background .22s ease, border-color .22s ease, transform .22s ease;
 }
@@ -9031,8 +9031,8 @@ body.is-home .site-header:not(.is-scrolled) .site-header__logo{background-image:
 }
 .sf2-dev:hover, .sf2-dev:focus-visible,
 .footer-legal a.sf2-dev:hover, .footer-legal a.sf2-dev:focus-visible {
-  background: #591c2b;
-  border-color: #591c2b;
+  background: #6f0f11;
+  border-color: #6f0f11;
   color: #FFFFFF;
   transform: translateY(-1px);
 }

@@ -57,7 +57,7 @@
   max-width: 240px;
   height: 14px;
   margin-top: 10px;
-  color: var(--burgundy, #591c2b);
+  color: var(--burgundy, #6f0f11);
 }
 
 /* ── Сетка карточек ───────────────────────────────────── */
@@ -188,7 +188,7 @@
      изнанки проступает сквозь лицевую во время переворота. Каждая грань
      смещена на 1px «к себе», т.к. у изнанки локальная ось Z развёрнута. */
   transform: rotateY(180deg) translateZ(1px);
-  background: var(--burgundy, #591c2b);
+  background: var(--burgundy, #6f0f11);
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -253,17 +253,17 @@
 /* светлый вариант изнанки — белый фон + розовый текст и кнопка */
 .fmt__card--light .fmt__back {
   background: #FFFFFF;
-  color: var(--burgundy, #591c2b);
-  border: 1px solid rgba(89, 28, 43, 0.22);
+  color: var(--burgundy, #6f0f11);
+  border: 1px solid rgba(111, 15, 17, 0.22);
 }
-.fmt__card--light .fmt__back-text { color: rgba(89, 28, 43, 0.85); }
+.fmt__card--light .fmt__back-text { color: rgba(111, 15, 17, 0.85); }
 .fmt__card--light .fmt__more {
-  color: var(--burgundy, #591c2b);
-  border-bottom-color: rgba(89, 28, 43, 0.6);
+  color: var(--burgundy, #6f0f11);
+  border-bottom-color: rgba(111, 15, 17, 0.6);
 }
 .fmt__card--light .fmt__offer {
-  color: rgba(89, 28, 43, 0.9);
-  border-top-color: rgba(89, 28, 43, 0.22);
+  color: rgba(111, 15, 17, 0.9);
+  border-top-color: rgba(111, 15, 17, 0.22);
 }
 
 /* ── Адаптив ──────────────────────────────────────────── */

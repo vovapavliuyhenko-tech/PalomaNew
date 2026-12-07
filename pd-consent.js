@@ -77,9 +77,9 @@
   var css = document.createElement("style");
   css.textContent =
     ".pd-consent{display:flex;gap:8px;align-items:flex-start;margin:10px 0 6px;font-size:12px;line-height:1.45;color:rgba(27,26,24,.65);text-align:left;cursor:pointer}" +
-    ".pd-consent input{flex:none;width:16px;height:16px;margin:1px 0 0;accent-color:#591c2b;cursor:pointer}" +
+    ".pd-consent input{flex:none;width:16px;height:16px;margin:1px 0 0;accent-color:#6f0f11;cursor:pointer}" +
     ".pd-consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}" +
-    ".pd-consent.is-err{color:#591c2b;animation:pdShake .35s}" +
+    ".pd-consent.is-err{color:#6f0f11;animation:pdShake .35s}" +
     "@keyframes pdShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}";
   document.head.appendChild(css);
 

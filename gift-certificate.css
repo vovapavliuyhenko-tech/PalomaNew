@@ -20,12 +20,12 @@
   transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 .gc-format:hover {
-  border-color: rgba(89, 28, 43, 0.5);
+  border-color: rgba(111, 15, 17, 0.5);
 }
 .gc-format.is-active {
-  border-color: #591c2b;
-  background: rgba(89, 28, 43, 0.06);
-  box-shadow: 0 0 0 2px rgba(89, 28, 43, 0.12);
+  border-color: #6f0f11;
+  background: rgba(111, 15, 17, 0.06);
+  box-shadow: 0 0 0 2px rgba(111, 15, 17, 0.12);
 }
 .gc-format__title {
   font-family: var(--sans, "Montserrat", sans-serif);

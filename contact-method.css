@@ -1,6 +1,6 @@
 /* contact-method.css — блок «Удобный способ связи»
    для страниц подписки, подарочного сертификата и свадебной копилки.
-   Самодостаточный, префикс .pcm; тема совпадает с формами (роза #591c2b). */
+   Самодостаточный, префикс .pcm; тема совпадает с формами (роза #6f0f11). */
 
 /* Отступ от чёрной плашки «Итого», стоящей над блоком */
 .pcm {
@@ -54,18 +54,18 @@
 }
 
 .pcm-option:hover .pcm-option__label {
-  border-color: #591c2b;
+  border-color: #6f0f11;
 }
 
 .pcm-option input:checked + .pcm-option__label {
-  border-color: #591c2b;
+  border-color: #6f0f11;
   background: #FCEDF1;
-  box-shadow: 0 0 0 1px #591c2b inset;
-  color: #591c2b;
+  box-shadow: 0 0 0 1px #6f0f11 inset;
+  color: #6f0f11;
 }
 
 .pcm-option input:focus-visible + .pcm-option__label {
-  outline: 2px solid #591c2b;
+  outline: 2px solid #6f0f11;
   outline-offset: 2px;
 }
 
@@ -106,13 +106,13 @@
 
 .pcm__input:focus {
   outline: none;
-  border-color: #591c2b;
-  box-shadow: 0 0 0 3px rgba(89, 28, 43, .12);
+  border-color: #6f0f11;
+  box-shadow: 0 0 0 3px rgba(111, 15, 17, .12);
 }
 
 .pcm__input.pcm-err,
 .pcm__options.pcm-err .pcm-option__label {
-  border-color: #591c2b;
+  border-color: #6f0f11;
   animation: pcmShake .4s ease;
 }
 
@@ -120,7 +120,7 @@
   margin: 8px 0 0;
   font-size: 13px;
   font-weight: 500;
-  color: #591c2b;
+  color: #6f0f11;
 }
 
 @keyframes pcmShake {

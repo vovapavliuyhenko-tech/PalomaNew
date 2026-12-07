@@ -1265,7 +1265,7 @@
     if (reduceMotion) return;
     const box = $("#bbPetals");
     box.innerHTML = "";
-    const pal = flowerColors() || ["#F2CFCB", "#591c2b", "#FBEAE4"];
+    const pal = flowerColors() || ["#F2CFCB", "#6f0f11", "#FBEAE4"];
     for (let i = 0; i < 26; i++) {
       const s = document.createElement("i");
       s.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
