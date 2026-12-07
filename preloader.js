@@ -34,7 +34,7 @@
       '    <img class="pl-giraffe-part pl-giraffe-leg pl-giraffe-leg--2" src="assets/images/giraffe-walk/giraffe-leg2.png" alt="" decoding="async">',
       '    <img class="pl-giraffe-part pl-giraffe-leg pl-giraffe-leg--3" src="assets/images/giraffe-walk/giraffe-leg3.png" alt="" decoding="async">',
       '    <img class="pl-giraffe-part pl-giraffe-leg pl-giraffe-leg--4" src="assets/images/giraffe-walk/giraffe-leg4.png" alt="" decoding="async">',
-      '    <img class="pl-giraffe-part pl-giraffe-body" src="assets/images/giraffe-walk/giraffe-body.png" alt="" decoding="async">',
+      '    <img class="pl-giraffe-part pl-giraffe-body" src="assets/images/giraffe-walk/giraffe-body-holiday.webp" alt="" decoding="async">',
       "  </div>",
       "</div>",
     ].join("");
