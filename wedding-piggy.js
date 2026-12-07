@@ -12,7 +12,7 @@
 
     const PIGGY_PREFIX = "paloma-wedding-piggy";
     const PIGGY_BG =
-      "linear-gradient(135deg, #FBF6E8 0%, #E7385A 60%, #C82847 100%)";
+      "linear-gradient(135deg, #FBF6E8 0%, #591c2b 60%, #42131f 100%)";
 
     const amountsWrap = page.querySelector("[data-wpb-amounts]");
     const amountBtns = amountsWrap

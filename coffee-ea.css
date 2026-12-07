@@ -49,7 +49,7 @@ body.coffee-page{overflow-x:clip!important}
 .cf-uls{list-style:none;margin:22px 0 34px;display:flex;flex-direction:column;gap:12px;text-align:left;max-width:400px}
 .cf-uls li{position:relative;padding-left:26px;font-size:clamp(14px,1.05vw,16px);line-height:1.5;color:var(--body)}
 .cf-uls li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;
-  background:var(--wine);box-shadow:0 0 0 4px rgba(231, 56, 90,.12)}
+  background:var(--wine);box-shadow:0 0 0 4px rgba(89, 28, 43,.12)}
 
 /* ── БЛОК МЕНЮ (как на скриншотах sjostrand: строки + фото при наведении) ── */
 .cf-menu{background:transparent;border-top:none}
@@ -62,7 +62,7 @@ body.coffee-page{overflow-x:clip!important}
 .cf-menu__row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:baseline;gap:clamp(14px,2vw,30px);
   padding:clamp(20px,2.4vw,30px) clamp(8px,1vw,16px);border-bottom:1px solid var(--eline);cursor:pointer;
   transition:background .3s var(--eease),padding-left .35s var(--eease)}
-.cf-menu__row:hover{background:rgba(231, 56, 90,.035);padding-left:clamp(16px,2vw,34px)}
+.cf-menu__row:hover{background:rgba(89, 28, 43,.035);padding-left:clamp(16px,2vw,34px)}
 .cf-menu__num{font-family:var(--fdisplay);font-size:13px;color:var(--muted);letter-spacing:.1em}
 .cf-menu__name{font-family:var(--fhead);font-size:clamp(24px,2.6vw,40px);color:var(--ink);line-height:1;transition:color .3s}
 .cf-menu__row:hover .cf-menu__name{color:var(--wine)}
@@ -233,15 +233,15 @@ body.cf-modal-open{overflow:hidden}
 .cf-svc .ea-serv__flip{height:clamp(420px,64vh,560px)}
 .cf-svc .ea-serv__face--back{justify-content:flex-start;overflow-y:auto;
   padding:clamp(30px,3vw,52px) clamp(28px,2.6vw,46px)}
-.cf-svc .ea-serv__num{color:rgba(231,56,90,.65)}
+.cf-svc .ea-serv__num{color:rgba(89, 28, 43,.65)}
 .cf-svc .ea-serv__ctitle{font-size:clamp(23px,2.2vw,36px);margin:7px 0 14px;line-height:1.1}
 /* тело по центру (как на «Оформлении») — auto сверху и снизу делит свободное
    место пополам, текст не прижат к заголовку и не «растянут» одним провалом */
 .cf-svc .ea-serv__slash{margin:auto 0;font-size:clamp(13px,1.02vw,15px);line-height:1.62}
 /* нижний блок: разделительная линия + оффер со стрелкой → + цена, прижат к низу */
 .cf-svc .ea-serv__offer{margin:0;padding-top:clamp(14px,1.6vw,18px);
-  border-top:1px solid rgba(231,56,90,.22);font-family:var(--sans);font-style:italic;
-  font-weight:400;font-size:clamp(12px,.98vw,14px);line-height:1.5;color:rgba(231,56,90,.9)}
+  border-top:1px solid rgba(89, 28, 43,.22);font-family:var(--sans);font-style:italic;
+  font-weight:400;font-size:clamp(12px,.98vw,14px);line-height:1.5;color:rgba(89, 28, 43,.9)}
 .cf-svc .ea-serv__offer::before{content:"\2192";font-style:normal;font-weight:600;margin-right:8px}
 /* цена — отдельной строкой под оффером, без стрелки и линии, крупнее */
 .cf-svc .ea-serv__price{margin:9px 0 0;padding-top:0;border-top:none;

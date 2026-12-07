@@ -117,7 +117,7 @@ body.paloma-cursor-active .cursor-trail-dot {
 
 /* На тёмном фоне — розовый кружок с тёмным текстом */
 .ink-look.on-dark {
-  background: #e7385a;
+  background: #591c2b;
 }
 .ink-look.on-dark .ink-look__label {
   color: #1b1a18;

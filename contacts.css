@@ -517,7 +517,7 @@ main.contacts-page {
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-accent, #E7385A);
+  color: var(--color-accent, #591c2b);
   margin-bottom: 14px;
 }
 .contacts-channels__title {
@@ -559,14 +559,14 @@ main.contacts-page {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(231, 56, 90, 0.06), rgba(231, 56, 90, 0));
+  background: linear-gradient(135deg, rgba(89, 28, 43, 0.06), rgba(89, 28, 43, 0));
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 .ch-card:hover {
   transform: translateY(-6px);
-  border-color: var(--color-accent, #E7385A);
-  box-shadow: 0 24px 54px rgba(231, 56, 90, 0.16);
+  border-color: var(--color-accent, #591c2b);
+  box-shadow: 0 24px 54px rgba(89, 28, 43, 0.16);
 }
 .ch-card:hover::before { opacity: 1; }
 .ch-card__icon {
@@ -577,13 +577,13 @@ main.contacts-page {
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: rgba(231, 56, 90, 0.08);
-  color: var(--color-accent, #E7385A);
+  background: rgba(89, 28, 43, 0.08);
+  color: var(--color-accent, #591c2b);
   transition: background 0.4s ease, color 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ch-card__icon svg { width: 26px; height: 26px; display: block; }
 .ch-card:hover .ch-card__icon {
-  background: var(--color-accent, #E7385A);
+  background: var(--color-accent, #591c2b);
   color: #fff;
   transform: scale(1.06) rotate(-4deg);
 }
@@ -619,7 +619,7 @@ main.contacts-page {
   transition: color 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ch-card:hover .ch-card__arrow {
-  color: var(--color-accent, #E7385A);
+  color: var(--color-accent, #591c2b);
   transform: translate(3px, -3px);
 }
 

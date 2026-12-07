@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════
    thank-you.css — страница «Заявка создана» PALOMA
    Пошаговый, читабельный экран подтверждения заказа.
-   Палитра: белый фон, розовый акцент #E7385A, графит #1b1a18.
+   Палитра: белый фон, розовый акцент #591c2b, графит #1b1a18.
    ════════════════════════════════════════════════════════ */
 
 .thank-you-page .ty-main {
@@ -11,7 +11,7 @@
   padding: clamp(28px, 4.4vw, 56px) clamp(16px, 4vw, 40px) clamp(56px, 8vw, 96px);
   padding-top: calc(var(--paloma-header-offset, 96px) + clamp(20px, 4vw, 44px));
   background:
-    radial-gradient(circle at 50% 0, rgba(231, 56, 90, 0.05), transparent 60%),
+    radial-gradient(circle at 50% 0, rgba(89, 28, 43, 0.05), transparent 60%),
     var(--paper, #FFFFFF); /* непрозрачный: под страницей «шторка» подвала */
 }
 
@@ -55,8 +55,8 @@
   text-align: left;
   padding: 16px 20px;
   border-radius: 16px;
-  background: rgba(231, 56, 90, 0.07);
-  border: 1px solid rgba(231, 56, 90, 0.18);
+  background: rgba(89, 28, 43, 0.07);
+  border: 1px solid rgba(89, 28, 43, 0.18);
   font-size: 14px;
   line-height: 1.6;
   color: rgba(27, 26, 24, 0.82);
@@ -83,7 +83,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--color-accent, #E7385A);
+  background: var(--color-accent, #591c2b);
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -162,7 +162,7 @@
 .ty-order-summary__total strong {
   font-size: 22px;
   font-weight: 700;
-  color: var(--color-accent, #E7385A);
+  color: var(--color-accent, #591c2b);
 }
 .ty-order-summary__hint {
   margin: 8px 0 0;
@@ -199,8 +199,8 @@
 }
 .ty-msg__box:focus {
   outline: none;
-  border-color: var(--color-accent, #E7385A);
-  box-shadow: 0 0 0 3px rgba(231, 56, 90, 0.12);
+  border-color: var(--color-accent, #591c2b);
+  box-shadow: 0 0 0 3px rgba(89, 28, 43, 0.12);
 }
 .ty-msg__copy {
   margin-top: 12px;
@@ -219,8 +219,8 @@
   transition: border-color .2s, background .2s, color .2s;
 }
 .ty-msg__copy:hover {
-  border-color: var(--color-accent, #E7385A);
-  color: var(--color-accent, #E7385A);
+  border-color: var(--color-accent, #591c2b);
+  color: var(--color-accent, #591c2b);
 }
 
 /* ── Кнопки мессенджеров ── */
@@ -314,8 +314,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(231, 56, 90, 0.1);
-  color: var(--color-accent, #E7385A);
+  background: rgba(89, 28, 43, 0.1);
+  color: var(--color-accent, #591c2b);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -339,8 +339,8 @@
   transition: border-color .2s, color .2s;
 }
 .ty-btn-catalog:hover {
-  border-color: var(--color-accent, #E7385A);
-  color: var(--color-accent, #E7385A);
+  border-color: var(--color-accent, #591c2b);
+  color: var(--color-accent, #591c2b);
 }
 
 /* ── Тост ── */

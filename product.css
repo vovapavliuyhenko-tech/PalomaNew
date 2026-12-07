@@ -923,13 +923,13 @@ body.product-page {
 .product-page .home-product-card__more:focus-visible,
 .product-page .home-showcase__arrow:hover,
 .product-page .home-showcase__arrow:focus-visible {
-  background: #E7385A;
-  border-color: #E7385A;
+  background: #591c2b;
+  border-color: #591c2b;
   color: #FFFFFF;
 }
 
 .product-page .home-showcase__catalog-link:hover {
-  color: #E7385A;
+  color: #591c2b;
   opacity: 1;
 }
 

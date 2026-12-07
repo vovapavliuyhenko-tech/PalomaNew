@@ -31,7 +31,7 @@
       el.setAttribute("role", "alert");
       el.style.cssText =
         "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);" +
-        "max-width:min(520px,92vw);background:#E7385A;color:#fff;" +
+        "max-width:min(520px,92vw);background:#591c2b;color:#fff;" +
         "padding:14px 20px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.22);" +
         "font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;" +
         "z-index:99999;text-align:center";

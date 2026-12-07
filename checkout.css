@@ -11,7 +11,7 @@
   --co-accent: #1B1A18;
   /* Фирменный розовый сайта (--burgundy в styles.css). Страница оплаты
      держится монохромной, и цвет здесь ровно один — кнопка заказа. */
-  --co-pink: #E7385A;
+  --co-pink: #591c2b;
   --co-error: #1B1A18;
   --co-success: #1B1A18;
   --co-radius: 12px;
@@ -265,11 +265,11 @@ body.checkout-page .co-main {
   0%,
   100% {
     transform: scale(1);
-    box-shadow: 0 2px 10px rgba(231, 56, 90, 0.18);
+    box-shadow: 0 2px 10px rgba(89, 28, 43, 0.18);
   }
   50% {
     transform: scale(1.04);
-    box-shadow: 0 12px 32px rgba(231, 56, 90, 0.38);
+    box-shadow: 0 12px 32px rgba(89, 28, 43, 0.38);
   }
 }
 
@@ -1441,12 +1441,12 @@ body.checkout-page .co-main {
   transition: border-color 0.15s, background 0.15s;
 }
 .co-messenger-option input:checked + .co-messenger-option__label {
-  border-color: #e7385a;
-  background: rgba(231, 56, 90, 0.07);
-  color: #c82847;
+  border-color: #591c2b;
+  background: rgba(89, 28, 43, 0.07);
+  color: #42131f;
 }
 .co-messenger-option input:focus-visible + .co-messenger-option__label {
-  outline: 2px solid #e7385a;
+  outline: 2px solid #591c2b;
   outline-offset: 2px;
 }
 .co-messenger__field {
@@ -1461,8 +1461,8 @@ body.checkout-page .co-main {
 .co-manager-notice {
   margin: 14px 0;
   padding: 12px 14px;
-  border-left: 3px solid #e7385a;
-  background: rgba(231, 56, 90, 0.06);
+  border-left: 3px solid #591c2b;
+  background: rgba(89, 28, 43, 0.06);
   border-radius: 0 8px 8px 0;
   font-size: 13px;
   line-height: 1.55;
@@ -1499,7 +1499,7 @@ body.checkout-page .co-main {
   width: 16px;
   height: 16px;
   margin-top: 1px;
-  color: #e7385a;
+  color: #591c2b;
 }
 
 .co-consent {
@@ -1516,7 +1516,7 @@ body.checkout-page .co-main {
   width: 18px;
   height: 18px;
   flex: none;
-  accent-color: #e7385a;
+  accent-color: #591c2b;
   cursor: pointer;
 }
 

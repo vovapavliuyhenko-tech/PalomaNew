@@ -11,7 +11,7 @@ function initSubscriptionPage() {
 
   const SUB_ID_PREFIX = "paloma-flower-subscription";
   const SUB_BG =
-    "linear-gradient(135deg, #FBF6E8 0%, #E7385A 60%, #C82847 100%)";
+    "linear-gradient(135deg, #FBF6E8 0%, #591c2b 60%, #42131f 100%)";
 
   /* Текущий выбор */
   const state = {

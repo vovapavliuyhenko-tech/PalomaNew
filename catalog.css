@@ -172,9 +172,9 @@
 }
 
 .catalog-filter-btn.is-active {
-  background: var(--color-accent, var(--burgundy, #E7385A));
+  background: var(--color-accent, var(--burgundy, #591c2b));
   color: #FFFFFF;
-  border-color: var(--color-accent, var(--burgundy, #E7385A));
+  border-color: var(--color-accent, var(--burgundy, #591c2b));
 }
 
 .catalog-filter-btn:focus-visible {
@@ -248,7 +248,7 @@
 .catalog-budget-btn:focus-visible,
 .catalog-select__trigger:focus-visible,
 .catalog-select__option:focus-visible {
-  outline: 2px solid var(--color-accent, var(--burgundy, #E7385A));
+  outline: 2px solid var(--color-accent, var(--burgundy, #591c2b));
   outline-offset: 2px;
 }
 
@@ -284,8 +284,8 @@
 }
 
 .catalog-select__trigger.is-open {
-  border-color: var(--color-accent, var(--burgundy, #E7385A));
-  color: var(--color-accent, var(--burgundy, #E7385A));
+  border-color: var(--color-accent, var(--burgundy, #591c2b));
+  color: var(--color-accent, var(--burgundy, #591c2b));
 }
 
 .catalog-select__chevron {
