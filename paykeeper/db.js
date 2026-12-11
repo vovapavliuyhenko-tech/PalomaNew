@@ -25,6 +25,9 @@ function getPool() {
     connectionTimeoutMillis: 10000,
     ssl: { rejectUnauthorized: false }, // Neon работает только по SSL
   });
+  pool.on("error", (error) => {
+    console.error("[db] idle connection error", error.code || error.message);
+  });
   return pool;
 }
 

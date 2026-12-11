@@ -20,7 +20,7 @@ const crypto = require("crypto");
 
 /* Дата сборки архива. Видна в ?a=ping — по ней проверяют, что в облако
    загрузился именно свежий paloma-pay.zip, а не старый. */
-const BUILD = "2026-11-11-menu";
+const BUILD = "2026-12-11-payment-recovery";
 
 /* ── настройки из переменных окружения функции ── */
 const PK_SERVER = (process.env.PK_SERVER || "https://paloma.server.paykeeper.ru").replace(/\/+$/, "");
@@ -246,6 +246,8 @@ async function pendingEnsure(db) {
   await db.query(
     "ALTER TABLE pending_orders ADD COLUMN IF NOT EXISTS meta jsonb NOT NULL DEFAULT '{}'::jsonb",
   );
+  await db.query("ALTER TABLE pending_orders ADD COLUMN IF NOT EXISTS checked_at timestamptz");
+  await db.query("ALTER TABLE pending_orders ADD COLUMN IF NOT EXISTS invoice_id text");
   pendingReady = true;
 }
 async function pendingStore(orderId, managerText, photos, total, meta) {
@@ -260,7 +262,7 @@ async function pendingStore(orderId, managerText, photos, total, meta) {
       " total=EXCLUDED.total, meta=EXCLUDED.meta",
     [
       orderId,
-      String(managerText || "").slice(0, 3500),
+      String(managerText || "").slice(0, 20000),
       JSON.stringify(photos || []),
       Math.round(Number(total) || 0),
       JSON.stringify(meta || {}),
@@ -380,16 +382,6 @@ async function pendingList(limit) {
   return res.rows || [];
 }
 
-async function pendingTake(orderId) {
-  if (!process.env.DATABASE_URL) return null;
-  const db = require("./db");
-  await pendingEnsure(db);
-  const res = await db.query(
-    "DELETE FROM pending_orders WHERE order_id=$1 RETURNING manager_text, photos, total, meta",
-    [orderId],
-  );
-  return res.rows && res.rows[0] ? res.rows[0] : null;
-}
 /* ── Страховочный журнал заказов ──
    Каждый заказ/заявку пишем в БД (Neon доступен, даже когда Telegram — нет),
    чтобы НИ ОДИН заказ не потерялся при сбое доставки. Помечаем, ушёл ли он в TG.
@@ -407,6 +399,8 @@ async function ordersLogEnsure(db) {
       " tg_delivered boolean NOT NULL DEFAULT false," +
       " created_at timestamptz NOT NULL DEFAULT now())",
   );
+  await db.query("ALTER TABLE orders_log ADD COLUMN IF NOT EXISTS paid_retry_at timestamptz");
+  await db.query("ALTER TABLE orders_log ADD COLUMN IF NOT EXISTS paid_sent_chats jsonb NOT NULL DEFAULT '[]'::jsonb");
   ordersLogReady = true;
 }
 /* Пишем заказ В БАЗУ ДО попытки отправки в Telegram — тогда даже если отправка
@@ -830,6 +824,49 @@ async function createInvoice(body, origin) {
     }
   }
 
+  /* Онлайн-заказ уходит менеджеру ТОЛЬКО после оплаты. Детали (полный текст +
+     фото) складываем в pending_orders — webhook об оплате достанет их и отправит
+     АВТОМАТИЧЕСКИ, без действий клиента (не нужно жать «Продолжить»). Если БД
+     недоступна — возвращаем ошибку до создания ссылки на оплату. */
+  const details = String(body.managerText || cart.names.join(", ")).slice(0, 20000);
+  const photos = bouquetPhotos(body);
+  let stashed = false;
+  try {
+    /* meta — поля клиента для CRM: webhook об оплате приходит без них. */
+    stashed = await pendingStore(orderId, details, photos, cart.total, {
+      clientName: body.clientName || "",
+      phone: body.phone || "",
+      email: body.email || "",
+      messenger: body.messengerContact || body.messenger || "",
+      items: Array.isArray(body.items) ? body.items : [],
+      deliveryInfo: body.deliveryInfo || {},
+    });
+  } catch (e) {
+    console.error("[pending] store error", orderId, e && e.message);
+  }
+
+  /* Заказ виден в панели СРАЗУ, со статусом «ждёт оплаты». Раньше он до
+     оплаты не попадал никуда: клиент уходил со страницы оплаты, и для
+     студии заказа не существовало — узнавали, только если клиент писал
+     сам. Когда деньги придут, статус сам сменится на «новый». */
+  try {
+    await require("./crm").save(
+      orderId,
+      "online_pending",
+      "⏳ ЖДЁТ ОПЛАТЫ\n№ " + orderId + "\nСумма: " +
+        cart.total.toLocaleString("ru-RU") + " ₽\n\n" + details,
+      crmMeta(body, { payment: "online", total: cart.total }),
+      "pending",
+    );
+  } catch (e) {
+    console.error("[crm] pending save skipped", e && e.message);
+  }
+
+  if (!stashed) {
+    return reply(503, {error: "Не удалось сохранить заказ. Попробуйте ещё раз."}, origin);
+  }
+
+
   const tokenRes = await pkFetch("/info/settings/token/", {
     headers: { Authorization: AUTH },
   }, 10000);
@@ -882,51 +919,7 @@ async function createInvoice(body, origin) {
 
   console.log("[paykeeper] invoice", orderId, cart.total, invoiceId);
 
-  /* Онлайн-заказ уходит менеджеру ТОЛЬКО после оплаты. Детали (полный текст +
-     фото) складываем в pending_orders — webhook об оплате достанет их и отправит
-     АВТОМАТИЧЕСКИ, без действий клиента (не нужно жать «Продолжить»). Если БД
-     недоступна — не теряем заказ: шлём сразу, пометив, что он ещё не оплачен. */
-  const details = String(body.managerText || cart.names.join(", ")).slice(0, 3500);
-  const photos = bouquetPhotos(body);
-  let stashed = false;
-  try {
-    /* meta — поля клиента для CRM: webhook об оплате приходит без них. */
-    stashed = await pendingStore(orderId, details, photos, cart.total, {
-      clientName: body.clientName || "",
-      phone: body.phone || "",
-      email: body.email || "",
-      messenger: body.messengerContact || body.messenger || "",
-      items: Array.isArray(body.items) ? body.items : [],
-      deliveryInfo: body.deliveryInfo || {},
-    });
-  } catch (e) {
-    console.error("[pending] store error", orderId, e && e.message);
-  }
-
-  /* Заказ виден в панели СРАЗУ, со статусом «ждёт оплаты». Раньше он до
-     оплаты не попадал никуда: клиент уходил со страницы оплаты, и для
-     студии заказа не существовало — узнавали, только если клиент писал
-     сам. Когда деньги придут, статус сам сменится на «новый». */
-  try {
-    await require("./crm").save(
-      orderId,
-      "online_pending",
-      "⏳ ЖДЁТ ОПЛАТЫ\n№ " + orderId + "\nСумма: " +
-        cart.total.toLocaleString("ru-RU") + " ₽\n\n" + details,
-      crmMeta(body, { payment: "online", total: cart.total }),
-      "pending",
-    );
-  } catch (e) {
-    console.error("[crm] pending save skipped", e && e.message);
-  }
-
-  if (!stashed) {
-    await notifyManager(
-      "🆕 НОВЫЙ ЗАКАЗ (⏳ ещё не оплачен)\n№ " + orderId + "\nСумма: " +
-        cart.total.toLocaleString("ru-RU") + " ₽\n\n" + details,
-    );
-    await notifyPhotos(photos, "🖼 Букеты по заказу № " + orderId);
-  }
+  await require("./db").query("UPDATE pending_orders SET invoice_id=$2 WHERE order_id=$1", [orderId, String(invoiceId)]);
 
   return reply(
     200,
@@ -962,7 +955,7 @@ async function createSplit(body, origin) {
   }
   console.log("[ypay] order", orderId, cart.total);
 
-  const details = String(body.managerText || cart.names.join(", ")).slice(0, 3500);
+  const details = String(body.managerText || cart.names.join(", ")).slice(0, 20000);
   const photos = bouquetPhotos(body);
   let stashed = false;
   try {
@@ -1005,7 +998,7 @@ async function handleYpayWebhook(event) {
     const info = await ypay.paymentInfo(orderId);
     if (info && info.paid) {
       try { await processPaid(orderId, info.sum, "", "ypay-webhook"); }
-      catch (e) { console.error("[ypay] webhook paid error", orderId, e && e.message); }
+      catch (e) { console.error("[ypay] webhook paid error", orderId, e && e.message); return {statusCode: 503, body: "retry"}; }
     }
     console.log("[ypay] webhook", orderId, info && info.status);
   }
@@ -1095,8 +1088,7 @@ async function handleNotify(body, origin) {
       return reply(200, Object.assign({ orderId }, r), origin);
     } catch (e) {
       console.error("[paid] thank-you error", orderId, e && e.message);
-      const ok = await notifyManager("✅ ОПЛАЧЕН (онлайн картой)\n№ " + orderId + (totalStr ? "\nСумма: " + totalStr : "") + "\n\n" + details);
-      return reply(200, { ok: true, orderId, delivered: ok }, origin);
+      return reply(503, {ok: false, pending: true}, origin);
     }
   }
 
@@ -1153,84 +1145,120 @@ async function pkFetch(path, opts, ms) {
 async function pkPaymentInfo(orderId) {
   if (!PK_USER || !PK_PASSWORD || !orderId) return null;
   try {
-    const res = await pkFetch("/info/payments/byorderid/?id=" + encodeURIComponent(orderId), {
-      headers: { Authorization: AUTH },
-    }, 8000);
-    if (!res.ok) {
-      console.error("[paykeeper] byorderid", orderId, res.status);
-      return null;
-    }
-    const data = await res.json().catch(() => null);
-    const list = Array.isArray(data) ? data : data && Array.isArray(data.payments) ? data.payments : null;
+    const date = (ms) => new Date(ms).toISOString().slice(0, 10);
+    const now = Date.now();
+    const params = new URLSearchParams({
+      query: orderId,
+      start_date: date(now - 31 * 86400000),
+      end_date: date(now + 86400000),
+    });
+    const options = { headers: { Authorization: AUTH } };
+    const db = require("./db");
+    await pendingEnsure(db);
+    const stored = await db.query("SELECT invoice_id FROM pending_orders WHERE order_id=$1", [orderId]);
+    const invoiceId = stored.rows[0] && stored.rows[0].invoice_id;
+    const url = invoiceId ? "/info/invoice/byid/?id=" + encodeURIComponent(invoiceId) : "/info/invoice/search/?" + params;
+    const res = await pkFetch(url, options, 8000);
+    if (!res.ok) throw new Error("invoice search HTTP " + res.status);
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : data && data.id ? [data] : null;
     if (!list) return null;
-    const ok = list.find((p) => p && /^success$/i.test(String(p.status || "")));
-    if (!ok) return { paid: false };
-    return {
-      paid: true,
-      sum: Number(ok.pay_amount != null ? ok.pay_amount : ok.sum) || 0,
-      paymentId: String(ok.id || ""),
-      clientid: String(ok.clientid || ""),
-    };
+    for (const invoice of list) {
+      if (!invoice || invoice.orderid !== orderId || invoice.status !== "paid") continue;
+      if (!/^\d+$/.test(String(invoice.paymentid))) continue;
+      const payment = await pkFetch("/info/payments/byid/?id=" + invoice.paymentid, options, 8000);
+      if (!payment.ok) throw new Error("payment lookup HTTP " + payment.status);
+      const data = await payment.json();
+      const ok = (Array.isArray(data) ? data : [data]).find((p) =>
+        p && String(p.id) === String(invoice.paymentid) && p.orderid === orderId &&
+        p.status === "success" && Number(p.pay_amount) > 0 &&
+        Number(p.pay_amount) === Number(invoice.pay_amount));
+      if (!ok) continue;
+      return {
+        paid: true,
+        sum: Number(ok.pay_amount != null ? ok.pay_amount : ok.sum) || 0,
+        paymentId: String(ok.id || ""),
+        clientid: String(ok.clientid || ""),
+      };
+    }
+    return { paid: false };
   } catch (e) {
-    console.error("[paykeeper] byorderid error", orderId, e && e.message);
+    console.error("[paykeeper] invoice verification error", orderId, e && e.message);
     return null;
   }
 }
 
-/* Уже ли проведён как оплаченный (есть запись online_paid в журнале). */
-async function alreadyPaidLogged(orderId) {
-  if (!process.env.DATABASE_URL) return false;
-  try {
-    const db = require("./db");
-    await ordersLogEnsure(db);
-    const r = await db.query(
-      "SELECT 1 FROM orders_log WHERE order_id=$1 AND kind='online_paid' LIMIT 1", [orderId],
-    );
-    return !!(r.rows && r.rows.length);
-  } catch (e) {
-    console.error("[orders_log] paid check", orderId, e && e.message);
-    return false;
+async function deliverPaid(logId, photos) {
+  const db = require("./db");
+  // Only one sender may claim the notification. A lost worker releases its lease by timeout.
+  const claim = await db.query(
+    "UPDATE orders_log SET paid_retry_at = now() + interval '5 minutes' " +
+    "WHERE id=$1 AND NOT tg_delivered AND paid_retry_at <= now() RETURNING order_id, text, paid_sent_chats", [logId]);
+  const row = claim.rows[0];
+  if (!row) return false;
+  const chats = tgChatIds();
+  if (!TG_BOT_TOKEN || !chats.length) return false;
+  const sent = new Set(row.paid_sent_chats || []);
+  for (const chat of chats) {
+    if (sent.has(chat)) continue;
+    const chunks = row.text.match(/[\s\S]{1,3500}/gu) || [];
+    let complete = true;
+    for (const chunk of chunks) {
+      if (!await sendMessageResilient(chat, chunk)) { complete = false; break; }
+    }
+    if (!complete) continue;
+    sent.add(chat);
+    await db.query("UPDATE orders_log SET paid_sent_chats=$2::jsonb WHERE id=$1", [logId, JSON.stringify([...sent])]);
+  }
+  if (!chats.every(chat => sent.has(chat))) return false;
+  await db.query("UPDATE orders_log SET tg_delivered=true, paid_retry_at=NULL WHERE id=$1", [logId]);
+  await require("./crm").markDelivered(row.order_id);
+  if (photos && photos.length) await notifyPhotos(photos, "🖼 Букеты по заказу № " + row.order_id);
+  return true;
+}
+
+async function retryPaidNotifications() {
+  const db = require("./db");
+  await ordersLogEnsure(db);
+  const due = await db.query("SELECT id FROM orders_log WHERE NOT tg_delivered AND paid_retry_at <= now() ORDER BY paid_retry_at LIMIT 5");
+  for (const row of due.rows) {
+    try { await deliverPaid(row.id); }
+    catch (e) { console.error("[paid] delivery retry", row.id, e.message); }
   }
 }
 
-/* Деньги пришли — сообщаем менеджеру и переводим заказ в CRM в «оплачен».
-   source — кто узнал об оплате (для журнала). */
 async function processPaid(orderId, amount, clientid, source, fallbackText) {
-  const amountStr = Number.isFinite(amount) && amount > 0 ? amount.toLocaleString("ru-RU") + " ₽" : "";
-  let row = null;
-  try {
-    row = await pendingTake(orderId);
-  } catch (e) {
-    console.error("[pending] take error", orderId, e && e.message);
-  }
-  if (row) {
-    const sumStr = amountStr || (row.total ? row.total.toLocaleString("ru-RU") + " ₽" : "");
-    const msg = paidTitle(orderId) + "\n№ " + orderId + (sumStr ? "\nСумма: " + sumStr : "") + "\n\n" + row.manager_text +
-      (source === "reconcile" ? "\n\nℹ️ Оповещение об оплате от PayKeeper не пришло — оплата найдена сверкой." : "");
-    const logId = await logOrder(orderId, "online_paid", msg,
-      crmMeta(row.meta, { payment: "online_paid", total: Number.isFinite(amount) && amount > 0 ? Math.round(amount) : row.total }));
-    const ok = await notifyManager(msg);
-    if (ok) await markDelivered(logId, orderId);
-    const ph = normPhotos(row.photos);
-    if (ph.length) await notifyPhotos(ph, "🖼 Букеты по заказу № " + orderId);
-    console.log("[paid]", source, orderId, "full", ok);
-    return { ok: true, delivered: ok, full: true };
-  }
-  /* Деталей нет: их уже отправил другой путь — или их не было вовсе
-     (оплата по ссылке из кабинета, сбой базы). Если оплату ещё никто не
-     проводил — шлём хотя бы короткое сообщение: факт оплаты важнее всего. */
-  if (await alreadyPaidLogged(orderId)) return { ok: true, skipped: true };
-  const msg = paidTitle(orderId) + "\n№ " + orderId + (amountStr ? "\nСумма: " + amountStr : "") +
-    (fallbackText ? "\n\n" + String(fallbackText).slice(0, 3500)
-      : "\nКлиент: " + (clientid || "—") +
-        "\n\n⚠️ Состав заказа на сервере не найден — посмотрите платёж в кабинете PayKeeper и свяжитесь с клиентом.");
-  const logId = await logOrder(orderId, "online_paid", msg, crmMeta({ clientName: clientid }, {
-    payment: "online_paid", total: Number.isFinite(amount) && amount > 0 ? Math.round(amount) : 0,
-  }));
-  const ok = await notifyManager(msg);
-  if (ok) await markDelivered(logId, orderId);
-  console.log("[paid]", source, orderId, "short", ok);
-  return { ok: true, delivered: ok, full: false };
+  const db = require("./db");
+  await pendingEnsure(db);
+  await ordersLogEnsure(db);
+  await require("./crm").ensure(db);
+  const saved = await db.withTx(async tx => {
+    await tx.query("SELECT pg_advisory_xact_lock(hashtext($1))", [orderId]);
+    const existing = await tx.query("SELECT id FROM orders_log WHERE order_id=$1 AND kind='online_paid' LIMIT 1", [orderId]);
+    if (existing.rows.length) return null;
+    const pending = await tx.query("DELETE FROM pending_orders WHERE order_id=$1 RETURNING *", [orderId]);
+    let row = pending.rows[0];
+    if (!row) {
+      const prior = await tx.query("SELECT * FROM crm_orders WHERE order_id=$1", [orderId]);
+      const crm = prior.rows[0];
+      if (crm) row = {
+        manager_text: crm.text, total: crm.total, photos: [],
+        meta: {clientName: crm.client_name, phone: crm.phone, email: crm.email,
+          messenger: crm.messenger, items: crm.items, deliveryInfo: crm.delivery},
+      };
+    }
+    const total = amount || (row && row.total) || 0;
+    const details = (row && row.manager_text) || fallbackText || ("Клиент: " + (clientid || "—"));
+    const msg = paidTitle(orderId) + "\n№ " + orderId + "\nСумма: " + total.toLocaleString("ru-RU") + " ₽\n\n" + details;
+    const meta = crmMeta(row ? row.meta : {clientName: clientid}, {payment: "online_paid", total});
+    if (!await require("./crm").save(orderId, "online_paid", msg, meta, "new", tx)) throw new Error("CRM save failed");
+    const log = await tx.query("INSERT INTO orders_log(order_id,kind,text,paid_retry_at) VALUES ($1,'online_paid',$2,now()) RETURNING id", [orderId, msg]);
+    return {id: log.rows[0].id, photos: normPhotos(row && row.photos)};
+  });
+  if (!saved) return {ok: true, skipped: true};
+  const delivered = await deliverPaid(saved.id, saved.photos);
+  console.log("[paid]", source, orderId, delivered);
+  return {ok: true, delivered};
 }
 
 /* Сверка «ждущих оплаты» с PayKeeper. Не чаще раза в минуту на экземпляр
@@ -1246,8 +1274,10 @@ async function reconcilePending(force) {
     const db = require("./db");
     await pendingEnsure(db);
     const r = await db.query(
-      "SELECT order_id FROM pending_orders WHERE created_at > now() - interval '3 days'" +
-        " ORDER BY created_at DESC LIMIT 15",
+      "WITH due AS (SELECT order_id FROM pending_orders WHERE created_at > now() - interval '30 days' " +
+      "AND (checked_at IS NULL OR checked_at < now() - interval '5 minutes') " +
+      "ORDER BY checked_at NULLS FIRST, created_at LIMIT 3 FOR UPDATE SKIP LOCKED) " +
+      "UPDATE pending_orders p SET checked_at=now() FROM due WHERE p.order_id=due.order_id RETURNING p.order_id",
     );
     rows = r.rows || [];
   } catch (e) {
@@ -1260,8 +1290,10 @@ async function reconcilePending(force) {
     const info = await paymentInfoFor(id);
     if (require("./ypay").isSplitOrder(id)) split.push(id.slice(0, 7) + "…:" + (info ? info.status : "нет ответа"));
     if (info && info.paid) {
-      await processPaid(id, info.sum, info.clientid, "reconcile");
-      paid.push(id);
+      try {
+        await processPaid(id, info.sum, info.clientid, "reconcile");
+        paid.push(id);
+      } catch (e) { console.error("[reconcile] process failed", id, e.message); }
     }
   }
   if (paid.length) console.log("[reconcile] проведены", paid.join(", "));
@@ -1306,18 +1338,13 @@ async function handleWebhook(event) {
   }
 
   /* Полное уведомление о заказе — АВТОМАТИЧЕСКИ после оплаты. Детали брали из
-     pending_orders (положили при создании счёта). pendingTake удаляет строку и
-     возвращает её атомарно: кто первый (webhook или страница thank-you), тот и
-     шлёт — дублей не будет. Клиенту НЕ нужно жать «Продолжить». */
+     pending_orders (положили перед созданием счёта). Транзакция сохраняет
+     оплату, CRM и очередь уведомления вместе. */
   try {
     await processPaid(orderid, amount, clientid, "webhook");
   } catch (e) {
-    /* Что-то сломалось — шлём хотя бы короткое подтверждение, факт оплаты не теряем. */
     console.error("[paid] webhook error", orderid, e && e.message);
-    await notifyManager(
-      "✅ ОПЛАЧЕН\n№ " + orderid + "\nСумма: " + (Number.isFinite(amount) ? amount.toLocaleString("ru-RU") : sum) +
-        " ₽\nКлиент: " + (clientid || "—"),
-    );
+    return {statusCode: 503, body: "retry"};
   }
 
   return {
@@ -1345,6 +1372,7 @@ module.exports.handler = async function handler(event) {
     try {
       /* Заодно — сверка оплат: если оповещение PayKeeper не дошло,
          оплаченный заказ всё равно уйдёт в бот и CRM. */
+      await retryPaidNotifications().catch(e => console.error("[paid] retry", e.message));
       const rec = await reconcilePending(true).catch((e) => ({ error: e && e.message }));
       let n = 0;
       try { n = await require("./marking").releaseExpired(); } catch (e) { console.error("[marking] timer", e && e.message); }
@@ -1393,6 +1421,7 @@ module.exports.handler = async function handler(event) {
   /* ── Сверка оплат с PayKeeper. Без токена: ничего не отдаёт, только
      проводит уже оплаченные заказы. Дёргают CRM и страница «спасибо». ── */
   if (action === "reconcile") {
+    await retryPaidNotifications().catch(e => console.error("[paid] retry", e.message));
     const rec = await reconcilePending(false).catch((e) => ({ ok: false, error: e && e.message }));
     return reply(200, { ok: !!rec.ok, checked: rec.checked || 0, paid: (rec.paid || []).length, split: rec.split || [], throttled: !!rec.throttled }, origin);
   }

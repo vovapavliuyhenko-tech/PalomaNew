@@ -68,7 +68,7 @@ function jsonOr(value, fallback) {
 /* Сохранить заказ/заявку. Повторный вызов по тому же номеру обновляет
    данные, но НЕ трогает статус и заметку — их ведёт менеджер руками,
    и приход webhook об оплате не должен сбрасывать их в «новый». */
-async function save(orderId, kind, text, meta, initialStatus) {
+async function save(orderId, kind, text, meta, initialStatus, transaction) {
   if (!process.env.DATABASE_URL) return false;
   const id = str(orderId, 64);
   if (!id) return false;
@@ -77,7 +77,7 @@ async function save(orderId, kind, text, meta, initialStatus) {
   try {
     const db = require("./db");
     await ensure(db);
-    await db.query(
+    await (transaction || db).query(
       "INSERT INTO crm_orders" +
         " (order_id, kind, client_name, phone, email, messenger, total, items, delivery, payment, text, status)" +
         " VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12)" +
@@ -97,7 +97,7 @@ async function save(orderId, kind, text, meta, initialStatus) {
            которые менеджер поставил руками, не трогаем никогда. */
         "  status      = CASE WHEN crm_orders.status = 'pending' AND EXCLUDED.status <> 'pending'" +
         "                     THEN EXCLUDED.status ELSE crm_orders.status END," +
-        "  updated_at  = now()",
+        "  updated_at  = now() WHERE NOT (crm_orders.kind = 'online_paid' AND EXCLUDED.kind = 'online_pending')",
       [
         id,
         str(kind, 32),
@@ -109,7 +109,7 @@ async function save(orderId, kind, text, meta, initialStatus) {
         jsonOr(m.items, []),
         jsonOr(m.delivery, {}),
         str(m.payment, 32),
-        str(text, 3800),
+        str(text, 20000),
         start,
       ],
     );
@@ -329,4 +329,4 @@ async function importPending() {
   return { found: (rows.rows || []).length, imported: imported };
 }
 
-module.exports = { save, markDelivered, list, update, importLegacy, importPending, STATUSES };
+module.exports = { ensure, save, markDelivered, list, update, importLegacy, importPending, STATUSES };
