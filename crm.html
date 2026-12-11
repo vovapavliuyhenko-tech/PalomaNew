@@ -185,10 +185,12 @@
       <span class="sub" title="версия панели">v4 · ждёт оплаты</span>
       <span class="sub" id="updated"></span>
       <button class="ghost" id="btnReload">Обновить</button>
+      <button class="ghost" id="btnTelegram">Проверить Telegram</button>
       <button class="ghost" id="btnCsv">Выгрузить в Excel</button>
       <button class="ghost" id="btnExit">Выйти</button>
     </div>
 
+    <pre id="telegramResult" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#fff"></pre>
     <div class="tabs" id="tabs"></div>
 
     <!-- Свадебные копилки: взносы приходят разными заказами, менеджеру
@@ -412,6 +414,15 @@
 
   $("btnFind").addEventListener("click", function () { load(true); });
   $("q").addEventListener("keydown", function (e) { if (e.key === "Enter") load(true); });
+  $("btnTelegram").addEventListener("click", async function () {
+    var button = this, output = $("telegramResult");
+    button.disabled = true;
+    output.hidden = false;
+    output.textContent = "Проверяем соединение и отправляем тестовое сообщение в чаты бота…";
+    try { output.textContent = JSON.stringify(await api("tg-selftest"), null, 2); }
+    catch (error) { output.textContent = error.message; }
+    finally { button.disabled = false; }
+  });
   $("btnReload").addEventListener("click", function () { load(true); });
   $("btnMore").addEventListener("click", function () {
     state.offset += PAGE;
