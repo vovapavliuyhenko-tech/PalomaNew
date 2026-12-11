@@ -51,7 +51,10 @@ http.createServer((req, res) => {
   req.on("end", async () => {
     if (res.writableEnded) return;
     try {
-      const out = (await handler(toEvent(req, Buffer.concat(chunks)))) || {};
+      const payload = Buffer.concat(chunks);
+      const out = (req.url.startsWith("/telegram/")
+        ? await require("./telegram-relay").telegramRelay(req, payload)
+        : await handler(toEvent(req, payload))) || {};
       const body = out.isBase64Encoded ? Buffer.from(out.body || "", "base64") : String(out.body == null ? "" : out.body);
       res.writeHead(out.statusCode || 200, out.headers || {});
       res.end(body);
