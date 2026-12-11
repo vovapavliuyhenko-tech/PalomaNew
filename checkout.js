@@ -780,13 +780,23 @@
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
     } catch (e) { /* приватный режим — отправим, повтор не страшен */ }
-    const name = (document.getElementById("co-name")?.value || "").trim();
-    const rub = (n) => Number(n || 0).toLocaleString("ru-RU") + " ₽";
-    const total = cart.reduce((s, i) => s + (i.price || 0) * (i.qty || 1), 0);
-    const lines = ["🛒 НЕ ЗАВЕРШИЛ ЗАКАЗ — перезвонить", "Имя: " + (name || "—"), "Телефон: " + phone, "", "В корзине:"]
-      .concat(cart.map((i) => "• " + i.name + (i.size ? " (" + i.size + ")" : "") + " × " + (i.qty || 1) + " — " + rub((i.price || 0) * (i.qty || 1))))
-      .concat(["Сумма: " + rub(total), "",
-        "Клиент начал оформление на сайте и ушёл, не нажав «Оформить». Если заказ от него всё же придёт — это сообщение можно не учитывать."]);
+    const form = collectFormData();
+    const name = String(form.name || "").trim();
+    const messenger = form.messenger || "";
+    const draft = {
+      items: cart,
+      total: calcTotals(cart).total,
+      form,
+      messenger,
+      messengerContact: messenger === "call" ? phone :
+        (document.getElementById("co-msg-" + messenger)?.value || "").trim(),
+    };
+    const lines = [
+      "🛒 КЛИЕНТ ПРЕРВАЛ ОФОРМЛЕНИЕ — проверить заказ",
+      buildManagerText(draft),
+      form.courier_note ? "Примечание курьеру: " + form.courier_note : "",
+      "Страница оформления была скрыта или закрыта. Статус оплаты нужно проверить по заказу.",
+    ].filter(Boolean);
     if (window.palomaAttribution && typeof window.palomaAttribution.text === "function") {
       try { lines.push("", window.palomaAttribution.text()); } catch (e) { /* без источника */ }
     }
@@ -800,9 +810,15 @@
         managerText: lines.join("\n"),
         clientName: name,
         phone: phone,
-        deliveryInfo: { page: "checkout-abandon", source: "Оформление заказа" },
+        items: cart,
+        messengerContact: draft.messengerContact,
+        deliveryInfo: Object.assign(deliveryInfo(draft), { page: "checkout-abandon", source: "Оформление заказа" }),
       }),
-    }).catch(() => { /* не мешаем уходу со страницы */ });
+    }).then((response) => {
+      if (!response.ok) throw new Error("Draft notification failed");
+    }).catch(() => {
+      try { sessionStorage.removeItem(key); } catch (e) { /* private mode */ }
+    });
     if (window.palomaGoal) window.palomaGoal("checkout_abandon");
   }
   document.addEventListener("visibilitychange", () => {
