@@ -17,6 +17,7 @@ require("./paloma-products.js");
 const decemberOrnaments = new Set([
   "ny28", "ny29", "ny30", "ny31", "ny32", "ny33", "ny34", "ny35",
   "ny36", "ny37", "ny38", "ny39", "ny40", "ny41", "ny42", "ny43",
+  "ny-paloma-d745", "ny-paloma-04db", "ny-paloma-f294", "ny-paloma-7badd", "ny-paloma-6c612", "ny-paloma-c67ce", "ny-paloma-8566", "ny-paloma-8567",
   "ny-paloma-8583", "ny-paloma-8584", "ny-paloma-8586", "ny-paloma-8590", "ny-paloma-8591", "ny-paloma-8594", "ny-paloma-8997", "ny-paloma-8996", "ny-paloma-8992", "ny-paloma-8991",
 ]);
 

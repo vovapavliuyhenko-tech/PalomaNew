@@ -7519,5 +7519,181 @@ window.PALOMA_PRODUCTS = [
     "addons": [],
     "priceFrom": false,
     "photoSize": null
+  },
+  {
+    "id": "ny-paloma-d745",
+    "slug": "ny-paloma-d745",
+    "name": "Белая бумажная луковица",
+    "desc": "11 × 10 см.",
+    "price": 280,
+    "image": "images/paloma/catalog/ny-paloma-d745.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-04db",
+    "slug": "ny-paloma-04db",
+    "name": "Белая бумажная ёлочка",
+    "desc": "9,6 × 15 см.",
+    "price": 350,
+    "image": "images/paloma/catalog/ny-paloma-04db.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-f294",
+    "slug": "ny-paloma-f294",
+    "name": "Белая бумажная конфета",
+    "desc": "7,2 × 15 см.",
+    "price": 350,
+    "image": "images/paloma/catalog/ny-paloma-f294.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-7badd",
+    "slug": "ny-paloma-7badd",
+    "name": "Белый шар Karlsbach с кисточкой",
+    "desc": "Шар с жемчужной вышивкой и кисточкой, 24 см.",
+    "price": 2550,
+    "image": "images/paloma/catalog/ny-paloma-7badd.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-6c612",
+    "slug": "ny-paloma-6c612",
+    "name": "Золотой фигурный подвес",
+    "desc": "Крупный подвес из золотистого стекла для ёлки и интерьера.",
+    "price": 4000,
+    "image": "images/paloma/catalog/ny-paloma-6c612.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-c67ce",
+    "slug": "ny-paloma-c67ce",
+    "name": "Янтарный стеклянный подвес",
+    "desc": "Ручная работа, 22 × 13 см.",
+    "price": 4500,
+    "image": "images/paloma/catalog/ny-paloma-c67ce.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8566",
+    "slug": "ny-paloma-8566",
+    "name": "Матовый зелёный шар",
+    "desc": "Стекло, 10 см.",
+    "price": 620,
+    "image": "images/paloma/catalog/ny-paloma-8566.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8567",
+    "slug": "ny-paloma-8567",
+    "name": "Зелёная шишка",
+    "desc": "Стекло, 7 × 15 см.",
+    "price": 1600,
+    "image": "images/paloma/catalog/ny-paloma-8567.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
   }
 ];
