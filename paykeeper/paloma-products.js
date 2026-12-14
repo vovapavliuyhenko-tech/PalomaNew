@@ -7299,5 +7299,225 @@ window.PALOMA_PRODUCTS = [
     "addons": [],
     "priceFrom": false,
     "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8583",
+    "slug": "ny-paloma-8583",
+    "name": "Золотая балерина",
+    "desc": "Полирезин, 13,5 × 2,5 × 5 см.",
+    "price": 850,
+    "image": "images/paloma/catalog/ny-paloma-8583.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8584",
+    "slug": "ny-paloma-8584",
+    "name": "Макаронс",
+    "desc": "Стекло, 8 × 5 × 5 см.",
+    "price": 530,
+    "image": "images/paloma/catalog/ny-paloma-8584.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8586",
+    "slug": "ny-paloma-8586",
+    "name": "Красная лошадь",
+    "desc": "Полирезин, 6,5 × 7,5 × 2 см.",
+    "price": 580,
+    "image": "images/paloma/catalog/ny-paloma-8586.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8590",
+    "slug": "ny-paloma-8590",
+    "name": "Чёрное яйцо Фаберже",
+    "desc": "Подвес Karlsbach, 9 × 6 см.",
+    "price": 3000,
+    "image": "images/paloma/catalog/ny-paloma-8590.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8591",
+    "slug": "ny-paloma-8591",
+    "name": "Розовый воздушный шар",
+    "desc": "Подвес Karlsbach, 15 см.",
+    "price": 3000,
+    "image": "images/paloma/catalog/ny-paloma-8591.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8594",
+    "slug": "ny-paloma-8594",
+    "name": "Белый шар",
+    "desc": "Ёлочный шар Karlsbach, 8 см.",
+    "price": 650,
+    "image": "images/paloma/catalog/ny-paloma-8594.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8997",
+    "slug": "ny-paloma-8997",
+    "name": "Новогодняя открытка PALOMA №1",
+    "desc": "Новогодняя коллекция PALOMA. Одна открытка.",
+    "price": 100,
+    "image": "images/paloma/catalog/ny-paloma-8997.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8996",
+    "slug": "ny-paloma-8996",
+    "name": "Новогодняя открытка PALOMA №2",
+    "desc": "Новогодняя коллекция PALOMA. Одна открытка.",
+    "price": 100,
+    "image": "images/paloma/catalog/ny-paloma-8996.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8992",
+    "slug": "ny-paloma-8992",
+    "name": "Новогодняя открытка PALOMA №3",
+    "desc": "Новогодняя коллекция PALOMA. Одна открытка.",
+    "price": 100,
+    "image": "images/paloma/catalog/ny-paloma-8992.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8991",
+    "slug": "ny-paloma-8991",
+    "name": "Новогодняя открытка PALOMA №4",
+    "desc": "Новогодняя коллекция PALOMA. Одна открытка.",
+    "price": 100,
+    "image": "images/paloma/catalog/ny-paloma-8991.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
   }
 ];
