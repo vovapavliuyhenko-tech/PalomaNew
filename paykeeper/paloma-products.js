@@ -2757,7 +2757,7 @@ window.PALOMA_PRODUCTS = [
     "name": "Белый шоколад chocoMe «Миндаль и кунжут»",
     "slug": "chocome-carre-white-mindal-kunzhut",
     "badge": null,
-    "image": "images/paloma/catalog/acc31.jpg",
+    "image": "images/paloma/catalog/acc31-winter.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
     "price": 1200,
     "sizes": [
@@ -2769,7 +2769,7 @@ window.PALOMA_PRODUCTS = [
     ],
     "addons": [],
     "categories": [
-      "vases"
+      "vases", "newyear"
     ],
     "composition": "Белый «светлый» шоколад ручной работы (какао-масло, сахар, цельное молоко, сухое обезжиренное молоко, масло, эмульгатор: лецитин, натуральный ароматизатор ванили), миндаль из Сицилии, чёрный кунжут, соль",
     "placeholderGradient": {
@@ -2965,7 +2965,7 @@ window.PALOMA_PRODUCTS = [
     "name": "Горький шоколад chocoMe «Три ягоды»",
     "slug": "chocome-entree-tri-yagody",
     "badge": null,
-    "image": "images/paloma/catalog/acc39.jpg",
+    "image": "images/paloma/catalog/acc39-winter.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
     "price": 1700,
     "sizes": [
@@ -2977,7 +2977,7 @@ window.PALOMA_PRODUCTS = [
     ],
     "addons": [],
     "categories": [
-      "vases"
+      "vases", "newyear"
     ],
     "composition": "Горький шоколад ручной работы (какао-масса, сахар, какао-масло, эмульгатор: лецитин, натуральный ароматизатор ванили), лиофилизированная чёрная смородина, лиофилизированная клубника, лиофилизированная малина",
     "placeholderGradient": {
