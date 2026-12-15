@@ -166,6 +166,27 @@
     border-color 0.25s ease;
 }
 
+/* Reserve space above the horizontal scroll row for the holiday hat. */
+.catalog-filters:has(.catalog-filter-btn[data-filter="newyear"]:not([hidden])) {
+  padding-top: 10px;
+}
+
+.catalog-filter-btn[data-filter="newyear"] {
+  position: relative;
+}
+
+.catalog-filter-btn[data-filter="newyear"]::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: -3px;
+  width: 25px;
+  height: 16px;
+  background: url("assets/images/santa-hat.webp") center / contain no-repeat;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
 .catalog-filter-btn:hover {
   border-color: var(--color-text, var(--ink, #1B1A18));
   background: var(--color-bg-alt, var(--cream, #FFFFFF));
