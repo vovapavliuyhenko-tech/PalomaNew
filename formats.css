@@ -294,4 +294,18 @@
 #ea-home .ea-hero__static { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Главная: текст блока «Оформляем» шире */
-#ea-home .ea-hero__lead{max-width:720px;font-size:clamp(14px,1.05vw,17px)}
+#ea-home .ea-hero__lead,
+#ea-home .ea-philo__p {
+  max-width: 720px;
+  font-family: var(--fsans);
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  #ea-home .ea-hero__lead,
+  #ea-home .ea-philo__p { line-height: 1.6 !important; }
+}
