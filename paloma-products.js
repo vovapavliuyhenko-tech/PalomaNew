@@ -5164,8 +5164,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Текстиль, золотое напыление"
   },
@@ -5204,8 +5203,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Пенопласт, текстиль"
   },
@@ -5244,8 +5242,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -5284,8 +5281,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Флок"
   },
@@ -5324,8 +5320,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Флок"
   },
@@ -5364,8 +5359,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Флок"
   },
@@ -5404,8 +5398,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло, флок"
   },
@@ -5444,8 +5437,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло, флок"
   },
@@ -5484,8 +5476,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -5524,8 +5515,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -5564,8 +5554,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -5604,8 +5593,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -5644,8 +5632,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -5684,8 +5671,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Флок"
   },
@@ -5724,8 +5710,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Флок"
   },
@@ -5764,8 +5749,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Флок"
   },
@@ -5804,8 +5788,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Бумага"
   },
@@ -5844,8 +5827,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Бумага"
   },
@@ -5884,8 +5866,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло прозрачное"
   },
@@ -5924,8 +5905,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло прозрачное"
   },
@@ -5964,8 +5944,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -6004,8 +5983,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло красное"
   },
@@ -6044,8 +6022,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -6084,8 +6061,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -6124,8 +6100,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Стекло"
   },
@@ -6164,8 +6139,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Пластик"
   },
@@ -6204,8 +6178,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": false,
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "composition": "Акриловое стекло"
   },
@@ -6217,8 +6190,7 @@ window.PALOMA_PRODUCTS = [
     "price": 420,
     "image": "images/paloma/catalog/ny-vetka-kristally-bezh.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6240,8 +6212,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1000,
     "image": "images/paloma/catalog/ny-karlsbach-serebristo-zeleny.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6263,8 +6234,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1200,
     "image": "images/paloma/catalog/ny-karlsbach-zolotaya-sosulka.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6286,8 +6256,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1180,
     "image": "images/paloma/catalog/ny-karlsbach-biryuzovy.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6309,8 +6278,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1500,
     "image": "images/paloma/catalog/ny-karlsbach-konus.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6332,8 +6300,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1700,
     "image": "images/paloma/catalog/ny-karlsbach-tsirk.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6355,8 +6322,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1200,
     "image": "images/paloma/catalog/ny-karlsbach-konfeta.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6378,8 +6344,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1400,
     "image": "images/paloma/catalog/ny-serdtse-zoloto.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6401,8 +6366,7 @@ window.PALOMA_PRODUCTS = [
     "price": 2600,
     "image": "images/paloma/catalog/ny-shar-kristally-shnur.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6424,8 +6388,7 @@ window.PALOMA_PRODUCTS = [
     "price": 800,
     "image": "images/paloma/catalog/ny-shar-paetki-shampan.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6447,8 +6410,7 @@ window.PALOMA_PRODUCTS = [
     "price": 370,
     "image": "images/paloma/catalog/ny-flok-bezh-lukovitsa.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6470,8 +6432,7 @@ window.PALOMA_PRODUCTS = [
     "price": 370,
     "image": "images/paloma/catalog/ny-flok-bezh-polosy.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6493,8 +6454,7 @@ window.PALOMA_PRODUCTS = [
     "price": 370,
     "image": "images/paloma/catalog/ny-flok-bezh-romby.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6516,8 +6476,7 @@ window.PALOMA_PRODUCTS = [
     "price": 370,
     "image": "images/paloma/catalog/ny-flok-bezh-shar.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6539,8 +6498,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1500,
     "image": "images/paloma/catalog/ny-rakushka-zhemchug.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6562,8 +6520,7 @@ window.PALOMA_PRODUCTS = [
     "price": 580,
     "image": "images/paloma/catalog/ny-serdtse-serebro.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6585,8 +6542,7 @@ window.PALOMA_PRODUCTS = [
     "price": 850,
     "image": "images/paloma/catalog/ny-paloma-8583.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6608,8 +6564,7 @@ window.PALOMA_PRODUCTS = [
     "price": 530,
     "image": "images/paloma/catalog/ny-paloma-8584.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6631,8 +6586,7 @@ window.PALOMA_PRODUCTS = [
     "price": 580,
     "image": "images/paloma/catalog/ny-paloma-8586.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6654,8 +6608,7 @@ window.PALOMA_PRODUCTS = [
     "price": 3000,
     "image": "images/paloma/catalog/ny-paloma-8590.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6677,8 +6630,7 @@ window.PALOMA_PRODUCTS = [
     "price": 3000,
     "image": "images/paloma/catalog/ny-paloma-8591.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6700,8 +6652,7 @@ window.PALOMA_PRODUCTS = [
     "price": 650,
     "image": "images/paloma/catalog/ny-paloma-8594.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6815,8 +6766,7 @@ window.PALOMA_PRODUCTS = [
     "price": 280,
     "image": "images/paloma/catalog/ny-paloma-d745.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6838,8 +6788,7 @@ window.PALOMA_PRODUCTS = [
     "price": 350,
     "image": "images/paloma/catalog/ny-paloma-04db.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6861,8 +6810,7 @@ window.PALOMA_PRODUCTS = [
     "price": 350,
     "image": "images/paloma/catalog/ny-paloma-f294.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6884,8 +6832,7 @@ window.PALOMA_PRODUCTS = [
     "price": 2550,
     "image": "images/paloma/catalog/ny-paloma-7badd.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6907,8 +6854,7 @@ window.PALOMA_PRODUCTS = [
     "price": 4000,
     "image": "images/paloma/catalog/ny-paloma-6c612.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6930,8 +6876,7 @@ window.PALOMA_PRODUCTS = [
     "price": 4500,
     "image": "images/paloma/catalog/ny-paloma-c67ce.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6953,8 +6898,7 @@ window.PALOMA_PRODUCTS = [
     "price": 620,
     "image": "images/paloma/catalog/ny-paloma-8566.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6976,8 +6920,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1600,
     "image": "images/paloma/catalog/ny-paloma-8567.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -6999,8 +6942,7 @@ window.PALOMA_PRODUCTS = [
     "price": 320,
     "image": "images/paloma/catalog/ny-paloma-2b9cd.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7022,8 +6964,7 @@ window.PALOMA_PRODUCTS = [
     "price": 300,
     "image": "images/paloma/catalog/ny-paloma-8b1a.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7045,8 +6986,7 @@ window.PALOMA_PRODUCTS = [
     "price": 890,
     "image": "images/paloma/catalog/ny-paloma-b225.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7068,8 +7008,7 @@ window.PALOMA_PRODUCTS = [
     "price": 830,
     "image": "images/paloma/catalog/ny-paloma-fbe8.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7091,8 +7030,7 @@ window.PALOMA_PRODUCTS = [
     "price": 670,
     "image": "images/paloma/catalog/ny-paloma-8570.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7114,8 +7052,7 @@ window.PALOMA_PRODUCTS = [
     "price": 640,
     "image": "images/paloma/catalog/ny-paloma-8576.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7137,8 +7074,7 @@ window.PALOMA_PRODUCTS = [
     "price": 650,
     "image": "images/paloma/catalog/ny-paloma-8577.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7160,8 +7096,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1800,
     "image": "images/paloma/catalog/ny-paloma-8578.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7183,8 +7118,7 @@ window.PALOMA_PRODUCTS = [
     "price": 670,
     "image": "images/paloma/catalog/ny-paloma-8579.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7206,8 +7140,7 @@ window.PALOMA_PRODUCTS = [
     "price": 600,
     "image": "images/paloma/catalog/ny-paloma-8580.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7229,8 +7162,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1800,
     "image": "images/paloma/catalog/ny-paloma-8581.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7252,8 +7184,7 @@ window.PALOMA_PRODUCTS = [
     "price": 650,
     "image": "images/paloma/catalog/ny-paloma-8582.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7275,8 +7206,7 @@ window.PALOMA_PRODUCTS = [
     "price": 1200,
     "image": "images/paloma/catalog/ny-paloma-8587.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7298,8 +7228,7 @@ window.PALOMA_PRODUCTS = [
     "price": 850,
     "image": "images/paloma/catalog/ny-paloma-8588.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [
@@ -7321,8 +7250,7 @@ window.PALOMA_PRODUCTS = [
     "price": 950,
     "image": "images/paloma/catalog/ny-paloma-8589.jpg",
     "categories": [
-      "newyear",
-      "season"
+      "newyear"
     ],
     "badge": "Новинка",
     "sizes": [

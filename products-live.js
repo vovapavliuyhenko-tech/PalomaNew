@@ -143,6 +143,9 @@
     }
     list = list.map(function (p) {
       var categories = p.categories || [];
+      if (categories.includes("newyear") && !categories.includes("compositions") && !/^ny-paloma-899[1267]$/.test(p.id)) {
+        return Object.assign({}, p, { categories: categories.filter(function (cat) { return cat !== "season"; }) });
+      }
       if (categories.indexOf("season") >= 0 ||
           (categories.indexOf("newyear") < 0 && categories.indexOf("amaryllis") < 0)) return p;
       return Object.assign({}, p, { categories: categories.concat("season") });
