@@ -1205,18 +1205,6 @@ if (!window.PALOMA_COFFEE_MENU) {
       "imageBg": "linear-gradient(160deg,#efe6dc 0%,#d8c3ad 55%,#a88a6c 100%)"
     },
     {
-      "id": "menu-schaste-8",
-      "num": "127",
-      "title": "Мини-пралине «Счастье», 20 шт. Ассорти",
-      "category": "schaste",
-      "price": 2200,
-      "priceLabel": "2 200 ₽",
-      "volumes": "",
-      "desc": "20 мини-пралине разных вкусов: фундук, грецкий орех с карамелью, кокос, имбирь с семенами чиа, малина с розовым перцем и другие — в молочном шоколаде. Масса 170 г, 548 ккал / 100 г.",
-      "image": "images/paloma/catalog/schaste-mini-20.jpg",
-      "imageBg": "linear-gradient(160deg,#efe6dc 0%,#d8c3ad 55%,#a88a6c 100%)"
-    },
-    {
       "id": "menu-schaste-9",
       "num": "128",
       "title": "Мини-пралине «Счастье», 36 шт. Ассорти",
@@ -1241,42 +1229,6 @@ if (!window.PALOMA_COFFEE_MENU) {
       "imageBg": "linear-gradient(160deg,#efe6dc 0%,#d8c3ad 55%,#a88a6c 100%)"
     },
     {
-      "id": "menu-schaste-11",
-      "num": "130",
-      "title": "Печенье «Ангел счастья»",
-      "category": "schaste",
-      "price": 630,
-      "priceLabel": "630 ₽",
-      "volumes": "",
-      "desc": "Домашнее кунжутное печенье в форме ангела с морской солью и ганашем из молочного шоколада. Печётся по рецептам, которые фабрика «Счастье» хранит больше десяти лет. Масса 100 г, 449 ккал / 100 г.",
-      "image": "images/paloma/catalog/schaste-angel.jpg",
-      "imageBg": "linear-gradient(160deg,#efe6dc 0%,#d8c3ad 55%,#a88a6c 100%)"
-    },
-    {
-      "id": "menu-schaste-12",
-      "num": "131",
-      "title": "Печенье «Сердце счастья»",
-      "category": "schaste",
-      "price": 630,
-      "priceLabel": "630 ₽",
-      "volumes": "",
-      "desc": "Имбирное печенье в форме сердца с начинкой из клюквы и белого шоколада с розовым перцем. Из коллекции печенья Friends фабрики «Счастье». Масса 90 г, 310 ккал / 100 г.",
-      "image": "images/paloma/catalog/schaste-serdce.jpg",
-      "imageBg": "linear-gradient(160deg,#efe6dc 0%,#d8c3ad 55%,#a88a6c 100%)"
-    },
-    {
-      "id": "menu-schaste-13",
-      "num": "132",
-      "title": "Печенье «Шоколадный Мишка»",
-      "category": "schaste",
-      "price": 630,
-      "priceLabel": "630 ₽",
-      "volumes": "",
-      "desc": "Домашнее шоколадное печенье в форме мишки с ганашем из белого шоколада. Из коллекции печенья Friends фабрики «Счастье».",
-      "image": "images/paloma/catalog/schaste-mishka.jpg",
-      "imageBg": "linear-gradient(160deg,#efe6dc 0%,#d8c3ad 55%,#a88a6c 100%)"
-    },
-    {
       "id": "menu-schaste-14",
       "num": "133",
       "title": "Молочный шоколад «Счастье» Kids",
@@ -1286,18 +1238,6 @@ if (!window.PALOMA_COFFEE_MENU) {
       "volumes": "",
       "desc": "Молочный шоколад из детской коллекции «Счастье» KIDS — в сказочной коробочке les petits Chocolats.",
       "image": "images/paloma/catalog/schaste-kids-shokolad.jpg",
-      "imageBg": "linear-gradient(160deg,#efe6dc 0%,#d8c3ad 55%,#a88a6c 100%)"
-    },
-    {
-      "id": "menu-schaste-15",
-      "num": "134",
-      "title": "Набор конфет «Счастье» KIDS",
-      "category": "schaste",
-      "price": 690,
-      "priceLabel": "690 ₽",
-      "volumes": "",
-      "desc": "Детская коллекция «Счастье»: 6 мини-пралине в молочном шоколаде с любимыми детскими вкусами — малина, клубника, кокос, ваниль и печенье. В сказочной коробочке KIDS. Масса 51 г, 558 ккал / 100 г.",
-      "image": "images/paloma/catalog/schaste-kids-nabor.jpg",
       "imageBg": "linear-gradient(160deg,#efe6dc 0%,#d8c3ad 55%,#a88a6c 100%)"
     },
     {
