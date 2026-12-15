@@ -147,19 +147,6 @@
                     </div>
                   </a>
 
-                  <a href="catalog.html?cat=autumn"
-                     class="catalog-nav-item" data-cursor="hover" data-season-tab="autumn" hidden>
-                    <div class="catalog-nav-item__icon" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-                        <path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/>
-                        <path d="M5 19c3-4 6-7 10-10"/>
-                      </svg>
-                    </div>
-                    <div class="catalog-nav-item__body">
-                      <span class="catalog-nav-item__title">Осень</span>
-                      <span class="catalog-nav-item__sub">Сезонные букеты</span>
-                    </div>
-                  </a>
 
                   <a href="catalog.html?cat=online"
                      class="catalog-nav-item" data-cursor="hover">
@@ -443,10 +430,9 @@
       <button type="button" class="catalog-filter-btn is-active" data-filter="all" aria-pressed="true">Все</button>
       <!-- Сезонная вкладка. Спрятана в разметке и появляется сама, когда в
            каталоге есть хоть один товар с этим разделом (products-live.js).
-           Управляется галочкой «Осень» в панели каталога. -->
+           Управляется в панели каталога. -->
       <button type="button" class="catalog-filter-btn" data-filter="newyear" aria-pressed="false" data-season-tab="newyear" hidden>Новый год</button>
       <button type="button" class="catalog-filter-btn" data-filter="amaryllis" aria-pressed="false" data-season-tab="amaryllis" hidden>Амариллисы в воске</button>
-      <button type="button" class="catalog-filter-btn" data-filter="autumn" aria-pressed="false" data-season-tab="autumn" hidden>Осень</button>
       <!-- Праздничная вкладка. Показывается сама, когда в каталоге появляется
            хоть один товар с этим разделом, и так же сама исчезает, когда их
            не остаётся. Управляется галочкой в панели каталога. -->
@@ -765,7 +751,7 @@
   </div>
 
   <script src="paloma-products.js?v=p66"></script>
-  <script src="products-live.js?v=29"></script>
+  <script src="products-live.js?v=30"></script>
   <script src="catalog-data.js?v=p57"></script>
   <script src="preloader.js?v=giraffe1"></script>
   <script src="attribution.js?v=2"></script>

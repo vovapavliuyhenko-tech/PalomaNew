@@ -44,15 +44,8 @@
     try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return false; }
   }
 
-  /* ── Разделы, закреплённые в коде ────────────────────────────────────────
-     Товар попадает в раздел галочкой в панели каталога. Здесь — дополнение
-     к ней: товары, которые владелец попросил включить в раздел сразу, не
-     дожидаясь галочки. «Авторская Осень» заведена через панель в
-     «Авторских» и 17.09.2026 добавлена в «Осень». Снять — убрать строку;
-     галочку «Осень» в панели это не отменяет. */
   var PINNED_CATEGORIES = {
     acc31: ["newyear"], acc39: ["newyear"],
-    p1789461486044: ["autumn"] // «Авторская Осень»
   };
 
   /* ── Поля, исправленные в коде ───────────────────────────────────────────
@@ -62,9 +55,6 @@
   var PRODUCT_OVERRIDES = {
     acc31: { image: "images/paloma/catalog/acc31-winter.jpg" },
     acc39: { image: "images/paloma/catalog/acc39-winter.jpg" },
-    /* 24.11.2026, просьба владельца: цена «Хризантемы бигуди» 4 230 ₽.
-       Когда то же поправят в панели — строку убрать. */
-    p1793200000001: { price: 4230 },
   };
 
   /* Сняты с продажи (по просьбе владельца). Убираем из любого списка —
@@ -82,7 +72,10 @@
   };
 
   function pinCategories(list) {
-    return list.filter(function (p) { return !(p && HIDDEN_IDS[p.id]); }).map(function (p) {
+    return list.filter(function (p) { return p && !HIDDEN_IDS[p.id] && !/хризантем|бигуди|сантини|chrysant|[hx]rizantem/i.test([p.name, p.composition, p.desc, p.slug].join(" ")); }).map(function (p) {
+      if (Array.isArray(p.categories) && p.categories.includes("autumn")) {
+        p = Object.assign({}, p, { categories: p.categories.filter(function (c) { return c !== "autumn"; }) });
+      }
       if (p && Array.isArray(p.categories) && p.categories.includes("mothersday")) {
         p = Object.assign({}, p, { categories: p.categories.filter(function (c) { return c !== "mothersday"; }) });
       }
@@ -410,6 +403,8 @@
     } catch (e) { /* старые браузеры */ }
   }
 
+  apply(BUILT_IN);
+
   /* ── 1. мгновенно: последний известный список ── */
   try {
     var raw = window.localStorage && localStorage.getItem(KEY);
@@ -447,7 +442,7 @@
   }
 
   /* ── Сезонные вкладки ─────────────────────────────────────────────────────
-     Вкладка «Осень» в фильтрах каталога и в меню помечена data-season-tab и
+     Сезонная вкладка в фильтрах каталога и в меню помечена data-season-tab и
      спрятана в разметке. Показываем её, только если в каталоге есть хоть один
      товар с этим разделом: владелице достаточно поставить галочку в панели,
      а когда сезон пройдёт и галочки снимут — вкладка уйдёт сама.

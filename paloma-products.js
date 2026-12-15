@@ -869,95 +869,6 @@ window.PALOMA_PRODUCTS = [
     }
   },
   {
-    "id": "n9",
-    "desc": "Воздушный букет из хризантемы, дельфиниума и гортензии.",
-    "name": "Голубая дымка",
-    "slug": "golubaya-dymka",
-    "badge": null,
-    "image": "images/paloma/catalog/n9.jpg",
-    "pairs": "К фильтру.",
-    "price": 6900,
-    "sizes": [
-      {
-        "code": "base",
-        "label": "Базовый",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Букет «Голубая дымка» с гортензией",
-    "priceFrom": true,
-    "categories": [
-      "authors"
-    ],
-    "composition": "Хризантема, дельфиниум, гортензия",
-    "placeholderGradient": {
-      "main": "linear-gradient(135deg, #8f9fc0, #56607f)",
-      "hover": "linear-gradient(135deg, #7c8cae, #454f68)"
-    }
-  },
-  {
-    "id": "n10",
-    "desc": "Розовая композиция с пионовидной лилией, хризантемой и нерине.",
-    "name": "Розовый шёлк",
-    "slug": "rozoviy-shelk",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/n10.jpg",
-    "pairs": "К латте.",
-    "price": 11365,
-    "sizes": [
-      {
-        "code": "base",
-        "label": "Базовый",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Букет «Розовый шёлк» с пионовидной лилией",
-    "photoSize": null,
-    "priceFrom": true,
-    "categories": [
-      "authors"
-    ],
-    "composition": "Пионовидная лилия, хризантема, эустома, нерине",
-    "placeholderGradient": {
-      "main": "linear-gradient(135deg, #d6a0a2, #8f6668)",
-      "hover": "linear-gradient(135deg, #c48c8e, #785154)"
-    }
-  },
-  {
     "id": "n11",
     "desc": "Пышный дуобукет из гортензии и пионовидной розы.",
     "name": "Пионовый вальс",
@@ -2769,7 +2680,8 @@ window.PALOMA_PRODUCTS = [
     ],
     "addons": [],
     "categories": [
-      "vases", "newyear"
+      "vases",
+      "newyear"
     ],
     "composition": "Белый «светлый» шоколад ручной работы (какао-масло, сахар, цельное молоко, сухое обезжиренное молоко, масло, эмульгатор: лецитин, натуральный ароматизатор ванили), миндаль из Сицилии, чёрный кунжут, соль",
     "placeholderGradient": {
@@ -2977,7 +2889,8 @@ window.PALOMA_PRODUCTS = [
     ],
     "addons": [],
     "categories": [
-      "vases", "newyear"
+      "vases",
+      "newyear"
     ],
     "composition": "Горький шоколад ручной работы (какао-масса, сахар, какао-масло, эмульгатор: лецитин, натуральный ароматизатор ванили), лиофилизированная чёрная смородина, лиофилизированная клубника, лиофилизированная малина",
     "placeholderGradient": {
@@ -3802,99 +3715,6 @@ window.PALOMA_PRODUCTS = [
     "composition": "гортензия"
   },
   {
-    "id": "p1789461486044",
-    "desc": "",
-    "name": "Авторская Осень",
-    "slug": "avtorskaya-osen",
-    "badge": "Новинка",
-    "image": "https://functions.yandexcloud.net/d4ek26aklvok10biu54h?a=img&id=imu2f6wd6yw5pmz",
-    "price": 9300,
-    "sizes": [
-      {
-        "code": "one",
-        "label": "Один размер",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Осенний букет с хризантемой и антуриумом",
-    "photoSize": null,
-    "priceFrom": true,
-    "categories": [
-      "authors"
-    ],
-    "composition": "Эвкалипт, хризантема бигуди рэд, помпасная трава, львиный зев, антуриум, уплощив, леукодендрон"
-  },
-  {
-    "id": "p1790702821378",
-    "desc": "Пышная осенняя композиция: хризантемы сорта Бигуди Перпл с веточками эвкалипта в плетёной корзине. Три размера — от компактной до большой.",
-    "name": "Корзины с хризантемой бигуди и эвкалиптом",
-    "slug": "korziny-s-hrizantemoy-bigudi-i-evkaliptom",
-    "badge": null,
-    "image": "https://functions.yandexcloud.net/d4ek26aklvok10biu54h?a=img&id=imumy83a0exlba3",
-    "price": 8050,
-    "sizes": [
-      {
-        "code": "S",
-        "label": "S · малая",
-        "priceDelta": 0
-      },
-      {
-        "code": "M",
-        "label": "M · средняя",
-        "priceDelta": 2400
-      },
-      {
-        "code": "L",
-        "label": "L · большая",
-        "priceDelta": 7150
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Корзина с хризантемой и эвкалиптом",
-    "photoSize": "S",
-    "priceFrom": false,
-    "categories": [
-      "autumn",
-      "online",
-      "season",
-      "compositions"
-    ],
-    "composition": "Хризантема Бигуди Перпл, эвкалипт, плетёная корзина"
-  },
-  {
     "id": "p1791301432836",
     "desc": "Ваза-кукла «Amina» из новой коллекции Canopie — коллаборация итальянского бренда SELETTI и художницы Elena Cutolo. Оранжевое горлышко-воронка и узор из оранжевых квадратов на белом фарфоре, лицо нарисовано в стиле поп-арт. Работает и как ваза для букета, и как арт-объект сама по себе. Фарфор. Размеры 41,6 × 17,2 × 17,2 см. Поставляется в фирменной коробке Canopie.",
     "name": "Ваза SELETTI Canopie «Amina»",
@@ -4286,144 +4106,6 @@ window.PALOMA_PRODUCTS = [
     "composition": "Ашима, антуриум, амарант, каллы"
   },
   {
-    "id": "p1791800000002",
-    "desc": "Моно-букет из хризантем. На фото — 21 шт.",
-    "name": "Хризантема",
-    "slug": "hrizantema",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/mono-xrizantema.jpg",
-    "price": 5060,
-    "sizes": [
-      {
-        "code": "S",
-        "label": "S · 9 шт",
-        "priceDelta": 0
-      },
-      {
-        "code": "M",
-        "label": "M · 15 шт",
-        "priceDelta": 3120
-      },
-      {
-        "code": "L",
-        "label": "L · 21 шт",
-        "priceDelta": 6240
-      },
-      {
-        "code": "XL",
-        "label": "XL · 31 шт",
-        "priceDelta": 11440
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Монобукет из хризантем",
-    "photoSize": "L",
-    "priceFrom": false,
-    "categories": [
-      "online",
-      "mono"
-    ],
-    "composition": "Хризантема"
-  },
-  {
-    "id": "p1791800000003",
-    "desc": "Авторский букет в тёплой осенней гамме: хризантема, амариллис, горец, маттиола и стабилизированный бук.",
-    "name": "Солнечная осень",
-    "slug": "solnechnaya-osen",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/author-xrizantema-amarillis.jpg",
-    "price": 4560,
-    "sizes": [
-      {
-        "code": "base",
-        "label": "Базовый",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Букет «Солнечная осень» с хризантемой",
-    "photoSize": null,
-    "priceFrom": true,
-    "categories": [
-      "authors",
-      "autumn"
-    ],
-    "composition": "Хризантема, амариллис, горец, маттиола, стабилизированный бук"
-  },
-  {
-    "id": "p1791800000004",
-    "desc": "Большой авторский букет: гортензия, каллы, пионовидная роза, дельфиниум, амариллис, хризантема, сангисорба, антуриум и стабилизированный бук.",
-    "name": "Осенняя палитра",
-    "slug": "osennyaya-palitra",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/author-osennyaya-palitra.jpg",
-    "price": 20085,
-    "sizes": [
-      {
-        "code": "base",
-        "label": "Базовый",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Букет «Осенняя палитра» с гортензией",
-    "photoSize": null,
-    "priceFrom": true,
-    "categories": [
-      "authors",
-      "autumn"
-    ],
-    "composition": "Гортензия, каллы, роза пионовидная, дельфиниум, амариллис, хризантема, стабилизированный бук, сангисорба, антуриум"
-  },
-  {
     "id": "p1791800000006",
     "desc": "Свадебный букет: эустома, орхидея фаленопсис и каскад стабилизированного амаранта.",
     "name": "Белая орхидея",
@@ -4594,47 +4276,6 @@ window.PALOMA_PRODUCTS = [
     "composition": "Гортензия, пионовидная роза"
   },
   {
-    "id": "p1791800000010",
-    "desc": "Осенняя композиция в корзине: амариллис, хризантема, георгин, целозия, шиповник, мискантус, стабилизированные бук и эвкалипт. Георгины сейчас вне сезона — флорист соберёт букет без них или заменит их цветами в той же стилистике и гамме.",
-    "name": "Осенняя корзина",
-    "slug": "osennyaya-korzina",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/basket-osennyaya.jpg",
-    "price": 19080,
-    "sizes": [
-      {
-        "code": "base",
-        "label": "Базовый",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Осенняя корзина с амариллисом",
-    "photoSize": null,
-    "priceFrom": true,
-    "categories": [
-      "compositions",
-      "autumn"
-    ],
-    "composition": "Амариллис, хризантема, шиповник, стабилизированный бук, стабилизированный эвкалипт, целозия, мискантус"
-  },
-  {
     "id": "p1791800000011",
     "desc": "Большая корзина: голубая гортензия, георгины-помпоны, пионовидные и кустовые пионовидные розы, стабилизированный эвкалипт. Георгины сейчас вне сезона — флорист соберёт букет без них или заменит их цветами в той же стилистике и гамме.",
     "name": "Большая корзина",
@@ -4670,8 +4311,7 @@ window.PALOMA_PRODUCTS = [
     "photoSize": null,
     "priceFrom": true,
     "categories": [
-      "compositions",
-      "autumn"
+      "compositions"
     ],
     "composition": "Гортензия, кустовая пионовидная роза, пионовидная роза, стабилизированный эвкалипт"
   },
@@ -5301,58 +4941,6 @@ window.PALOMA_PRODUCTS = [
     "composition": "Эустома, калла, львиный зев"
   },
   {
-    "id": "p1791800000028",
-    "desc": "Моно-букет из крупных бордовых хризантем в матовой упаковке PALOMA. Глубокий винный цвет — самый осенний букет сезона.",
-    "name": "Бордовые хризантемы",
-    "slug": "bordovye-hrizantemy",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/mono-xrizantema-bordo-m.jpg",
-    "price": 2680,
-    "sizes": [
-      {
-        "code": "S",
-        "label": "S · 5 шт",
-        "priceDelta": 0
-      },
-      {
-        "code": "M",
-        "label": "M · 7 шт",
-        "priceDelta": 920
-      },
-      {
-        "code": "L",
-        "label": "L · 11 шт",
-        "priceDelta": 2760
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Монобукет из бордовых хризантем",
-    "photoSize": "M",
-    "priceFrom": false,
-    "categories": [
-      "autumn",
-      "season",
-      "mono"
-    ],
-    "composition": "Хризантема одноголовая"
-  },
-  {
     "id": "p1791800000029",
     "desc": "Моно-букет из нежно-розовых французских роз с волнистыми, будто кружевными лепестками. В матовой упаковке PALOMA.",
     "name": "Пудровые французские розы",
@@ -5619,44 +5207,6 @@ window.PALOMA_PRODUCTS = [
   {
     "active": true,
     "badge": "Новинка",
-    "id": "p1793200000001",
-    "slug": "xrizantema-bigudi-mama",
-    "name": "Хризантема бигуди",
-    "categories": [
-      "mono"
-    ],
-    "composition": "Хризантема бигуди",
-    "desc": "Моно-букет из бордовых хризантем бигуди в фирменной упаковке PALOMA с лентой. Пышные бархатные головки и глубокий винный оттенок — нежный и тёплый подарок для мамы. На фото — 7 шт.",
-    "image": "images/paloma/catalog/mday-xrizantema-bigudi-1.jpg",
-    "price": 4230,
-    "priceFrom": false,
-    "photoSize": "S",
-    "sizes": [
-      {
-        "code": "S",
-        "label": "S · 7 шт",
-        "priceDelta": 0
-      },
-      {
-        "code": "M",
-        "label": "M · 9 шт",
-        "priceDelta": 880
-      },
-      {
-        "code": "L",
-        "label": "L · 11 шт",
-        "priceDelta": 1760
-      },
-      {
-        "code": "XL",
-        "label": "XL · 15 шт",
-        "priceDelta": 3520
-      }
-    ]
-  },
-  {
-    "active": true,
-    "badge": "Новинка",
     "id": "p1793200000002",
     "slug": "golubaya-gortenziya-buket",
     "name": "Букет из голубых гортензий",
@@ -5689,66 +5239,6 @@ window.PALOMA_PRODUCTS = [
         "code": "XL",
         "label": "XL · 11 шт",
         "priceDelta": 3900
-      }
-    ]
-  },
-  {
-    "active": true,
-    "badge": "Новинка",
-    "id": "p1793200000003",
-    "slug": "rozovaya-xrizantema",
-    "name": "Хризантема розовая",
-    "categories": [
-      "mono"
-    ],
-    "composition": "Хризантема розовая",
-    "desc": "Моно-букет из розовых хризантем в фирменной упаковке PALOMA с лентой. Нежный розовый оттенок и пышные головки — классика для мамы. На фото — 9 шт.",
-    "image": "images/paloma/catalog/mday-xrizantema-rozovaya-1.jpg",
-    "price": 4230,
-    "priceFrom": false,
-    "photoSize": "M",
-    "sizes": [
-      {
-        "code": "S",
-        "label": "S · 7 шт",
-        "priceDelta": 0
-      },
-      {
-        "code": "M",
-        "label": "M · 9 шт",
-        "priceDelta": 1100
-      },
-      {
-        "code": "L",
-        "label": "L · 11 шт",
-        "priceDelta": 2200
-      },
-      {
-        "code": "XL",
-        "label": "XL · 15 шт",
-        "priceDelta": 4400
-      }
-    ]
-  },
-  {
-    "active": true,
-    "badge": "Новинка",
-    "id": "p1793200000004",
-    "slug": "avtorskiy-den-materi",
-    "name": "Авторский букет с туберозой",
-    "categories": [
-      "authors"
-    ],
-    "composition": "Пионовидная роза, хризантема, антуриум, львиный зев, тубероза, орнитогалум, голландская гортензия, шафердия",
-    "desc": "Авторский букет: пионовидная роза, хризантема, антуриум, львиный зев, тубероза, орнитогалум, голландская гортензия и шафердия. Собирает флорист в единственном экземпляре — точный состав и итоговую стоимость согласует менеджер.",
-    "image": "images/paloma/catalog/mday-avtorskiy-1.jpg",
-    "price": 10940,
-    "priceFrom": true,
-    "sizes": [
-      {
-        "code": "one",
-        "label": "Один размер",
-        "priceDelta": 0
       }
     ]
   },
