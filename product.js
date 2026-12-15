@@ -595,6 +595,11 @@
   /* Галерея: главное фото товара (как в базе) → ещё снимки */
   const CANOPIE_GROUP = "images/paloma/catalog/canopie-group.webp";
   const EXTRA_PHOTOS = {
+    "images/paloma/catalog/ny-paloma-composition-16.jpg": ["images/paloma/catalog/ny-paloma-composition-16-2.jpg"],
+    "images/paloma/catalog/ny-paloma-composition-12.jpg": ["images/paloma/catalog/ny-paloma-composition-12-2.jpg"],
+    "images/paloma/catalog/ny-paloma-composition-10.jpg": ["images/paloma/catalog/ny-paloma-composition-10-2.jpg"],
+    "images/paloma/catalog/ny-paloma-composition-08.jpg": ["images/paloma/catalog/ny-paloma-composition-08-2.jpg", "images/paloma/catalog/ny-paloma-composition-08-3.jpg"],
+    "images/paloma/catalog/ny-paloma-composition-03.jpg": ["images/paloma/catalog/ny-paloma-composition-03-2.jpg"],
     "images/paloma/catalog/mday-xrizantema-bigudi-1.jpg": [
       "images/paloma/catalog/mday-xrizantema-bigudi-2.jpg",
       "images/paloma/catalog/mday-xrizantema-bigudi-3.jpg",

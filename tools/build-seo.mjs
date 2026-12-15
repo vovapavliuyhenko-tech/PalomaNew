@@ -270,7 +270,7 @@ try {
   const haveNy = new Set(products.map((p) => p.id));
   let addedNy = 0;
   for (const p of prev.window.PALOMA_PRODUCTS || []) {
-    if (p && /^ny(?:\d+|-paloma-[a-z0-9]+)$/.test(p.id) && !haveNy.has(p.id) && !HIDDEN.has(p.id)) { products.push(p); addedNy++; }
+    if (p && /^ny(?:\d+|-paloma-[a-z0-9-]+)$/.test(p.id) && !haveNy.has(p.id) && !HIDDEN.has(p.id)) { products.push(p); addedNy++; }
   }
   if (addedNy) console.log("новогодних из запасного файла:", addedNy);
 } catch (e) { console.log("новогодние из запасного файла не подхватились:", e.message); }

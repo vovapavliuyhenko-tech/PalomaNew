@@ -7372,5 +7372,181 @@ window.PALOMA_PRODUCTS = [
     "addons": [],
     "priceFrom": false,
     "photoSize": null
+  },
+  {
+    "id": "ny-paloma-composition-15",
+    "slug": "ny-paloma-composition-15",
+    "name": "Композиция с красными акцентами",
+    "desc": "Новогодняя композиция PALOMA.",
+    "price": 3580,
+    "image": "images/paloma/catalog/ny-paloma-composition-15.jpg",
+    "categories": [
+      "newyear",
+      "compositions"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-composition-16",
+    "slug": "ny-paloma-composition-16",
+    "name": "Хвойный подвес с красными лентами",
+    "desc": "Новогодняя композиция PALOMA.",
+    "price": 6220,
+    "image": "images/paloma/catalog/ny-paloma-composition-16.jpg",
+    "categories": [
+      "newyear",
+      "compositions"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-composition-12",
+    "slug": "ny-paloma-composition-12",
+    "name": "Серебристая хвойная композиция",
+    "desc": "Новогодняя композиция PALOMA.",
+    "price": 7840,
+    "image": "images/paloma/catalog/ny-paloma-composition-12.jpg",
+    "categories": [
+      "newyear",
+      "compositions"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-composition-10",
+    "slug": "ny-paloma-composition-10",
+    "name": "Хвойная композиция с красными украшениями",
+    "desc": "Новогодняя композиция PALOMA.",
+    "price": 6370,
+    "image": "images/paloma/catalog/ny-paloma-composition-10.jpg",
+    "categories": [
+      "newyear",
+      "compositions"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-composition-08",
+    "slug": "ny-paloma-composition-08",
+    "name": "Зелёная новогодняя ёлочка",
+    "desc": "Новогодняя композиция PALOMA.",
+    "price": 7695,
+    "image": "images/paloma/catalog/ny-paloma-composition-08.jpg",
+    "categories": [
+      "newyear",
+      "compositions"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-composition-06",
+    "slug": "ny-paloma-composition-06",
+    "name": "Хвойная композиция в тёмной чаше",
+    "desc": "Новогодняя композиция PALOMA.",
+    "price": 7830,
+    "image": "images/paloma/catalog/ny-paloma-composition-06.jpg",
+    "categories": [
+      "newyear",
+      "compositions"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-composition-05",
+    "slug": "ny-paloma-composition-05",
+    "name": "Хвойная композиция с розовой лентой",
+    "desc": "Новогодняя композиция PALOMA.",
+    "price": 8100,
+    "image": "images/paloma/catalog/ny-paloma-composition-05.jpg",
+    "categories": [
+      "newyear",
+      "compositions"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-composition-03",
+    "slug": "ny-paloma-composition-03",
+    "name": "Новогодняя композиция с белым шаром",
+    "desc": "Новогодняя композиция PALOMA.",
+    "price": 9335,
+    "image": "images/paloma/catalog/ny-paloma-composition-03.jpg",
+    "categories": [
+      "newyear",
+      "compositions"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
   }
 ];
