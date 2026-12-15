@@ -345,10 +345,10 @@
 
 /* Chrysanthemums — protea and hydrangea mix */
 /* Самый сезон — букет пудровых хризантем (24.10.2026, вместо георгинов) */
-.home-categories__photo--chrysanthemums {
+.home-categories__photo--winter-season {
   background-image:
     linear-gradient(to bottom, rgba(27, 26, 24, 0.04) 0%, rgba(27, 26, 24, 0.18) 100%),
-    url("images/paloma/catalog/mono-xrizantema.jpg");
+    url("images/paloma/catalog/ny-paloma-composition-03.jpg");
   background-position: center 38%;
 }
 

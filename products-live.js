@@ -141,6 +141,12 @@
         if (p && /^ny(?:\d+|-paloma-[a-z0-9-]+)$/.test(p.id) && !haveNy[p.id] && !HIDDEN_IDS[p.id]) list.push(p);
       });
     }
+    list = list.map(function (p) {
+      var categories = p.categories || [];
+      if (categories.indexOf("season") >= 0 ||
+          (categories.indexOf("newyear") < 0 && categories.indexOf("amaryllis") < 0)) return p;
+      return Object.assign({}, p, { categories: categories.concat("season") });
+    });
     var cur = window.PALOMA_PRODUCTS;
     if (!Array.isArray(cur)) { window.PALOMA_PRODUCTS = list.slice(); return true; }
     if (same(cur, list)) return false;
@@ -157,8 +163,8 @@
      Если подборка пуста, блок остаётся прежним: свёрстанные карточки и
      заголовок «Онлайн-витрина». Пустая витрина на главной хуже старой. */
   var SHOWCASE_CAT = "online";
-  var SHOWCASE_TITLE = "Онлайн-витрина";
-  var SHOWCASE_LINK = "catalog.html?cat=" + SHOWCASE_CAT;
+  var SHOWCASE_TITLE = "Что подарить на Новый год";
+  var SHOWCASE_LINK = "catalog.html?cat=season";
   var SHOWCASE_MAX = 12;
 
   function esc(s) {
@@ -298,7 +304,10 @@
     var track = section.querySelector("[data-carousel-track]");
     if (!track) return false;
 
-    var picked = pickShowcase();
+    var list = window.PALOMA_PRODUCTS || [];
+    var compositions = list.filter(function (p) { return p.id.indexOf("ny-paloma-composition-") === 0; });
+    var amaryllis = list.filter(function (p) { return (p.categories || []).indexOf("amaryllis") >= 0; });
+    var picked = amaryllis.slice(0, 3).concat(compositions.slice(0, 3), amaryllis.slice(3), compositions.slice(3)).slice(0, SHOWCASE_MAX);
     if (!picked.length) return false;      // подборка пуста — оставляем как было
     if (showcaseFilled) return true;       // уже собрали, второй раз не трогаем
 
