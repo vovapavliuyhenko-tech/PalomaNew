@@ -1288,20 +1288,6 @@
     <image:image><image:loc>https://paloma.website/images/paloma/catalog/mono-french-pudra.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://paloma.website/buket/amarillis-v-voske-chernoe-zoloto/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://paloma.website/images/paloma/catalog/amarillis-vosk-chernoe-zoloto.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://paloma.website/buket/amarillis-v-voske-bordo-serebro/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://paloma.website/images/paloma/catalog/amarillis-vosk-bordo-serebro.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://paloma.website/buket/amarillis-v-voske-seryy-sviter/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -1321,13 +1307,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://paloma.website/images/paloma/catalog/amarillis-vosk-barhat-krasnyy.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://paloma.website/buket/amarillis-v-voske-zhemchuzhnyy/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://paloma.website/images/paloma/catalog/amarillis-vosk-belyy-zhemchug.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://paloma.website/buket/xrizantema-bigudi-mama/</loc>

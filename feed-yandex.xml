@@ -1853,35 +1853,9 @@
         <delivery>true</delivery>
         <pickup>true</pickup>
       </offer>
-      <offer id="p1791800000030" available="true">
-        <url>https://paloma.website/buket/amarillis-v-voske-chernoe-zoloto/</url>
-        <price>3655</price>
-        <currencyId>RUR</currencyId>
-        <categoryId>9</categoryId>
-        <picture>https://paloma.website/images/paloma/catalog/amarillis-vosk-chernoe-zoloto.jpg</picture>
-        <name>Амариллис в воске «Чёрное золото»</name>
-        <vendor>PALOMA</vendor>
-        <description>Амариллис в чёрном воске с золотой и серебряной поталью — эффектный, почти ювелирный подарок. Луковица амариллиса (гиппеаструма) покрыта воском: он удерживает влагу, поэтому поливать, подкармливать и пересаживать её не нужно — всё для цветения уже есть внутри. Поставьте в светлое тёплое место, и через несколько недель вырастет высокий цветонос с крупными цветами-колокольчиками. Долгоиграющий подарок вместо букета: радует несколько недель, на Новый год и праздники, коллегам и близким. Доставим по Новороссийску.</description>
-        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
-        <delivery>true</delivery>
-        <pickup>true</pickup>
-      </offer>
-      <offer id="p1791800000031" available="true">
-        <url>https://paloma.website/buket/amarillis-v-voske-bordo-serebro/</url>
-        <price>3655</price>
-        <currencyId>RUR</currencyId>
-        <categoryId>9</categoryId>
-        <picture>https://paloma.website/images/paloma/catalog/amarillis-vosk-bordo-serebro.jpg</picture>
-        <name>Амариллис в воске «Бордо и серебро»</name>
-        <vendor>PALOMA</vendor>
-        <description>Амариллис в глубоком бордовом воске с серебряной поталью — праздничный и благородный. Луковица амариллиса (гиппеаструма) покрыта воском: он удерживает влагу, поэтому поливать, подкармливать и пересаживать её не нужно — всё для цветения уже есть внутри. Поставьте в светлое тёплое место, и через несколько недель вырастет высокий цветонос с крупными цветами-колокольчиками. Долгоиграющий подарок вместо букета: радует несколько недель, на Новый год и праздники, коллегам и близким. Доставим по Новороссийску.</description>
-        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
-        <delivery>true</delivery>
-        <pickup>true</pickup>
-      </offer>
       <offer id="p1791800000032" available="true">
         <url>https://paloma.website/buket/amarillis-v-voske-seryy-sviter/</url>
-        <price>5250</price>
+        <price>3950</price>
         <currencyId>RUR</currencyId>
         <categoryId>9</categoryId>
         <picture>https://paloma.website/images/paloma/catalog/amarillis-vosk-sviter-seryy.jpg</picture>
@@ -1894,7 +1868,7 @@
       </offer>
       <offer id="p1791800000033" available="true">
         <url>https://paloma.website/buket/amarillis-v-voske-rozovyy-sviter/</url>
-        <price>5250</price>
+        <price>3950</price>
         <currencyId>RUR</currencyId>
         <categoryId>9</categoryId>
         <picture>https://paloma.website/images/paloma/catalog/amarillis-vosk-sviter-rozovyy.jpg</picture>
@@ -1907,26 +1881,13 @@
       </offer>
       <offer id="p1791800000034" available="true">
         <url>https://paloma.website/buket/amarillis-v-voske-krasnyy-barhat/</url>
-        <price>5650</price>
+        <price>3950</price>
         <currencyId>RUR</currencyId>
         <categoryId>9</categoryId>
         <picture>https://paloma.website/images/paloma/catalog/amarillis-vosk-barhat-krasnyy.jpg</picture>
         <name>Амариллис в бархатном воске «Красный бархат»</name>
         <vendor>PALOMA</vendor>
         <description>Амариллис в ярко-красном бархатном воске с жемчугом и белой лентой PALOMA — самый новогодний. Луковица амариллиса (гиппеаструма) покрыта воском: он удерживает влагу, поэтому поливать, подкармливать и пересаживать её не нужно — всё для цветения уже есть внутри. Поставьте в светлое тёплое место, и через несколько недель вырастет высокий цветонос с крупными цветами-колокольчиками. Долгоиграющий подарок вместо букета: радует несколько недель, на Новый год и праздники, коллегам и близким. Доставим по Новороссийску.</description>
-        <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
-        <delivery>true</delivery>
-        <pickup>true</pickup>
-      </offer>
-      <offer id="p1791800000035" available="true">
-        <url>https://paloma.website/buket/amarillis-v-voske-zhemchuzhnyy/</url>
-        <price>3655</price>
-        <currencyId>RUR</currencyId>
-        <categoryId>9</categoryId>
-        <picture>https://paloma.website/images/paloma/catalog/amarillis-vosk-belyy-zhemchug.jpg</picture>
-        <name>Амариллис в воске «Жемчужный»</name>
-        <vendor>PALOMA</vendor>
-        <description>Амариллис в белоснежном воске, обвитый нитями жемчуга, с бантом из ленты PALOMA — нежный и праздничный. Луковица амариллиса (гиппеаструма) покрыта воском: он удерживает влагу, поэтому поливать, подкармливать и пересаживать её не нужно — всё для цветения уже есть внутри. Поставьте в светлое тёплое место, и через несколько недель вырастет высокий цветонос с крупными цветами-колокольчиками. Долгоиграющий подарок вместо букета: радует несколько недель, на праздники, коллегам и близким. Доставим по Новороссийску.</description>
         <sales_notes>Доставка по Новороссийску, Геленджику, Анапе. Фото букета до отправки.</sales_notes>
         <delivery>true</delivery>
         <pickup>true</pickup>

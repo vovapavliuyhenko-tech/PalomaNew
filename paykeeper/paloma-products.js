@@ -5599,7 +5599,7 @@ window.PALOMA_PRODUCTS = [
     "slug": "amarillis-v-voske-seryy-sviter",
     "badge": "Новинка",
     "image": "images/paloma/catalog/amarillis-vosk-sviter-seryy.jpg",
-    "price": 5250,
+    "price": 3950,
     "sizes": [
       {
         "code": "one",
@@ -5640,7 +5640,7 @@ window.PALOMA_PRODUCTS = [
     "slug": "amarillis-v-voske-rozovyy-sviter",
     "badge": "Новинка",
     "image": "images/paloma/catalog/amarillis-vosk-sviter-rozovyy.jpg",
-    "price": 5250,
+    "price": 3950,
     "sizes": [
       {
         "code": "one",
@@ -5681,7 +5681,7 @@ window.PALOMA_PRODUCTS = [
     "slug": "amarillis-v-voske-krasnyy-barhat",
     "badge": "Новинка",
     "image": "images/paloma/catalog/amarillis-vosk-barhat-krasnyy.jpg",
-    "price": 5650,
+    "price": 3950,
     "sizes": [
       {
         "code": "one",
