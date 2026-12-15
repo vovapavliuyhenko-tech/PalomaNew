@@ -144,6 +144,10 @@
     }
     list = list.map(function (p) {
       var categories = p.categories || [];
+      if (/^(?:acc31|acc39|p17973504001(?:0[0-9]|1[0-7]))$/.test(p.id)) {
+        var studio = BUILT_IN.find(function (item) { return item.id === p.id; });
+        if (studio) p = Object.assign({}, p, { image: studio.image, imageHover: studio.imageHover || null });
+      }
       if (categories.includes("newyear") && !categories.includes("compositions") && !/^ny-paloma-899[1267]$/.test(p.id)) {
         return Object.assign({}, p, { categories: categories.filter(function (cat) { return cat !== "season"; }) });
       }

@@ -268,6 +268,13 @@ try {
   const prev = { window: {} };
   vm.runInNewContext(read("paloma-products.js"), prev);
   const haveNy = new Set(products.map((p) => p.id));
+  const photoById = new Map((prev.window.PALOMA_PRODUCTS || [])
+    .filter(p => /^(?:acc31|acc39|p17973504001(?:0[0-9]|1[0-7]))$/.test(p.id))
+    .map(p => [p.id, p]));
+  for (const p of products) {
+    const photo = photoById.get(p.id);
+    if (photo) Object.assign(p, { image: photo.image, imageHover: photo.imageHover || null });
+  }
   let addedNy = 0;
   for (const p of prev.window.PALOMA_PRODUCTS || []) {
     if (p && /^(?:ny(?:\d+|-paloma-[a-z0-9-]+)|p17973504001(?:0\d|1[0-7]))$/.test(p.id) && !haveNy.has(p.id) && !HIDDEN.has(p.id)) { products.push(p); addedNy++; }
