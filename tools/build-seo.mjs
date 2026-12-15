@@ -275,6 +275,9 @@ try {
   if (addedNy) console.log("новогодних из запасного файла:", addedNy);
 } catch (e) { console.log("новогодние из запасного файла не подхватились:", e.message); }
 for (const p of products) {
+  if (["acc31", "acc39"].includes(p.id) && Array.isArray(p.categories)) {
+    p.categories = p.categories.filter(category => category !== "newyear");
+  }
   if (Array.isArray(p.categories) && p.categories.some(category => category === "mothersday" || category === "autumn")) {
     p.categories = p.categories.filter(category => category !== "mothersday" && category !== "autumn");
   }

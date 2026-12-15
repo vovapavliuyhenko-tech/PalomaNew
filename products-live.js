@@ -45,7 +45,6 @@
   }
 
   var PINNED_CATEGORIES = {
-    acc31: ["newyear"], acc39: ["newyear"],
   };
 
   /* ── Поля, исправленные в коде ───────────────────────────────────────────
@@ -53,8 +52,8 @@
      отсюда перекрывает базу, поэтому, когда то же поправят в панели,
      строку лучше убрать. Сейчас пусто: правки 30.09.2026 перенесены в базу. */
   var PRODUCT_OVERRIDES = {
-    acc31: { image: "images/paloma/catalog/acc31-winter.jpg" },
-    acc39: { image: "images/paloma/catalog/acc39-winter.jpg" },
+    acc31: { categories: ["vases"], image: "images/paloma/catalog/acc31-winter.jpg" },
+    acc39: { categories: ["vases"], image: "images/paloma/catalog/acc39-winter.jpg" },
   };
 
   /* Сняты с продажи (по просьбе владельца). Убираем из любого списка —
