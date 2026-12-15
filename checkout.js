@@ -1013,7 +1013,20 @@
     };
   }
 
+  function showHolidayNotice(now = Date.now()) {
+    const paused = now >= Date.parse("2026-12-31T18:00:00+03:00") && now < Date.parse("2027-01-03T12:00:00+03:00");
+    const notice = document.getElementById("coHolidayNotice");
+    if (notice) notice.hidden = !paused;
+    return paused;
+  }
+
+  showHolidayNotice();
+
   async function handleSubmit() {
+    if (showHolidayNotice()) {
+      document.getElementById("coHolidayNotice")?.scrollIntoView({ block: "center" });
+      return;
+    }
     if (submitting) return; /* защита от двойного клика/повторной отправки */
     const cart = getCart();
     if (!cart.length) {

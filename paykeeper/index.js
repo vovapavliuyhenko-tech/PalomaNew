@@ -20,7 +20,7 @@ const crypto = require("crypto");
 
 /* Дата сборки архива. Видна в ?a=ping — по ней проверяют, что в облако
    загрузился именно свежий paloma-pay.zip, а не старый. */
-const BUILD = "2026-12-11-payment-recovery";
+const BUILD = "2026-12-15-holiday-order-pause";
 
 /* ── настройки из переменных окружения функции ── */
 const PK_SERVER = (process.env.PK_SERVER || "https://paloma.server.paykeeper.ru").replace(/\/+$/, "");
@@ -797,7 +797,12 @@ function rawBody(event) {
    Шаг 1: GET /info/settings/token/      → токен безопасности
    Шаг 2: POST /change/invoice/preview/  → invoice_id
    Ссылка: <сервер>/bill/<invoice_id>/                                   */
+function holidayOrdersPaused(now = Date.now()) {
+  return now >= Date.parse("2026-12-31T18:00:00+03:00") && now < Date.parse("2027-01-03T12:00:00+03:00");
+}
+
 async function createInvoice(body, origin) {
+  if (holidayOrdersPaused()) return reply(503, { error: "Приём заказов возобновится 3 января в 12:00 по московскому времени." }, origin);
   if (!PK_USER || !PK_PASSWORD) return reply(500, { error: "Функция не настроена" }, origin);
 
   const orderId = String(body.orderId || "").trim();
@@ -932,6 +937,7 @@ async function createInvoice(body, origin) {
    Всё остальное как у оплаты картой: детали — в pending_orders, заказ сразу
    в CRM «ждёт оплаты», в бот — только после оплаты (webhook / сверка). */
 async function createSplit(body, origin) {
+  if (holidayOrdersPaused()) return reply(503, { error: "Приём заказов возобновится 3 января в 12:00 по московскому времени." }, origin);
   const ypay = require("./ypay");
   if (!ypay.enabled()) return reply(503, { error: "Оплата Сплитом пока не подключена" }, origin);
   const orderId = String(body.orderId || "").trim();
