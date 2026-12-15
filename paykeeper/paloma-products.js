@@ -2733,7 +2733,7 @@ window.PALOMA_PRODUCTS = [
     "badge": null,
     "image": "images/paloma/catalog/acc30.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
-    "price": 1000,
+    "price": 1050,
     "sizes": [
       {
         "code": "one",
@@ -2759,7 +2759,7 @@ window.PALOMA_PRODUCTS = [
     "badge": null,
     "image": "images/paloma/catalog/acc31-winter.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
-    "price": 1200,
+    "price": 1250,
     "sizes": [
       {
         "code": "one",
@@ -2785,7 +2785,7 @@ window.PALOMA_PRODUCTS = [
     "badge": null,
     "image": "images/paloma/catalog/acc32.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
-    "price": 970,
+    "price": 1090,
     "sizes": [
       {
         "code": "one",
@@ -2837,7 +2837,7 @@ window.PALOMA_PRODUCTS = [
     "badge": null,
     "image": "images/paloma/catalog/acc34.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
-    "price": 1600,
+    "price": 1900,
     "sizes": [
       {
         "code": "one",
@@ -2863,7 +2863,7 @@ window.PALOMA_PRODUCTS = [
     "badge": null,
     "image": "images/paloma/catalog/acc35.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
-    "price": 1700,
+    "price": 1900,
     "sizes": [
       {
         "code": "one",
@@ -2941,7 +2941,7 @@ window.PALOMA_PRODUCTS = [
     "badge": null,
     "image": "images/paloma/catalog/acc38.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
-    "price": 1600,
+    "price": 1900,
     "sizes": [
       {
         "code": "one",
@@ -2967,7 +2967,7 @@ window.PALOMA_PRODUCTS = [
     "badge": null,
     "image": "images/paloma/catalog/acc39-winter.jpg",
     "pairs": "К кофе из PALOMA Coffee.",
-    "price": 1700,
+    "price": 1900,
     "sizes": [
       {
         "code": "one",
@@ -2983,32 +2983,6 @@ window.PALOMA_PRODUCTS = [
     "placeholderGradient": {
       "main": "linear-gradient(135deg, #7a2f4a, #431628)",
       "hover": "linear-gradient(135deg, #6a2740, #331020)"
-    }
-  },
-  {
-    "id": "acc40",
-    "desc": "Горький шоколад ручной работы с фисташками Бронте, лепестками розы, вишней и хлопьями 23-каратного золота. Масса 110 г, 548 ккал / 100 г.",
-    "name": "Горький шоколад chocoMe «Роза и золото»",
-    "slug": "chocome-entree-roza-zoloto",
-    "badge": "Хит",
-    "image": "images/paloma/catalog/acc40.jpg",
-    "pairs": "К кофе из PALOMA Coffee.",
-    "price": 2400,
-    "sizes": [
-      {
-        "code": "one",
-        "label": "Один размер",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [],
-    "categories": [
-      "vases"
-    ],
-    "composition": "Горький шоколад ручной работы (какао-масса, сахар, какао-масло, эмульгатор: лецитин, натуральный ароматизатор ванили), фисташки Бронте, засахаренные лепестки розы (сахар, натуральные розы, загуститель: гуммиарабик, краситель: настоящий кармин, ароматизатор), лиофилизированная вишня, натуральный краситель: золото 23 карата",
-    "placeholderGradient": {
-      "main": "linear-gradient(135deg, #a86a3c, #5f3a1e)",
-      "hover": "linear-gradient(135deg, #986033, #4f3018)"
     }
   },
   {
@@ -8219,5 +8193,395 @@ window.PALOMA_PRODUCTS = [
     "addons": [],
     "priceFrom": false,
     "photoSize": null
+  },
+  {
+    "id": "p1797350400100",
+    "slug": "chocome-mg116",
+    "name": "Белый шоколад chocoMe «Пекан, фисташки и вишня», 110 г",
+    "desc": "Белый шоколад, пекан, фисташки и вишня. Масса 110 г.",
+    "composition": "Белый шоколад, пекан, фисташки и вишня",
+    "image": "images/paloma/catalog/chocome-mg116.webp",
+    "price": 1900,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400101",
+    "slug": "chocome-mg140",
+    "name": "Молочный шоколад chocoMe «Фисташки, клубника и черничный йогурт», 110 г",
+    "desc": "Молочный шоколад, фисташки, клубника и черничный йогурт. Масса 110 г.",
+    "composition": "Молочный шоколад, фисташки, клубника и черничный йогурт",
+    "image": "images/paloma/catalog/chocome-mg140.webp",
+    "price": 1800,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400102",
+    "slug": "chocome-g124",
+    "name": "Горький шоколад chocoMe «Малина, ежевика и черничный йогурт», 110 г",
+    "desc": "Горький шоколад, малина, ежевика и черничный йогурт. Масса 110 г.",
+    "composition": "Горький шоколад, малина, ежевика и черничный йогурт",
+    "image": "images/paloma/catalog/chocome-g124.webp",
+    "price": 1860,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400103",
+    "slug": "chocome-mg139",
+    "name": "Горький шоколад chocoMe «Фисташки, ежевика и черничный йогурт», 110 г",
+    "desc": "Горький шоколад, фисташки, ежевика и черничный йогурт. Масса 110 г.",
+    "composition": "Горький шоколад, фисташки, ежевика и черничный йогурт",
+    "image": "images/paloma/catalog/chocome-mg139.webp",
+    "price": 1800,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400104",
+    "slug": "chocome-f107",
+    "name": "Горький шоколад chocoMe «Апельсин, фундук, фисташки и чили», 110 г",
+    "desc": "Горький шоколад, апельсин, фундук, фисташки и чили. Масса 110 г.",
+    "composition": "Горький шоколад, апельсин, фундук, фисташки и чили",
+    "image": "images/paloma/catalog/chocome-f107.webp",
+    "price": 1800,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400105",
+    "slug": "chocome-50b109",
+    "name": "Горький шоколад chocoMe «Фиалка, фисташки и смородина», 50 г",
+    "desc": "Горький шоколад, фиалка, фисташки и смородина. Масса 50 г.",
+    "composition": "Горький шоколад, фиалка, фисташки и смородина",
+    "image": "images/paloma/catalog/chocome-50b109.webp",
+    "price": 1090,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400106",
+    "slug": "chocome-50v107",
+    "name": "Молочный шоколад chocoMe «Фиалка и клубника», 50 г",
+    "desc": "Молочный шоколад, фиалка и клубника. Масса 50 г.",
+    "composition": "Молочный шоколад, фиалка и клубника",
+    "image": "images/paloma/catalog/chocome-50v107.webp",
+    "price": 1050,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400107",
+    "slug": "chocome-50ch121",
+    "name": "Молочный шоколад chocoMe «Ёлочка с фундуком и миндалём», 50 г",
+    "desc": "Молочный шоколад, пьемонтский фундук, сицилийский миндаль, ёлочка из белого шоколада, корица. Масса 50 г.",
+    "composition": "Молочный шоколад, пьемонтский фундук, сицилийский миндаль, ёлочка из белого шоколада, корица",
+    "image": "images/paloma/catalog/chocome-50ch121.webp",
+    "price": 1180,
+    "categories": [
+      "vases",
+      "newyear"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400108",
+    "slug": "chocome-50ch120",
+    "name": "Горький шоколад chocoMe «Ёлочка с апельсином и фисташками», 50 г",
+    "desc": "Горький шоколад, цукаты из апельсина, фисташки, ёлочка из белого шоколада, гвоздика. Масса 50 г.",
+    "composition": "Горький шоколад, цукаты из апельсина, фисташки, ёлочка из белого шоколада, гвоздика",
+    "image": "images/paloma/catalog/chocome-50ch120.webp",
+    "price": 1180,
+    "categories": [
+      "vases",
+      "newyear"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400109",
+    "slug": "chocome-50f131",
+    "name": "Молочный шоколад chocoMe «Миндаль, фисташки и соль», 50 г",
+    "desc": "Молочный шоколад, миндаль, фисташки и соль. Масса 50 г.",
+    "composition": "Молочный шоколад, миндаль, фисташки и соль",
+    "image": "images/paloma/catalog/chocome-50f131.webp",
+    "price": 1090,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400110",
+    "slug": "chocome-50mg131",
+    "name": "Молочный шоколад chocoMe «Пекан и клубника», 50 г",
+    "desc": "Молочный шоколад, пекан и клубника. Масса 50 г.",
+    "composition": "Молочный шоколад, пекан и клубника",
+    "image": "images/paloma/catalog/chocome-50mg131.webp",
+    "price": 1090,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400111",
+    "slug": "chocome-50ns101",
+    "name": "Горький шоколад chocoMe «Малина, вишня и ежевика без добавления сахара», 50 г",
+    "desc": "Горький шоколад с мальтитом, сублимированные малина, вишня и ежевика. Без добавления сахара. Масса 50 г.",
+    "composition": "Горький шоколад с мальтитом, сублимированные малина, вишня и ежевика. Без добавления сахара",
+    "image": "images/paloma/catalog/chocome-50ns101.webp",
+    "price": 1180,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400112",
+    "slug": "chocome-ch120",
+    "name": "Горький шоколад chocoMe «Ёлочка с апельсином и фисташками», 110 г",
+    "desc": "Горький шоколад, цукаты из апельсина, фисташки, ёлочка из белого шоколада, гвоздика. Масса 110 г.",
+    "composition": "Горький шоколад, цукаты из апельсина, фисташки, ёлочка из белого шоколада, гвоздика",
+    "image": "images/paloma/catalog/chocome-ch120.webp",
+    "price": 2100,
+    "categories": [
+      "vases",
+      "newyear"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400113",
+    "slug": "chocome-ch121",
+    "name": "Молочный шоколад chocoMe «Ёлочка с фундуком и миндалём», 110 г",
+    "desc": "Молочный шоколад, пьемонтский фундук, сицилийский миндаль, ёлочка из белого шоколада, корица. Масса 110 г.",
+    "composition": "Молочный шоколад, пьемонтский фундук, сицилийский миндаль, ёлочка из белого шоколада, корица",
+    "image": "images/paloma/catalog/chocome-ch121.webp",
+    "price": 2100,
+    "categories": [
+      "vases",
+      "newyear"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400114",
+    "slug": "chocome-f132",
+    "name": "Горький шоколад chocoMe «Юдзу и мята», 110 г",
+    "desc": "Горький шоколад, юдзу и мята. Масса 110 г.",
+    "composition": "Горький шоколад, юдзу и мята",
+    "image": "images/paloma/catalog/chocome-f132.webp",
+    "price": 1900,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400115",
+    "slug": "chocome-mg109",
+    "name": "Молочный шоколад chocoMe «Фундук, фисташки и клубника», 110 г",
+    "desc": "Молочный шоколад, фундук, фисташки и клубника. Масса 110 г.",
+    "composition": "Молочный шоколад, фундук, фисташки и клубника",
+    "image": "images/paloma/catalog/chocome-mg109.webp",
+    "price": 1800,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400116",
+    "slug": "chocome-f131",
+    "name": "Молочный шоколад chocoMe «Миндаль, фисташки и соль», 110 г",
+    "desc": "Молочный шоколад, миндаль, фисташки и соль. Масса 110 г.",
+    "composition": "Молочный шоколад, миндаль, фисташки и соль",
+    "image": "images/paloma/catalog/chocome-f131.webp",
+    "price": 1900,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "p1797350400117",
+    "slug": "chocome-cr302",
+    "name": "Ассорти chocoMe Carré CR302, 150 г",
+    "desc": "Три плитки по 50 г: горький шоколад с фиалкой, фисташками и вишней, молочный с пеканом, фисташками и красной смородиной, горький с фундуком, апельсиновыми каплями, фисташками и чили.",
+    "composition": "Три плитки по 50 г: горький шоколад с фиалкой, фисташками и вишней, молочный с пеканом, фисташками и красной смородиной, горький с фундуком, апельсиновыми каплями, фисташками и чили.",
+    "image": "images/paloma/catalog/chocome-cr302.webp",
+    "price": 3490,
+    "categories": [
+      "vases"
+    ],
+    "sizes": [
+      {
+        "code": "base",
+        "label": "Базовый",
+        "priceDelta": 0
+      }
+    ],
+    "addons": []
+  },
+  {
+    "id": "acc40",
+    "desc": "Горький шоколад ручной работы с фисташками Бронте, лепестками розы, вишней и хлопьями 23-каратного золота. Масса 110 г, 548 ккал / 100 г.",
+    "name": "Горький шоколад chocoMe «Роза и золото»",
+    "slug": "chocome-entree-roza-zoloto",
+    "badge": "Хит",
+    "image": "images/paloma/catalog/acc40.jpg",
+    "pairs": "К кофе из PALOMA Coffee.",
+    "price": 2500,
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "categories": [
+      "vases"
+    ],
+    "composition": "Горький шоколад ручной работы (какао-масса, сахар, какао-масло, эмульгатор: лецитин, натуральный ароматизатор ванили), фисташки Бронте, засахаренные лепестки розы (сахар, натуральные розы, загуститель: гуммиарабик, краситель: настоящий кармин, ароматизатор), лиофилизированная вишня, натуральный краситель: золото 23 карата",
+    "placeholderGradient": {
+      "main": "linear-gradient(135deg, #a86a3c, #5f3a1e)",
+      "hover": "linear-gradient(135deg, #986033, #4f3018)"
+    }
   }
 ];

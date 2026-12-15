@@ -20,7 +20,7 @@ const decemberOrnaments = new Set([
 ]);
 
 module.exports = [
-  ...global.window.PALOMA_PRODUCTS.filter(product => decemberOrnaments.has(product.id) || product.id.startsWith("ny-paloma-")),
+  ...global.window.PALOMA_PRODUCTS.filter(product => decemberOrnaments.has(product.id) || product.id.startsWith("ny-paloma-") || /^p17973504001(?:0\d|1[0-7])$/.test(product.id)),
   Object.assign({}, NEW, {
     id: "p1791800000001", name: "Георгин", categories: ["online", "mono"],
     composition: "Георгин",

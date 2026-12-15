@@ -258,7 +258,7 @@ function yml(list) {
 
 /* ── запуск ── */
 /* Сняты с сайта, даже если база ещё не обновилась (проданы / убраны владельцем) — как HIDDEN_IDS в products-live.js */
-const HIDDEN = new Set(["p1791800000022", "p1791800000023", "p1791800000024", "m10", "w2", "acc73", "acc18", "p1791622445922", "acc45", "acc71", "p1791622442625", "p1791622441952", "n4", "n7", "n6", "n2", "p1791800000001", "d1", "p1791800000005", "p1790858038885", "n5", "n29", "n30", "n42", "n48", "p1791622443933", "acc57", "acc55", "acc52", "acc53"]);
+const HIDDEN = new Set(["acc40", "p1791800000026", "p1791800000019", "p1791800000022", "p1791800000023", "p1791800000024", "m10", "w2", "acc73", "acc18", "p1791622445922", "acc45", "acc71", "p1791622442625", "p1791622441952", "n4", "n7", "n6", "n2", "p1791800000001", "d1", "p1791800000005", "p1790858038885", "n5", "n29", "n30", "n42", "n48", "p1791622443933", "acc57", "acc55", "acc52", "acc53"]);
 const products = (await loadProducts()).filter((p) => p && p.slug && p.name && p.price > 0 && !HIDDEN.has(p.id) &&
   !/хризантем|бигуди|сантини|chrysant|[hx]rizantem/i.test([p.name, p.composition, p.desc, p.slug].join(" ")));
 /* Новогодние игрушки заведены кодом 24.11.2026: база о них не знает. Подхватываем
@@ -270,7 +270,7 @@ try {
   const haveNy = new Set(products.map((p) => p.id));
   let addedNy = 0;
   for (const p of prev.window.PALOMA_PRODUCTS || []) {
-    if (p && /^ny(?:\d+|-paloma-[a-z0-9-]+)$/.test(p.id) && !haveNy.has(p.id) && !HIDDEN.has(p.id)) { products.push(p); addedNy++; }
+    if (p && /^(?:ny(?:\d+|-paloma-[a-z0-9-]+)|p17973504001(?:0\d|1[0-7]))$/.test(p.id) && !haveNy.has(p.id) && !HIDDEN.has(p.id)) { products.push(p); addedNy++; }
   }
   if (addedNy) console.log("новогодних из запасного файла:", addedNy);
 } catch (e) { console.log("новогодние из запасного файла не подхватились:", e.message); }
