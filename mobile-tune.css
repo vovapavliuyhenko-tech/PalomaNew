@@ -592,3 +592,57 @@
    и обрезала всё ниже кнопок. Внутренний отступ компенсируем отрицательным
    внешним, чтобы блоки не сдвинулись */
 .home-showcase__viewport, .home-categories__grid, .home-blog__grid { padding-bottom: 18px !important; margin-bottom: -18px !important; }
+
+#categories .home-categories__item--newyear {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #categories .home-categories__grid {
+    --category-circle: clamp(72px, 20vw, 106px);
+    gap: 12px !important;
+    padding: 4px 16px 10px !important;
+    scroll-padding-inline: 16px;
+  }
+
+  #categories .home-categories__item {
+    display: flex;
+    flex: 0 0 var(--category-circle) !important;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  #categories .home-categories__item--newyear {
+    display: flex;
+  }
+
+  #categories .home-categories__photo {
+    box-sizing: border-box;
+    width: var(--category-circle);
+    height: var(--category-circle) !important;
+    border: 2px solid #6f0f11;
+    border-radius: 50%;
+    padding: 3px;
+    background-clip: content-box;
+  }
+
+  #categories .home-categories__photo--newyear {
+    background-image: url("images/paloma/hero/hero-newyear-paloma-mobile.webp");
+    background-position: center 38%;
+    border-color: #9c252e;
+    box-shadow: 0 0 0 1px #be9158;
+  }
+
+  #categories .home-categories__item span {
+    margin-top: 7px;
+    color: #6f0f11;
+    font-family: var(--font-sans, var(--sans, sans-serif));
+    font-size: 11px !important;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.25 !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
