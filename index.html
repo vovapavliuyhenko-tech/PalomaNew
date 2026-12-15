@@ -455,7 +455,8 @@
          ===================================================== -->
     <section class="paloma-cover" id="homeHero" aria-label="PALOMA — цветы, кофе, вы">
 
-      <div class="paloma-cover__bg">
+      <picture class="paloma-cover__bg">
+        <source media="(max-width: 768px)" srcset="images/paloma/hero/hero-newyear-paloma-mobile.webp" width="941" height="1672">
         <img
           id="homeHeroImg"
           src="images/paloma/hero/hero-newyear-paloma.webp"
@@ -465,7 +466,7 @@
           loading="eager"
           fetchpriority="high"
           decoding="sync">
-      </div>
+      </picture>
 
       <div class="paloma-cover__overlay" aria-hidden="true"></div>
 
