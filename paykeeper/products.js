@@ -251,6 +251,7 @@ function buildProduct(input, existing) {
     /* Название для рекламы — только для товарного фида Директа (до 56 символов) */
     adTitle: input.adTitle != null ? String(input.adTitle).trim().slice(0, 120) : (base.adTitle || ""),
     image: input.image != null ? String(input.image) : (base.image || ""),
+    imageHover: input.imageHover != null ? String(input.imageHover) : (base.imageHover || null),
   });
 
   /* Размеры. Не прислали — оставляем прежние (правка цены не должна их стирать). */

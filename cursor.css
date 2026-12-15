@@ -115,13 +115,8 @@ body.paloma-cursor-active .cursor-trail-dot {
   user-select: none;
 }
 
-/* На тёмном фоне — розовый кружок с тёмным текстом */
-.ink-look.on-dark {
-  background: #6f0f11;
-}
-.ink-look.on-dark .ink-look__label {
-  color: #1b1a18;
-}
+/* Бордовый кружок на тёмном фоне */
+.ink-look.on-dark { background: #6f0f11; }
 
 /* ── Touch / грубый pointer — всё скрыть ─────────────── */
 @media (hover: none), (pointer: coarse), (max-width: 480px) {

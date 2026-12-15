@@ -505,7 +505,7 @@
     /* Дополнительные фото: в базе у товара одно фото, остальные — здесь,
        по адресу главного фото (не зависит от id, который выдаёт база) */
     (EXTRA_PHOTOS[product.image] || []).forEach((src, i) =>
-      photos.push({ src, alt: `${product.name} — фото ${i + 2}` }));
+      photos.push({ src, alt: `${product.name} — фото ${i + (product.imageHover ? 3 : 2)}` }));
 
     galleryPhotos = photos;
 
@@ -595,6 +595,8 @@
   /* Галерея: главное фото товара (как в базе) → ещё снимки */
   const CANOPIE_GROUP = "images/paloma/catalog/canopie-group.webp";
   const EXTRA_PHOTOS = {
+    "images/paloma/catalog/svecha-karlsbach-belaya-1.webp": ["images/paloma/catalog/svecha-karlsbach-belaya-3.webp"],
+    "images/paloma/catalog/svecha-karlsbach-bordovaya-1.webp": ["images/paloma/catalog/svecha-karlsbach-bordovaya-3.webp"],
     "images/paloma/catalog/ny-paloma-composition-16.jpg": ["images/paloma/catalog/ny-paloma-composition-16-2.jpg"],
     "images/paloma/catalog/ny-paloma-composition-12.jpg": ["images/paloma/catalog/ny-paloma-composition-12-2.jpg"],
     "images/paloma/catalog/ny-paloma-composition-10.jpg": ["images/paloma/catalog/ny-paloma-composition-10-2.jpg"],

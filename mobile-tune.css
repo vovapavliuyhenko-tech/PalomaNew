@@ -598,6 +598,8 @@
 }
 
 @media (max-width: 768px) {
+  #categories .home-categories__all { display: none; }
+
   #categories .home-categories__grid {
     --category-circle: clamp(72px, 20vw, 106px);
     gap: 12px !important;

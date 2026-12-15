@@ -8583,5 +8583,115 @@ window.PALOMA_PRODUCTS = [
       "main": "linear-gradient(135deg, #a86a3c, #5f3a1e)",
       "hover": "linear-gradient(135deg, #986033, #4f3018)"
     }
+  },
+  {
+    "id": "ny-paloma-karlsbach-shar",
+    "slug": "svecha-karlsbach-shar",
+    "name": "Свеча Karlsbach в золотом шаре",
+    "desc": "Свеча в золотом состаренном подсвечнике в форме шара.",
+    "price": 3000,
+    "image": "images/paloma/catalog/svecha-karlsbach-shar-1.webp",
+    "imageHover": "images/paloma/catalog/svecha-karlsbach-shar-2.webp",
+    "categories": [
+      "newyear",
+      "vases"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "priceFrom": false
+  },
+  {
+    "id": "ny-paloma-karlsbach-nabor",
+    "slug": "svecha-karlsbach-nabor",
+    "name": "Набор из трёх свечей Karlsbach",
+    "desc": "Три свечи в золотистых стеклянных стаканах в подарочной коробке.",
+    "price": 2000,
+    "image": "images/paloma/catalog/svecha-karlsbach-nabor-1.webp",
+    "imageHover": "images/paloma/catalog/svecha-karlsbach-nabor-2.webp",
+    "categories": [
+      "newyear",
+      "vases"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "priceFrom": false
+  },
+  {
+    "id": "ny-paloma-karlsbach-zelenaya",
+    "slug": "svecha-karlsbach-zelenaya",
+    "name": "Свеча Karlsbach Art Deco Glass, зелёная, 240 г",
+    "desc": "Ноты аромата: цветочные, амбровые, фруктовые, древесные, пряные и кожаные.",
+    "price": 5900,
+    "image": "images/paloma/catalog/svecha-karlsbach-zelenaya-1.webp",
+    "imageHover": "images/paloma/catalog/svecha-karlsbach-zelenaya-2.webp",
+    "categories": [
+      "newyear",
+      "vases"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "priceFrom": false
+  },
+  {
+    "id": "ny-paloma-karlsbach-belaya",
+    "slug": "svecha-karlsbach-belaya",
+    "name": "Свеча Karlsbach Art Deco Glass, белая, 240 г",
+    "desc": "Ноты аромата: восточные, бальзамические, амбровые, древесные и табачные.",
+    "price": 5900,
+    "image": "images/paloma/catalog/svecha-karlsbach-belaya-1.webp",
+    "imageHover": "images/paloma/catalog/svecha-karlsbach-belaya-2.webp",
+    "categories": [
+      "newyear",
+      "vases"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "priceFrom": false
+  },
+  {
+    "id": "ny-paloma-karlsbach-bordovaya",
+    "slug": "svecha-karlsbach-bordovaya",
+    "name": "Свеча Karlsbach Art Deco Glass, бордовая, 240 г",
+    "desc": "Ноты аромата: восточные, бальзамические и цветочные, сандал и роза.",
+    "price": 5900,
+    "image": "images/paloma/catalog/svecha-karlsbach-bordovaya-1.webp",
+    "imageHover": "images/paloma/catalog/svecha-karlsbach-bordovaya-2.webp",
+    "categories": [
+      "newyear",
+      "vases"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "priceFrom": false
   }
 ];

@@ -103,12 +103,14 @@
 /* Ховер карточки: фото не гаснет в белый (второго фото нет), а плавно увеличивается */
 @media (hover: hover) and (pointer: fine) {
   .catalog-page .product-card__media:hover .product-card__image--main,
-  .catalog-page .product-card__media:hover .product-card__img--main,
+  .catalog-page .product-card__media:not(:has(.product-card__img--hover)):hover .product-card__img--main,
   .catalog-page .product-card__media:hover .product-card__ph:not(.product-card__ph--hover) {
     opacity: 1;
     transform: scale(1.06);
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .catalog-page .product-card:hover .product-card__media:has(.product-card__img--hover) .product-card__img--main { opacity: 0; }
+  .catalog-page .product-card:hover .product-card__img--hover { opacity: 1; }
 }
 
 .catalog-page .product-card__name {
