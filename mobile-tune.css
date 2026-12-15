@@ -646,3 +646,13 @@
     overflow-wrap: anywhere;
   }
 }
+
+@media (max-width: 768px) {
+  body.is-home .home-product-card__more[data-add-home],
+  body.is-home .product-card__btn--cart,
+  body.is-home .product-modal__add {
+    background-color: #6f0f11;
+    border-color: #6f0f11;
+    color: #fff;
+  }
+}
