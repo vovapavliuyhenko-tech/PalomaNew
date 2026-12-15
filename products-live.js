@@ -142,7 +142,7 @@
       var haveNy = {};
       list.forEach(function (p) { if (p) haveNy[p.id] = 1; });
       BUILT_IN.forEach(function (p) {
-        if (p && /^ny\d+$/.test(p.id) && !haveNy[p.id] && !HIDDEN_IDS[p.id]) list.push(p);
+        if (p && /^ny(?:\d+|-paloma-[a-z0-9]+)$/.test(p.id) && !haveNy[p.id] && !HIDDEN_IDS[p.id]) list.push(p);
       });
     }
     var cur = window.PALOMA_PRODUCTS;

@@ -7552,5 +7552,335 @@ window.PALOMA_PRODUCTS = [
     "addons": [],
     "priceFrom": false,
     "photoSize": null
+  },
+  {
+    "id": "ny-paloma-2b9cd",
+    "slug": "ny-paloma-2b9cd",
+    "name": "Перламутровая сосулька, 18 см",
+    "desc": "Перламутровое стекло, 18 см.",
+    "price": 320,
+    "image": "images/paloma/catalog/ny-paloma-2b9cd.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8b1a",
+    "slug": "ny-paloma-8b1a",
+    "name": "Перламутровая сосулька, 15 см",
+    "desc": "Перламутровое стекло, 15 см.",
+    "price": 300,
+    "image": "images/paloma/catalog/ny-paloma-8b1a.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-b225",
+    "slug": "ny-paloma-b225",
+    "name": "Прозрачная сосулька",
+    "desc": "Прозрачное стекло, 4,5 × 30 см.",
+    "price": 890,
+    "image": "images/paloma/catalog/ny-paloma-b225.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-fbe8",
+    "slug": "ny-paloma-fbe8",
+    "name": "Серебристое сердце, 17 см",
+    "desc": "Металл серебристого цвета, 17 см.",
+    "price": 830,
+    "image": "images/paloma/catalog/ny-paloma-fbe8.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8570",
+    "slug": "ny-paloma-8570",
+    "name": "Бело-золотая луковица",
+    "desc": "Стекло, 14 × 8 см.",
+    "price": 670,
+    "image": "images/paloma/catalog/ny-paloma-8570.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8576",
+    "slug": "ny-paloma-8576",
+    "name": "Красная конфета",
+    "desc": "Стекло, 13 × 5 см.",
+    "price": 640,
+    "image": "images/paloma/catalog/ny-paloma-8576.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8577",
+    "slug": "ny-paloma-8577",
+    "name": "Красный Щелкунчик",
+    "desc": "Полирезин, 12 × 4 × 3 см.",
+    "price": 650,
+    "image": "images/paloma/catalog/ny-paloma-8577.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8578",
+    "slug": "ny-paloma-8578",
+    "name": "Мышка в белом фраке Karlsbach",
+    "desc": "Размер 7 × 6 × 12,5 см.",
+    "price": 1800,
+    "image": "images/paloma/catalog/ny-paloma-8578.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8579",
+    "slug": "ny-paloma-8579",
+    "name": "Белый олень",
+    "desc": "Размер 11 × 4 × 3,5 см.",
+    "price": 670,
+    "image": "images/paloma/catalog/ny-paloma-8579.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8580",
+    "slug": "ny-paloma-8580",
+    "name": "Золотой медведь",
+    "desc": "Полирезин, 9,5 × 3,5 × 5 см.",
+    "price": 600,
+    "image": "images/paloma/catalog/ny-paloma-8580.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8581",
+    "slug": "ny-paloma-8581",
+    "name": "Белая мышка Karlsbach в цилиндре",
+    "desc": "Размер 7 × 6 × 12,5 см.",
+    "price": 1800,
+    "image": "images/paloma/catalog/ny-paloma-8581.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8582",
+    "slug": "ny-paloma-8582",
+    "name": "Золотой Щелкунчик",
+    "desc": "Полирезин, 12 × 4 × 3 см.",
+    "price": 650,
+    "image": "images/paloma/catalog/ny-paloma-8582.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8587",
+    "slug": "ny-paloma-8587",
+    "name": "Белый барабан Karlsbach",
+    "desc": "Полирезин, 6 × 4 см.",
+    "price": 1200,
+    "image": "images/paloma/catalog/ny-paloma-8587.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8588",
+    "slug": "ny-paloma-8588",
+    "name": "Подвес «Люстра»",
+    "desc": "Прозрачное стекло, 18 × 9 см.",
+    "price": 850,
+    "image": "images/paloma/catalog/ny-paloma-8588.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
+    "id": "ny-paloma-8589",
+    "slug": "ny-paloma-8589",
+    "name": "Красный шар, 12 см",
+    "desc": "Стекло, 12 см.",
+    "price": 950,
+    "image": "images/paloma/catalog/ny-paloma-8589.jpg",
+    "categories": [
+      "newyear"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 шт.",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
   }
 ];
