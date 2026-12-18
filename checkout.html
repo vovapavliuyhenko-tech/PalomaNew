@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" href="assets/icons/favicon-giraffe.png?v=2">
   <link rel="stylesheet" href="fonts/paloma-fonts.css?v=w1">
   <link rel="stylesheet" href="styles.css?v=ph29&amp;palette=6f0f11&amp;snow=2">
-  <link rel="stylesheet" href="checkout.css?v=conv10&amp;palette=6f0f11">
+  <link rel="stylesheet" href="checkout.css?v=conv11&amp;palette=6f0f11">
   <link rel="canonical" href="https://paloma.website/checkout.html">
   <meta name="robots" content="noindex, follow">
   <link rel="stylesheet" href="mobile-polish.css?v=42">
@@ -225,9 +225,6 @@
             </div>
           </fieldset>
 
-          <!-- Скрывается при «Узнать у получателя»: там дату и время
-               выясняет менеджер у самого получателя, спрашивать их у
-               отправителя бессмысленно. Скрытием ведает checkout.js. -->
           <fieldset class="co-fieldset" id="coDateTimeFields">
             <legend class="co-fieldset__legend">Дата и время доставки</legend>
 
@@ -242,6 +239,12 @@
               </p>
             </div>
 
+            <label class="co-clarify-option" for="co-clarify-delivery">
+              <input type="checkbox" id="co-clarify-delivery" name="clarify_delivery_details" value="yes">
+              <span>Уточнить адрес и время доставки у получателя</span>
+            </label>
+
+            <div class="co-time-details" id="coTimeDetails">
             <div class="co-time-options" role="group" aria-label="Время доставки">
               <label class="co-time-option">
                 <input type="radio" name="time_type" value="interval" checked>
@@ -342,6 +345,7 @@
                 <path d="M12 8v4M12 16h.01"/>
               </svg>
               <p>Менеджер заранее согласует день и время каждой доставки.</p>
+            </div>
             </div>
           </fieldset>
 
@@ -632,7 +636,7 @@
   <script src="cart-core.js?v=feed1"></script>
   <script src="payment-config.js?v=wake1"></script>
   <script src="coffee-menu-data.js?v=32"></script>
-  <script src="checkout.js?v=holiday-pause1"></script>
+  <script src="checkout.js?v=delivery-date-always1"></script>
   <script src="maintenance-banner.js?v=2&amp;palette=6f0f11"></script>
   <script src="cookie-consent.js?v=8"></script>
   <script src="pd-consent.js?v=1&amp;palette=6f0f11"></script>

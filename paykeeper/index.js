@@ -801,12 +801,20 @@ function holidayOrdersPaused(now = Date.now()) {
   return now >= Date.parse("2026-12-31T18:00:00+03:00") && now < Date.parse("2027-01-03T12:00:00+03:00");
 }
 
+function hasDeliveryDate(body) {
+  const date = String(body && body.deliveryInfo && body.deliveryInfo.date || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const parsed = new Date(date + "T00:00:00Z");
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+}
+
 async function createInvoice(body, origin) {
   if (holidayOrdersPaused()) return reply(503, { error: "Приём заказов возобновится 3 января в 12:00 по московскому времени." }, origin);
   if (!PK_USER || !PK_PASSWORD) return reply(500, { error: "Функция не настроена" }, origin);
 
   const orderId = String(body.orderId || "").trim();
   if (!/^[A-Za-z0-9-]{6,64}$/.test(orderId)) return reply(400, { error: "Некорректный номер заказа" }, origin);
+  if (!hasDeliveryDate(body)) return reply(400, { error: "Выберите дату доставки" }, origin);
 
   const cart = verifyCart(body);
   if (cart.error) return reply(400, { error: cart.error }, origin);
@@ -942,6 +950,7 @@ async function createSplit(body, origin) {
   if (!ypay.enabled()) return reply(503, { error: "Оплата Сплитом пока не подключена" }, origin);
   const orderId = String(body.orderId || "").trim();
   if (!/^SPL-[A-Za-z0-9-]{3,60}$/.test(orderId)) return reply(400, { error: "Некорректный номер заказа" }, origin);
+  if (!hasDeliveryDate(body)) return reply(400, { error: "Выберите дату доставки" }, origin);
   await refreshCatalog();
   const cart = verifyCart(body);
   if (cart.error) return reply(400, { error: cart.error }, origin);
@@ -1067,6 +1076,8 @@ async function handleNotify(body, origin) {
     console.log("[paykeeper] notify event_lead", orderId, ok);
     return reply(200, { ok: true, orderId, delivered: ok }, origin);
   }
+
+  if (!hasDeliveryDate(body)) return reply(400, { error: "Укажите дату доставки" }, origin);
 
   const cart = verifyCart(body); /* только ради суммы в шапке — не блокирует */
   const totalStr = cart && !cart.error ? cart.total.toLocaleString("ru-RU") + " ₽" : "";

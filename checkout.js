@@ -316,6 +316,10 @@
     const p = String(hm || "").split(":");
     return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
   }
+  function deliveryDateLabel(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ""))) return String(iso || "");
+    return new Date(iso + "T00:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+  }
 
   function updateTimeConstraints() {
     const dateInput = document.getElementById("co-date");
@@ -361,10 +365,8 @@
   /* true, если выбранное время доставки ещё не прошло (или дата не сегодня) */
   function isDeliveryTimeValid() {
     const dt = getDeliveryType();
-    /* Самовывоз и «узнать у получателя» идут без даты: в первом случае
-       её нет, во втором её выясняет менеджер. Поля скрыты, и проверять
-       в них нечего — иначе форма молча не отправлялась бы. */
-    if (dt === "pickup" || dt === "ask_recipient") return true;
+    const clarify = document.getElementById("co-clarify-delivery")?.checked;
+    if (dt === "pickup" || dt === "ask_recipient" || clarify) return true;
     const dateInput = document.getElementById("co-date");
     if (!dateInput || dateInput.value !== todayStr()) return true;
     const cutoff = nowMinutes() + LEAD_MIN;
@@ -384,13 +386,9 @@
       $addrFields.hidden = type !== "courier";
     }
 
-    /* «Узнать у получателя» — дату и время согласует менеджер напрямую с
-       получателем, поэтому спрашивать их у отправителя незачем: он их
-       попросту не знает. Блок убираем целиком, а не оставляем пустым. */
     const $dateTime = document.getElementById("coDateTimeFields");
-    if ($dateTime) {
-      $dateTime.hidden = type === "ask_recipient";
-    }
+    if ($dateTime) $dateTime.hidden = false;
+    updateClarifyDeliveryFields();
 
     /* Самовывоз — оплата только в студии, онлайн-оплату убираем.
        Если она была выбрана — возвращаем «Оплата при получении». */
@@ -415,6 +413,19 @@
       $deliveryPrice.textContent = courierDelivery(subtotal).label;
     }
     calcTotals(getCart());
+  }
+
+  function updateClarifyDeliveryFields() {
+    const checked = !!document.getElementById("co-clarify-delivery")?.checked;
+    const clarifyDetails = checked || getDeliveryType() === "ask_recipient";
+    const address = document.getElementById("coAddressFields");
+    const time = document.getElementById("coTimeDetails");
+    [[address, clarifyDetails], [time, clarifyDetails]].forEach(([el, collapsed]) => {
+      if (!el) return;
+      el.classList.toggle("is-collapsed", collapsed);
+      el.setAttribute("aria-hidden", collapsed ? "true" : "false");
+      el.querySelectorAll("input, select, textarea").forEach((input) => { input.disabled = collapsed; });
+    });
   }
 
   function cartAction(id, action) {
@@ -894,10 +905,6 @@
         id: "co-date",
         errorId: "co-date-error",
         check: (v) => v.trim() !== "",
-        skip: () => {
-          const dt = getDeliveryType();
-          return dt === "pickup" || dt === "ask_recipient";
-        },
       },
     ];
 
@@ -912,7 +919,8 @@
       if (!ok) valid = false;
     });
 
-    if (getDeliveryType() === "courier") {
+    const deliveryDetailsClarified = !!document.getElementById("co-clarify-delivery")?.checked;
+    if (getDeliveryType() === "courier" && !deliveryDetailsClarified) {
       const addrInput = document.getElementById("co-address");
       if (addrInput && addrInput.value.trim().length < 5) {
         addrInput.classList.add("is-error");
@@ -995,11 +1003,14 @@
     return {
       type: f.delivery_type || "",
       date: f.delivery_date || "",
-      time: exact
+      clarifyDeliveryDetails: f.clarify_delivery_details === "yes" || f.delivery_type === "ask_recipient",
+      time: (f.clarify_delivery_details === "yes" || f.delivery_type === "ask_recipient") ? "Уточнить у получателя" : exact
         ? f.exact_time || ""
         : [f.time_from, f.time_to].filter(Boolean).join("–"),
       timeType: f.time_type || "",
-      address:
+      address: (f.clarify_delivery_details === "yes" || f.delivery_type === "ask_recipient")
+        ? "Уточнить у получателя"
+        :
         f.delivery_type === "pickup"
           ? "Самовывоз · ул. Энгельса, 74/82"
           : [f.city, f.address, f.apt].filter(Boolean).join(", "),
@@ -1359,14 +1370,11 @@
       const addr = [f.city, f.address, f.apt ? "кв. " + f.apt : ""].filter(Boolean).join(", ");
       if (addr) lines.push("Адрес: " + addr);
     }
-    /* При «узнать у получателя» дату и время в текст не кладём: поля скрыты,
-       и в них остаются значения по умолчанию (09:00–22:00). Менеджер принял
-       бы их за выбор клиента и звонил бы согласовывать несуществующее время. */
-    const askRecipient = f.delivery_type === "ask_recipient";
-    if (askRecipient) {
-      lines.push("Дату и время уточнить у получателя");
+    const clarifyDeliveryDetails = f.clarify_delivery_details === "yes" || f.delivery_type === "ask_recipient";
+    if (f.delivery_date) lines.push("Дата доставки: " + deliveryDateLabel(f.delivery_date));
+    if (clarifyDeliveryDetails) {
+      lines.push("Адрес доставки: уточнить у получателя", "Время доставки: уточнить у получателя");
     } else {
-      if (f.delivery_date) lines.push("Дата: " + f.delivery_date);
       /* Время доставки: точное («к 14:30») или интервал («09:00–12:00»). Раньше
          не попадало в текст заказа — менеджер не видел выбранное время. */
       const interval = f.time_from && f.time_to ? f.time_from + "–" + f.time_to : "";
@@ -1653,17 +1661,11 @@
     if (getCart().length && window.palomaGoal) window.palomaGoal("begin_checkout");
     handleDeliveryToggle();
     updateMessengerFields();
+    document.getElementById("co-clarify-delivery")?.addEventListener("change", updateClarifyDeliveryFields);
 
     const dateInput = document.getElementById("co-date");
     if (dateInput) {
       dateInput.min = todayStr();
-      /* Дату подставляем сразу — одним обязательным полем меньше: сегодня,
-         а после 21:00 (доставка до 22:00, не раньше чем через час) — завтра. */
-      if (!dateInput.value) {
-        const d = new Date();
-        if (d.getHours() >= 21) d.setDate(d.getDate() + 1);
-        dateInput.value = localDateStr(d);
-      }
     }
     document.querySelectorAll("select.co-select").forEach(enhanceSelect);
     updateTimeConstraints();

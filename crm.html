@@ -450,7 +450,13 @@
   function deliveryHtml(d) {
     if (!d || typeof d !== "object") return "";
     var parts = [];
-    if (d.date) parts.push("📅 " + esc(d.date) + (d.time ? ", " + esc(d.time) : ""));
+    if (d.date) {
+      var dateLabel = d.date;
+      var match = String(d.date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (match) dateLabel = Number(match[3]) + " " + new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).toLocaleDateString("ru-RU", { month: "long" });
+      parts.push("📅 Дата доставки: " + esc(dateLabel));
+    }
+    if (d.time) parts.push("🕒 Время доставки: " + esc(d.time));
     if (d.address) parts.push("📍 " + esc(d.address));
     if (d.recipient) parts.push("🎁 получатель: " + esc(d.recipient) +
       (d.recipientPhone ? " · " + esc(d.recipientPhone) : ""));

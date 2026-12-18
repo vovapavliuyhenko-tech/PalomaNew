@@ -311,20 +311,18 @@
       `Способ получения: ${fulfillment(f)}`,
     ];
 
-    if (f.delivery_type === "courier") {
+    const clarifyDeliveryDetails = f.clarify_delivery_details === "yes" || f.delivery_type === "ask_recipient";
+    if (f.delivery_type === "courier" && !clarifyDeliveryDetails) {
       const addr = [f.city, f.address, f.apt ? "кв. " + f.apt : ""]
         .filter(Boolean)
         .join(", ");
       if (addr) lines.push("", `Адрес доставки: ${addr}`);
     }
 
-    /* «Узнать у получателя» — дату и время выясняет менеджер, поля на
-       оформлении скрыты. Показывать их значения по умолчанию нельзя:
-       клиент решит, что заказал доставку на 09:00–22:00. */
-    if (f.delivery_type === "ask_recipient") {
-      lines.push("", "Дату и время уточним у получателя");
+    if (f.delivery_date) lines.push("", `Желаемая дата: ${dateRu(f.delivery_date)}`);
+    if (clarifyDeliveryDetails) {
+      lines.push("Адрес доставки: уточнить у получателя", "Время доставки: уточнить у получателя");
     } else {
-      lines.push("", `Желаемая дата: ${dateRu(f.delivery_date)}`);
       lines.push(`Желаемое время: ${timeStr(f)}`);
     }
 
