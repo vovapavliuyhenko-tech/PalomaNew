@@ -15,7 +15,7 @@
    ════════════════════════════════════════════════════════ */
 "use strict";
 
-const { query } = require("./db");
+const { query } = require("./db").orders;
 
 let ready = false;
 

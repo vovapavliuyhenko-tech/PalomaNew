@@ -20,7 +20,7 @@ const crypto = require("crypto");
 
 /* Дата сборки архива. Видна в ?a=ping — по ней проверяют, что в облако
    загрузился именно свежий paloma-pay.zip, а не старый. */
-const BUILD = "2026-12-18-delivery-date-required";
+const BUILD = "delivery-date-orders-db-v1";
 
 /* ── настройки из переменных окружения функции ── */
 const PK_SERVER = (process.env.PK_SERVER || "https://paloma.server.paykeeper.ru").replace(/\/+$/, "");
@@ -227,7 +227,7 @@ async function notifyPhotos(urls, caption) {
    Webhook об оплате приходит с сервера PayKeeper АВТОМАТИЧЕСКИ (без действий
    клиента), но в нём только сумма и номер — нет состава. Поэтому при создании
    счёта складываем полный текст + фото сюда, а webhook достаёт их и отправляет
-   менеджеру сам. Живёт в той же базе Neon (переменная DATABASE_URL). */
+   менеджеру сам. Использует ORDERS_DATABASE_URL или основную базу. */
 let pendingReady = false;
 async function pendingEnsure(db) {
   if (pendingReady) return;
@@ -251,8 +251,8 @@ async function pendingEnsure(db) {
   pendingReady = true;
 }
 async function pendingStore(orderId, managerText, photos, total, meta) {
-  if (!process.env.DATABASE_URL) return false;
-  const db = require("./db");
+  if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return false;
+  const db = require("./db").orders;
   await pendingEnsure(db);
   await db.query(
     "INSERT INTO pending_orders(order_id, manager_text, photos, total, meta)" +
@@ -371,8 +371,8 @@ async function tgSelfTest() {
 /* Неоплаченные заказы: счёт выставлен, деньги не пришли. Нужны, чтобы
    найти заказы, потерявшиеся до появления статуса «ждёт оплаты». */
 async function pendingList(limit) {
-  if (!process.env.DATABASE_URL) return [];
-  const db = require("./db");
+  if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return [];
+  const db = require("./db").orders;
   await pendingEnsure(db);
   const res = await db.query(
     "SELECT order_id, total, manager_text, meta, created_at" +
@@ -435,9 +435,9 @@ async function logOrder(orderId, kind, text, meta) {
   } catch (e) {
     console.error("[crm] save skipped", e && e.message);
   }
-  if (!process.env.DATABASE_URL) return null;
+  if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return null;
   try {
-    const db = require("./db");
+    const db = require("./db").orders;
     await ordersLogEnsure(db);
     const r = await db.query(
       "INSERT INTO orders_log(order_id, kind, text) VALUES ($1,$2,$3) RETURNING id",
@@ -459,16 +459,16 @@ async function markDelivered(logId, orderId) {
       console.error("[crm] mark skipped", e && e.message);
     }
   }
-  if (!logId || !process.env.DATABASE_URL) return;
+  if (!logId || !(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return;
   try {
-    const db = require("./db");
+    const db = require("./db").orders;
     await db.query("UPDATE orders_log SET tg_delivered = true WHERE id = $1", [logId]);
   } catch (e) {
     console.error("[orders_log] mark error", e && e.message);
   }
 }
 async function ordersRecent(limit) {
-  const db = require("./db");
+  const db = require("./db").orders;
   await ordersLogEnsure(db);
   const res = await db.query(
     "SELECT order_id, kind, text, tg_delivered, created_at FROM orders_log ORDER BY id DESC LIMIT $1",
@@ -932,7 +932,7 @@ async function createInvoice(body, origin) {
 
   console.log("[paykeeper] invoice", orderId, cart.total, invoiceId);
 
-  await require("./db").query("UPDATE pending_orders SET invoice_id=$2 WHERE order_id=$1", [orderId, String(invoiceId)]);
+  await require("./db").orders.query("UPDATE pending_orders SET invoice_id=$2 WHERE order_id=$1", [orderId, String(invoiceId)]);
 
   return reply(
     200,
@@ -1170,7 +1170,7 @@ async function pkPaymentInfo(orderId) {
       end_date: date(now + 86400000),
     });
     const options = { headers: { Authorization: AUTH } };
-    const db = require("./db");
+    const db = require("./db").orders;
     await pendingEnsure(db);
     const stored = await db.query("SELECT invoice_id FROM pending_orders WHERE order_id=$1", [orderId]);
     const invoiceId = stored.rows[0] && stored.rows[0].invoice_id;
@@ -1206,7 +1206,7 @@ async function pkPaymentInfo(orderId) {
 }
 
 async function deliverPaid(logId, photos) {
-  const db = require("./db");
+  const db = require("./db").orders;
   // Only one sender may claim the notification. A lost worker releases its lease by timeout.
   const claim = await db.query(
     "UPDATE orders_log SET paid_retry_at = now() + interval '5 minutes' " +
@@ -1235,7 +1235,7 @@ async function deliverPaid(logId, photos) {
 }
 
 async function retryPaidNotifications() {
-  const db = require("./db");
+  const db = require("./db").orders;
   await ordersLogEnsure(db);
   const due = await db.query("SELECT id FROM orders_log WHERE NOT tg_delivered AND paid_retry_at <= now() ORDER BY paid_retry_at LIMIT 5");
   for (const row of due.rows) {
@@ -1245,7 +1245,7 @@ async function retryPaidNotifications() {
 }
 
 async function processPaid(orderId, amount, clientid, source, fallbackText) {
-  const db = require("./db");
+  const db = require("./db").orders;
   await pendingEnsure(db);
   await ordersLogEnsure(db);
   await require("./crm").ensure(db);
@@ -1285,10 +1285,10 @@ async function reconcilePending(force) {
   const now = Date.now();
   if (!force && now - lastReconcile < 60000) return { ok: true, throttled: true };
   lastReconcile = now;
-  if (!process.env.DATABASE_URL) return { ok: true, checked: 0 };
+  if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return { ok: true, checked: 0 };
   let rows = [];
   try {
-    const db = require("./db");
+    const db = require("./db").orders;
     await pendingEnsure(db);
     const r = await db.query(
       "WITH due AS (SELECT order_id FROM pending_orders WHERE created_at > now() - interval '30 days' " +
@@ -1383,14 +1383,20 @@ module.exports.handler = async function handler(event) {
   const origin = headers.origin || headers.Origin || "";
   const method = (event.httpMethod || "").toUpperCase();
   const action = (event.queryStringParameters || {}).a || "create";
+  // Группируем фоновые сверки обоих серверов, чтобы Neon мог засыпать.
+  // Webhook и проверка покупателем по-прежнему выполняются сразу.
+  const deferSweep = process.env.ORDERS_DATABASE_URL && new Date().getUTCMinutes() % 30 >= 5;
 
   // Таймер Яндекса вызывает функцию БЕЗ http-метода — это сигнал «почисти брони».
   if (!event.httpMethod) {
     try {
       /* Заодно — сверка оплат: если оповещение PayKeeper не дошло,
          оплаченный заказ всё равно уйдёт в бот и CRM. */
-      await retryPaidNotifications().catch(e => console.error("[paid] retry", e.message));
-      const rec = await reconcilePending(true).catch((e) => ({ error: e && e.message }));
+      let rec = { deferred: true };
+      if (!deferSweep) {
+        await retryPaidNotifications().catch(e => console.error("[paid] retry", e.message));
+        rec = await reconcilePending(true).catch((e) => ({ error: e && e.message }));
+      }
       let n = 0;
       try { n = await require("./marking").releaseExpired(); } catch (e) { console.error("[marking] timer", e && e.message); }
       return { statusCode: 200, body: "released " + n + "; reconcile " + JSON.stringify(rec) };
@@ -1417,6 +1423,19 @@ module.exports.handler = async function handler(event) {
 
   if (action === "ping") {
     const out = { ok: true, версия: BUILD };
+    if (process.env.ORDERS_DATABASE_URL) {
+      try {
+        const db = require("./db").orders;
+        await pendingEnsure(db);
+        await ordersLogEnsure(db);
+        await require("./crm").ensure(db);
+        await db.query("SELECT 1 FROM pending_orders LIMIT 1");
+        out.ordersReady = true;
+      } catch (e) {
+        console.error("[orders] health", e.code);
+        out.ordersReady = false;
+      }
+    }
     try { out.split = require("./ypay").enabled(); } catch (e) { out.split = false; }
     /* Свой же адрес, как его видит функция. Не секрет — спрашивающему
        возвращаем только его собственный адрес. Нужно, чтобы проверять
@@ -1438,6 +1457,9 @@ module.exports.handler = async function handler(event) {
   /* ── Сверка оплат с PayKeeper. Без токена: ничего не отдаёт, только
      проводит уже оплаченные заказы. Дёргают CRM и страница «спасибо». ── */
   if (action === "reconcile") {
+    if (deferSweep && event.queryStringParameters.scheduled === "1") {
+      return reply(200, { ok: true, deferred: true }, origin);
+    }
     await retryPaidNotifications().catch(e => console.error("[paid] retry", e.message));
     const rec = await reconcilePending(false).catch((e) => ({ ok: false, error: e && e.message }));
     return reply(200, { ok: !!rec.ok, checked: rec.checked || 0, paid: (rec.paid || []).length, split: rec.split || [], throttled: !!rec.throttled }, origin);

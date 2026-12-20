@@ -69,13 +69,13 @@ function jsonOr(value, fallback) {
    данные, но НЕ трогает статус и заметку — их ведёт менеджер руками,
    и приход webhook об оплате не должен сбрасывать их в «новый». */
 async function save(orderId, kind, text, meta, initialStatus, transaction) {
-  if (!process.env.DATABASE_URL) return false;
+  if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return false;
   const id = str(orderId, 64);
   if (!id) return false;
   const m = meta || {};
   const start = STATUSES.indexOf(initialStatus) >= 0 ? initialStatus : "new";
   try {
-    const db = require("./db");
+    const db = require("./db").orders;
     await ensure(db);
     await (transaction || db).query(
       "INSERT INTO crm_orders" +
@@ -122,9 +122,9 @@ async function save(orderId, kind, text, meta, initialStatus, transaction) {
 
 /* Отметка «ушло в Telegram» — по тому же признаку, что в orders_log. */
 async function markDelivered(orderId) {
-  if (!process.env.DATABASE_URL) return;
+  if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return;
   try {
-    const db = require("./db");
+    const db = require("./db").orders;
     await ensure(db);
     await db.query(
       "UPDATE crm_orders SET tg_delivered = true WHERE order_id = $1",
@@ -142,7 +142,7 @@ async function markDelivered(orderId) {
    from/to — даты (YYYY-MM-DD), включительно
    limit/offset — постранично */
 async function list(params) {
-  const db = require("./db");
+  const db = require("./db").orders;
   await ensure(db);
   const p = params || {};
   const where = [];
@@ -227,7 +227,7 @@ async function list(params) {
 
 /* Смена статуса и/или заметки менеджера. */
 async function update(orderId, patch) {
-  const db = require("./db");
+  const db = require("./db").orders;
   await ensure(db);
   const id = str(orderId, 64);
   if (!id) return { ok: false, error: "Не указан номер заказа" };
@@ -263,7 +263,7 @@ async function update(orderId, patch) {
    Полей там нет — переносим номер, тип, текст и дату, статус «новый».
    Идемпотентно: повторный запуск ничего не дублирует. */
 async function importLegacy() {
-  const db = require("./db");
+  const db = require("./db").orders;
   await ensure(db);
   const res = await db.query(
     "INSERT INTO crm_orders (order_id, kind, text, tg_delivered, created_at)" +
@@ -283,7 +283,7 @@ async function importLegacy() {
    разбирая meta — там лежат клиент, телефон, состав и доставка.
    Идемпотентно: заказы, уже попавшие в панель, не трогаем. */
 async function importPending() {
-  const db = require("./db");
+  const db = require("./db").orders;
   await ensure(db);
 
   const rows = await db.query(
