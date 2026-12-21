@@ -2,6 +2,32 @@
    Сайт берёт каталог из базы (products-live.js); эта копия видна, только если сервер не ответил. */
 window.PALOMA_PRODUCTS = [
   {
+    "id": "ny-paloma-circus",
+    "slug": "vremya-volshebstva",
+    "name": "Время волшебства",
+    "desc": "Новогодняя композиция в чаше на ножке. Среди хвойных ветвей и красных шаров притаился цирковой слонёнок с мячом. В стоимость входит подарочный бокс PALOMA из лимитированной серии. Углубление в двойном дне удерживает чашу в дороге, а дома бокс можно использовать как подставку.",
+    "composition": "Хвойные ветви, декоративные ягоды, ёлочные шары, фигурка слонёнка, золотистый декор, открытка, чаша и подарочный бокс PALOMA",
+    "price": 10587,
+    "image": "images/paloma/catalog/ny-circus-main.webp",
+    "imageHover": "images/paloma/catalog/ny-circus-hands.webp",
+    "categories": [
+      "newyear",
+      "compositions",
+      "season"
+    ],
+    "badge": "Новинка",
+    "sizes": [
+      {
+        "code": "one",
+        "label": "С боксом",
+        "priceDelta": 0
+      }
+    ],
+    "addons": [],
+    "priceFrom": false,
+    "photoSize": null
+  },
+  {
     "id": "m1",
     "desc": "Крупные белые шапки гортензии — объёмный и спокойный моно-букет.",
     "name": "Белая гортензия",

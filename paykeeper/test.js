@@ -1,6 +1,16 @@
 /* Проверка без обращения к PayKeeper: node paykeeper/test.js */
 "use strict";
 
+// Изолируем тест подписи от рабочих БД и уведомлений. Реальные SQL-запросы проверяет test-standby.js.
+process.env.TG_BOT_TOKEN = process.env.TG_CHAT_ID = "";
+const mockDb = {
+  query: async () => ({rows: []}),
+  withTx: fn => fn({query: async sql => ({rows: sql.includes("RETURNING id") ? [{id:1}] : []})}),
+};
+require.cache[require.resolve("./db")] = { exports: {
+  ...mockDb, orders: mockDb, forOrder: () => mockDb,
+}};
+process.env.ORDERS_DATABASE_URL = "mock";
 process.env.PK_SECRET = "test-secret-word";
 
 const crypto = require("crypto");
@@ -66,7 +76,7 @@ const orderid = "ORD-ABC123";
   /* ── notify: заказ «при получении» попадает в бот ── */
   const jsonEv = (obj) => ({ body: JSON.stringify(obj), isBase64Encoded: false });
   const okNotify = await notify(
-    { orderId: "ORD-RECEIPT1", payment: "payment_on_receipt", managerText: "Состав: 1. Камелия — 4 300 ₽" },
+    { orderId: "ORD-RECEIPT1", deliveryInfo: {date:"2026-12-29"}, payment: "payment_on_receipt", managerText: "Состав: 1. Камелия — 4 300 ₽" },
     "https://paloma.website",
   );
   check(okNotify.statusCode === 200, "notify «при получении» принят");

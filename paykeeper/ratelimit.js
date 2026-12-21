@@ -17,18 +17,18 @@
 
 const { query } = require("./db").orders;
 
-let ready = false;
+const ready = new WeakSet();
 
-async function ensureTable() {
-  if (ready) return;
-  await query(
+async function ensureTable(db = require("./db").orders) {
+  if (ready.has(db)) return;
+  await db.query(
     `CREATE TABLE IF NOT EXISTS rate_limits (
        bucket       TEXT PRIMARY KEY,
        hits         INTEGER     NOT NULL DEFAULT 0,
        window_start TIMESTAMPTZ NOT NULL DEFAULT now()
      )`
   );
-  ready = true;
+  ready.add(db);
 }
 
 /* Кто спрашивает. За функцией стоит балансировщик Яндекса, поэтому
@@ -68,10 +68,10 @@ function clientIp(event) {
    При сбое базы ПУСКАЕМ. Панели без базы всё равно бесполезны, а
    запереть хозяйку магазина в её же админке из-за моргнувшей сети —
    хуже, чем на минуту остаться без лимита. */
-async function hit(bucket, limit, windowSec) {
+async function hit(bucket, limit, windowSec, db = require("./db").orders) {
   try {
-    await ensureTable();
-    const r = await query(
+    await ensureTable(db);
+    const r = await db.query(
       `INSERT INTO rate_limits (bucket, hits, window_start)
             VALUES ($1, 1, now())
        ON CONFLICT (bucket) DO UPDATE SET

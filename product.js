@@ -595,6 +595,7 @@
   /* Галерея: главное фото товара (как в базе) → ещё снимки */
   const CANOPIE_GROUP = "images/paloma/catalog/canopie-group.webp";
   const EXTRA_PHOTOS = {
+    "images/paloma/catalog/ny-circus-main.webp": ["images/paloma/catalog/ny-circus-box.webp", "images/paloma/catalog/ny-circus-detail.webp", "images/paloma/catalog/ny-circus-portrait.webp"],
     "images/paloma/catalog/svecha-karlsbach-belaya-1.webp": ["images/paloma/catalog/svecha-karlsbach-belaya-3.webp"],
     "images/paloma/catalog/svecha-karlsbach-bordovaya-1.webp": ["images/paloma/catalog/svecha-karlsbach-bordovaya-3.webp"],
     "images/paloma/catalog/ny-paloma-composition-16.jpg": ["images/paloma/catalog/ny-paloma-composition-16-2.jpg"],

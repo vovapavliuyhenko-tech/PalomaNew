@@ -1079,7 +1079,8 @@
       : ALLOWED_PAYMENTS[0];
     /* Номер заказа Сплита — с префиксом SPL-: по нему сервер знает, что статус
        оплаты спрашивать у Яндекс Пэй, а не у PayKeeper. */
-    const orderId = (payment === "split" ? "SPL-" : "ORD-") + Date.now().toString(36).toUpperCase();
+    const orderId = (payment === "split" ? "SPL-" : "ORD-") + Date.now().toString(36).toUpperCase()
+      + "-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, "0")).join("");
 
     const messenger = document.querySelector('[name="messenger"]:checked')?.value;
     const rawContact = document.getElementById("co-msg-" + messenger)?.value || "";
@@ -1462,7 +1463,7 @@
       }
     };
     try {
-      const res = await sendCreate(JSON.stringify({
+      const payload = {
           orderId: orderData.id,
           items: orderData.items.map((i) => ({
             id: i.id,
@@ -1476,9 +1477,18 @@
           phone: f.phone || "",
             messengerContact: orderData.messengerContact || "",
           managerText: buildManagerText(orderData),
-        }));
-
-      const data = await res.json().catch(() => ({}));
+        };
+      let res = await sendCreate(JSON.stringify(payload));
+      let data = await res.json().catch(() => ({}));
+      // Переключение возможно только после явного отказа хранилища до выставления счёта.
+      if (res.status === 503 && data.retryStandby === true && !orderData.id.endsWith("-R1")) {
+        orderData.id += "-R1";
+        payload.orderId = orderData.id;
+        orderData.managerText = payload.managerText = buildManagerText(orderData);
+        try { localStorage.setItem(ORDER_KEY, JSON.stringify(orderData)); } catch {}
+        res = await sendCreate(JSON.stringify(payload));
+        data = await res.json().catch(() => ({}));
+      }
       if (!res.ok || !data.paymentUrl) {
         throw new Error(data.error || "Не удалось создать оплату");
       }

@@ -215,6 +215,7 @@
       </div>
     </div>
 
+    <p id="storeWarning" role="status" hidden></p>
     <div id="list"></div>
     <div style="text-align:center;margin-top:16px">
       <button class="ghost" id="btnMore" hidden>Показать ещё</button>
@@ -400,6 +401,12 @@
     if (reset) $("list").innerHTML = '<p class="msg">Загружаю…</p>';
     api("crm-list", filters())
       .then(function (d) {
+        const names = {orders: "Заказы", standby: "Резерв", catalog: "Каталог"};
+        const messages = (d.estimates || []).filter(x => x.level).map(x =>
+          names[x.label] + " — примерно " + x.percent + "% лимита с начала наблюдения за " + x.month + ". Проверьте расход в Neon.");
+        if (d.partial) messages.unshift("Одна из баз недоступна. Список заказов неполный.");
+        $("storeWarning").textContent = messages.join(" ");
+        $("storeWarning").hidden = !messages.length;
         state.rows = state.rows.concat(d.orders || []);
         renderTabs(d.counts || {});
         render();

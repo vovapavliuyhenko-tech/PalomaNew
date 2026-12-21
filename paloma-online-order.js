@@ -94,11 +94,12 @@
       }
     }
 
-    window.palomaFetch("?a=create", {
+    function send() {
+      return window.palomaFetch("?a=create", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        orderId: orderId,
+        orderId: order.id,
         items: [{ id: opts.id, name: opts.name, price: total, qty: 1 }],
         delivery: 0,
         managerText: opts.details,
@@ -117,6 +118,15 @@
         });
       })
       .then(function (d) {
+        if (d.retryStandby === true && !order.id.endsWith("-R1")) {
+          order.id += "-R1";
+          try { localStorage.setItem("paloma_last_order", JSON.stringify(order)); } catch {}
+          return send();
+        }
+        return d;
+      });
+    }
+    send().then(function (d) {
         if (!d || !d.paymentUrl) throw new Error((d && d.error) || "no url");
         window.location.href = d.paymentUrl;
       })

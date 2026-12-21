@@ -20,7 +20,7 @@ const crypto = require("crypto");
 
 /* Дата сборки архива. Видна в ?a=ping — по ней проверяют, что в облако
    загрузился именно свежий paloma-pay.zip, а не старый. */
-const BUILD = "delivery-date-orders-db-v1";
+const BUILD = "orders-standby-v2";
 
 /* ── настройки из переменных окружения функции ── */
 const PK_SERVER = (process.env.PK_SERVER || "https://paloma.server.paykeeper.ru").replace(/\/+$/, "");
@@ -228,9 +228,9 @@ async function notifyPhotos(urls, caption) {
    клиента), но в нём только сумма и номер — нет состава. Поэтому при создании
    счёта складываем полный текст + фото сюда, а webhook достаёт их и отправляет
    менеджеру сам. Использует ORDERS_DATABASE_URL или основную базу. */
-let pendingReady = false;
+const pendingReady = new WeakSet();
 async function pendingEnsure(db) {
-  if (pendingReady) return;
+  if (pendingReady.has(db)) return;
   await db.query(
     "CREATE TABLE IF NOT EXISTS pending_orders (" +
       " order_id text PRIMARY KEY," +
@@ -248,30 +248,62 @@ async function pendingEnsure(db) {
   );
   await db.query("ALTER TABLE pending_orders ADD COLUMN IF NOT EXISTS checked_at timestamptz");
   await db.query("ALTER TABLE pending_orders ADD COLUMN IF NOT EXISTS invoice_id text");
-  pendingReady = true;
+  pendingReady.add(db);
 }
 async function pendingStore(orderId, managerText, photos, total, meta) {
   if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return false;
-  const db = require("./db").orders;
+  const db = require("./db").forOrder(orderId);
   await pendingEnsure(db);
-  await db.query(
-    "INSERT INTO pending_orders(order_id, manager_text, photos, total, meta)" +
-      " VALUES ($1,$2,$3::jsonb,$4,$5::jsonb)" +
-      " ON CONFLICT (order_id) DO UPDATE SET" +
-      " manager_text=EXCLUDED.manager_text, photos=EXCLUDED.photos," +
-      " total=EXCLUDED.total, meta=EXCLUDED.meta",
+  await ordersLogEnsure(db);
+  return db.withTx(async tx => {
+    await tx.query("SELECT pg_advisory_xact_lock(hashtext($1))", [orderId]);
+    const paid = await tx.query("SELECT 1 FROM orders_log WHERE order_id=$1 AND kind='online_paid' LIMIT 1", [orderId]);
+    if (paid.rows.length) return {duplicate: true};
+    const inserted = await tx.query(
+      "INSERT INTO pending_orders(order_id, manager_text, photos, total, meta)" +
+      " VALUES ($1,$2,$3::jsonb,$4,$5::jsonb) ON CONFLICT (order_id) DO NOTHING RETURNING order_id",
     [
       orderId,
       String(managerText || "").slice(0, 20000),
       JSON.stringify(photos || []),
       Math.round(Number(total) || 0),
       JSON.stringify(meta || {}),
-    ],
-  );
-  return true;
+    ]);
+    if (inserted.rows.length) return {stored: true};
+    const prior = await tx.query(
+      "SELECT invoice_id FROM pending_orders WHERE order_id=$1 AND total=$2 AND meta=$3::jsonb AND manager_text=$4",
+      [orderId, total, JSON.stringify(meta), managerText]);
+    return {duplicate: true, invoice: prior.rows[0]?.invoice_id};
+  });
 }
-/* Атомарно забирает и удаляет строку: кто первый (webhook или thank-you), тот и
-   шлёт уведомление — второй получит null и не продублирует. */
+
+// Только до запроса к провайдеру. После неоднозначного ответа повторно счёт не выставляем.
+async function preparePayment(body, cart, origin) {
+  const orderId = String(body.orderId).trim();
+  const details = String(body.managerText || cart.names.join(", ")).slice(0, 20000);
+  let result;
+  try {
+    result = await pendingStore(orderId, details, bouquetPhotos(body), cart.total, {
+      clientName: body.clientName || "", phone: body.phone || "", email: body.email || "",
+      messenger: body.messengerContact || body.messenger || "",
+      items: body.items || [], deliveryInfo: body.deliveryInfo || {},
+    });
+  } catch (e) {
+    console.error("[pending] storage unavailable", orderId, e.code);
+  }
+  if (!result) {
+    const retryStandby = !!process.env.STANDBY_DATABASE_URL && !orderId.endsWith("-R1") && orderId.length <= 61;
+    return { response: reply(503, {retryStandby, error: "Не удалось сохранить заказ. Попробуйте ещё раз."}, origin) };
+  }
+  if (result.duplicate) {
+    if (result.invoice && !orderId.startsWith("SPL-")) {
+      return {response: reply(200, {paymentUrl: PK_SERVER + "/bill/" + result.invoice + "/", orderId, total: cart.total}, origin)};
+    }
+    return {response: reply(409, {error:"Заказ уже принят. Проверьте статус оплаты."}, origin)};
+  }
+  return {details};
+}
+
 /* ── Самопроверка связи с Telegram ──────────────────────────────────
    «Иногда не доходит» невозможно чинить вслепую: причин пять, и в логах
    они выглядят по-разному. Этот маршрут проходит всю цепочку и говорит,
@@ -370,9 +402,14 @@ async function tgSelfTest() {
 
 /* Неоплаченные заказы: счёт выставлен, деньги не пришли. Нужны, чтобы
    найти заказы, потерявшиеся до появления статуса «ждёт оплаты». */
+async function combinedRows(limit, read) {
+  const { data } = await require("./db").acrossStores(read);
+  return data.flat().sort((a,b) => new Date(b.created_at) - new Date(a.created_at))
+    .slice(0, Math.min(Math.max(Number(limit) || 50, 1), 200));
+}
 async function pendingList(limit) {
   if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return [];
-  const db = require("./db").orders;
+  return combinedRows(limit, async db => {
   await pendingEnsure(db);
   const res = await db.query(
     "SELECT order_id, total, manager_text, meta, created_at" +
@@ -380,6 +417,7 @@ async function pendingList(limit) {
     [Math.min(Math.max(Number(limit) || 50, 1), 200)],
   );
   return res.rows || [];
+  });
 }
 
 /* ── Страховочный журнал заказов ──
@@ -387,9 +425,9 @@ async function pendingList(limit) {
    чтобы НИ ОДИН заказ не потерялся при сбое доставки. Помечаем, ушёл ли он в TG.
    Посмотреть последние: GET ?a=orders&token=ADMIN_TOKEN. Всё best-effort — сбой
    журнала никогда не роняет заказ. */
-let ordersLogReady = false;
+const ordersLogReady = new WeakSet();
 async function ordersLogEnsure(db) {
-  if (ordersLogReady) return;
+  if (ordersLogReady.has(db)) return;
   await db.query(
     "CREATE TABLE IF NOT EXISTS orders_log (" +
       " id bigserial PRIMARY KEY," +
@@ -401,7 +439,7 @@ async function ordersLogEnsure(db) {
   );
   await db.query("ALTER TABLE orders_log ADD COLUMN IF NOT EXISTS paid_retry_at timestamptz");
   await db.query("ALTER TABLE orders_log ADD COLUMN IF NOT EXISTS paid_sent_chats jsonb NOT NULL DEFAULT '[]'::jsonb");
-  ordersLogReady = true;
+  ordersLogReady.add(db);
 }
 /* Пишем заказ В БАЗУ ДО попытки отправки в Telegram — тогда даже если отправка
    зависнет и функцию убьёт по таймауту, заказ уже сохранён и не потеряется.
@@ -437,7 +475,7 @@ async function logOrder(orderId, kind, text, meta) {
   }
   if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return null;
   try {
-    const db = require("./db").orders;
+    const db = require("./db").forOrder(orderId);
     await ordersLogEnsure(db);
     const r = await db.query(
       "INSERT INTO orders_log(order_id, kind, text) VALUES ($1,$2,$3) RETURNING id",
@@ -461,20 +499,21 @@ async function markDelivered(logId, orderId) {
   }
   if (!logId || !(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return;
   try {
-    const db = require("./db").orders;
+    const db = require("./db").forOrder(orderId);
     await db.query("UPDATE orders_log SET tg_delivered = true WHERE id = $1", [logId]);
   } catch (e) {
     console.error("[orders_log] mark error", e && e.message);
   }
 }
 async function ordersRecent(limit) {
-  const db = require("./db").orders;
+  return combinedRows(limit, async db => {
   await ordersLogEnsure(db);
   const res = await db.query(
     "SELECT order_id, kind, text, tg_delivered, created_at FROM orders_log ORDER BY id DESC LIMIT $1",
     [Math.min(Math.max(Number(limit) || 50, 1), 200)],
   );
   return res.rows || [];
+  });
 }
 
 function normPhotos(photos) {
@@ -491,7 +530,8 @@ function normPhotos(photos) {
 global.window = global.window || {};
 require("./paloma-products.js");
 require("./coffee-menu-data.js");
-let PRODUCTS = global.window.PALOMA_PRODUCTS || [];
+const builtinProducts = global.window.PALOMA_PRODUCTS || [];
+let PRODUCTS = builtinProducts;
 const COFFEE = global.window.PALOMA_COFFEE_MENU || [];
 
 /* Максимум добавок к кофе: молоко 100 + сироп 60 (см. COLD_ADDONS в coffee-ea.js) */
@@ -554,16 +594,19 @@ let catalogFromDb = false;
 /* Публичный список для ?a=products: его дёргает КАЖДЫЙ заход на сайт.
    Без кэша база не засыпает ни минуты и сгорает месячная квота Neon
    (191,9 ч — CRM падала именно так, 22.11.2026). Отдаём список из памяти
-   60 секунд; любая правка каталога в панели кэш сбрасывает. */
-const SITE_CATALOG_TTL_MS = 60000;
+   15 минут; локальная правка каталога в панели кэш сбрасывает. */
+const SITE_CATALOG_TTL_MS = 15 * 60 * 1000;
 let siteCatalogCache = null;
 let siteCatalogCacheAt = 0;
-function resetSiteCatalog() { siteCatalogCache = null; siteCatalogCacheAt = 0; }
+function resetSiteCatalog() { siteCatalogCache = null; siteCatalogCacheAt = 0; catalogLoadedAt = 0; }
 
 async function readCatalog() {
   const list = await require("./products.js").listForPricing();
   if (Array.isArray(list) && list.length) {
-    PRODUCTS = list;
+    // Сохраняем сезонные позиции, пока их ещё нет в панели.
+    const ids = new Set(list.map(p => p.id));
+    PRODUCTS = list.concat(builtinProducts.filter(p =>
+      p.id.startsWith("ny-paloma-") && !ids.has(p.id)));
     catalogFromDb = true;
     rebuildCatalog();
   }
@@ -814,10 +857,16 @@ async function createInvoice(body, origin) {
 
   const orderId = String(body.orderId || "").trim();
   if (!/^[A-Za-z0-9-]{6,64}$/.test(orderId)) return reply(400, { error: "Некорректный номер заказа" }, origin);
-  if (!hasDeliveryDate(body)) return reply(400, { error: "Выберите дату доставки" }, origin);
+  const single = Array.isArray(body.items) && body.items.length === 1 && body.items[0]?.id;
+  const digital = !Number(body.delivery) && (single === "wedding-piggy" ||
+    (single === "gift-certificate" && body.deliveryInfo?.format === "electronic"));
+  if (!digital && !hasDeliveryDate(body)) return reply(400, { error: "Выберите дату доставки" }, origin);
 
   const cart = verifyCart(body);
   if (cart.error) return reply(400, { error: cart.error }, origin);
+
+  const {details, response} = await preparePayment(body, cart, origin);
+  if (response) return response;
 
   // ── Маркировка: если в заказе есть marked-товар — бронируем коды ДО оплаты.
   //    Обычный заказ (без marked-товаров) сюда не заходит и базу не трогает. */
@@ -837,27 +886,6 @@ async function createInvoice(body, origin) {
     }
   }
 
-  /* Онлайн-заказ уходит менеджеру ТОЛЬКО после оплаты. Детали (полный текст +
-     фото) складываем в pending_orders — webhook об оплате достанет их и отправит
-     АВТОМАТИЧЕСКИ, без действий клиента (не нужно жать «Продолжить»). Если БД
-     недоступна — возвращаем ошибку до создания ссылки на оплату. */
-  const details = String(body.managerText || cart.names.join(", ")).slice(0, 20000);
-  const photos = bouquetPhotos(body);
-  let stashed = false;
-  try {
-    /* meta — поля клиента для CRM: webhook об оплате приходит без них. */
-    stashed = await pendingStore(orderId, details, photos, cart.total, {
-      clientName: body.clientName || "",
-      phone: body.phone || "",
-      email: body.email || "",
-      messenger: body.messengerContact || body.messenger || "",
-      items: Array.isArray(body.items) ? body.items : [],
-      deliveryInfo: body.deliveryInfo || {},
-    });
-  } catch (e) {
-    console.error("[pending] store error", orderId, e && e.message);
-  }
-
   /* Заказ виден в панели СРАЗУ, со статусом «ждёт оплаты». Раньше он до
      оплаты не попадал никуда: клиент уходил со страницы оплаты, и для
      студии заказа не существовало — узнавали, только если клиент писал
@@ -874,11 +902,6 @@ async function createInvoice(body, origin) {
   } catch (e) {
     console.error("[crm] pending save skipped", e && e.message);
   }
-
-  if (!stashed) {
-    return reply(503, {error: "Не удалось сохранить заказ. Попробуйте ещё раз."}, origin);
-  }
-
 
   const tokenRes = await pkFetch("/info/settings/token/", {
     headers: { Authorization: AUTH },
@@ -932,7 +955,12 @@ async function createInvoice(body, origin) {
 
   console.log("[paykeeper] invoice", orderId, cart.total, invoiceId);
 
-  await require("./db").orders.query("UPDATE pending_orders SET invoice_id=$2 WHERE order_id=$1", [orderId, String(invoiceId)]);
+  try {
+    await require("./db").forOrder(orderId).query("UPDATE pending_orders SET invoice_id=$2 WHERE order_id=$1", [orderId, String(invoiceId)]);
+  } catch (e) {
+    // Заказ уже сохранён. Поиск по orderId и webhook работают без invoice_id.
+    console.error("[invoice] link update", orderId, e.code);
+  }
 
   return reply(
     200,
@@ -955,6 +983,8 @@ async function createSplit(body, origin) {
   const cart = verifyCart(body);
   if (cart.error) return reply(400, { error: cart.error }, origin);
 
+  const {details, response} = await preparePayment(body, cart, origin);
+  if (response) return response;
   let paymentUrl;
   try {
     paymentUrl = await ypay.createOrder({
@@ -970,21 +1000,6 @@ async function createSplit(body, origin) {
   }
   console.log("[ypay] order", orderId, cart.total);
 
-  const details = String(body.managerText || cart.names.join(", ")).slice(0, 20000);
-  const photos = bouquetPhotos(body);
-  let stashed = false;
-  try {
-    stashed = await pendingStore(orderId, details, photos, cart.total, {
-      clientName: body.clientName || "",
-      phone: body.phone || "",
-      email: body.email || "",
-      messenger: body.messengerContact || body.messenger || "",
-      items: Array.isArray(body.items) ? body.items : [],
-      deliveryInfo: body.deliveryInfo || {},
-    });
-  } catch (e) {
-    console.error("[pending] store error", orderId, e && e.message);
-  }
   try {
     await require("./crm").save(
       orderId,
@@ -996,11 +1011,6 @@ async function createSplit(body, origin) {
     );
   } catch (e) {
     console.error("[crm] pending save skipped", e && e.message);
-  }
-  if (!stashed) {
-    await notifyManager("🆕 НОВЫЙ ЗАКАЗ (⏳ Сплит, ещё не оплачен)\n№ " + orderId + "\nСумма: " +
-      cart.total.toLocaleString("ru-RU") + " ₽\n\n" + details);
-    await notifyPhotos(photos, "🖼 Букеты по заказу № " + orderId);
   }
   return reply(200, { paymentUrl, orderId, total: cart.total }, origin);
 }
@@ -1077,7 +1087,7 @@ async function handleNotify(body, origin) {
     return reply(200, { ok: true, orderId, delivered: ok }, origin);
   }
 
-  if (!hasDeliveryDate(body)) return reply(400, { error: "Укажите дату доставки" }, origin);
+  if (body.payment !== "online_paid" && !hasDeliveryDate(body)) return reply(400, { error: "Укажите дату доставки" }, origin);
 
   const cart = verifyCart(body); /* только ради суммы в шапке — не блокирует */
   const totalStr = cart && !cart.error ? cart.total.toLocaleString("ru-RU") + " ₽" : "";
@@ -1170,7 +1180,7 @@ async function pkPaymentInfo(orderId) {
       end_date: date(now + 86400000),
     });
     const options = { headers: { Authorization: AUTH } };
-    const db = require("./db").orders;
+    const db = require("./db").forOrder(orderId);
     await pendingEnsure(db);
     const stored = await db.query("SELECT invoice_id FROM pending_orders WHERE order_id=$1", [orderId]);
     const invoiceId = stored.rows[0] && stored.rows[0].invoice_id;
@@ -1205,8 +1215,7 @@ async function pkPaymentInfo(orderId) {
   }
 }
 
-async function deliverPaid(logId, photos) {
-  const db = require("./db").orders;
+async function deliverPaid(db, logId, photos) {
   // Only one sender may claim the notification. A lost worker releases its lease by timeout.
   const claim = await db.query(
     "UPDATE orders_log SET paid_retry_at = now() + interval '5 minutes' " +
@@ -1234,18 +1243,17 @@ async function deliverPaid(logId, photos) {
   return true;
 }
 
-async function retryPaidNotifications() {
-  const db = require("./db").orders;
+async function retryPaidNotifications(db) {
   await ordersLogEnsure(db);
   const due = await db.query("SELECT id FROM orders_log WHERE NOT tg_delivered AND paid_retry_at <= now() ORDER BY paid_retry_at LIMIT 5");
   for (const row of due.rows) {
-    try { await deliverPaid(row.id); }
+    try { await deliverPaid(db, row.id); }
     catch (e) { console.error("[paid] delivery retry", row.id, e.message); }
   }
 }
 
 async function processPaid(orderId, amount, clientid, source, fallbackText) {
-  const db = require("./db").orders;
+  const db = require("./db").forOrder(orderId);
   await pendingEnsure(db);
   await ordersLogEnsure(db);
   await require("./crm").ensure(db);
@@ -1273,7 +1281,7 @@ async function processPaid(orderId, amount, clientid, source, fallbackText) {
     return {id: log.rows[0].id, photos: normPhotos(row && row.photos)};
   });
   if (!saved) return {ok: true, skipped: true};
-  const delivered = await deliverPaid(saved.id, saved.photos);
+  const delivered = await deliverPaid(db, saved.id, saved.photos);
   console.log("[paid]", source, orderId, delivered);
   return {ok: true, delivered};
 }
@@ -1286,9 +1294,17 @@ async function reconcilePending(force) {
   if (!force && now - lastReconcile < 60000) return { ok: true, throttled: true };
   lastReconcile = now;
   if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return { ok: true, checked: 0 };
+  const { data, partial } = await require("./db").acrossStores(async db => {
+    await retryPaidNotifications(db).catch(e => console.error("[retry]", db.label, e.code));
+    return reconcileStore(db);
+  });
+  return { ok: data.some(r => r.ok), partial: partial || data.some(r => !r.ok),
+    checked: data.reduce((n,r) => n + (r.checked || 0), 0),
+    paid: data.flatMap(r => r.paid || []), split: data.flatMap(r => r.split || []) };
+}
+async function reconcileStore(db) {
   let rows = [];
   try {
-    const db = require("./db").orders;
     await pendingEnsure(db);
     const r = await db.query(
       "WITH due AS (SELECT order_id FROM pending_orders WHERE created_at > now() - interval '30 days' " +
@@ -1394,11 +1410,10 @@ module.exports.handler = async function handler(event) {
          оплаченный заказ всё равно уйдёт в бот и CRM. */
       let rec = { deferred: true };
       if (!deferSweep) {
-        await retryPaidNotifications().catch(e => console.error("[paid] retry", e.message));
         rec = await reconcilePending(true).catch((e) => ({ error: e && e.message }));
       }
       let n = 0;
-      try { n = await require("./marking").releaseExpired(); } catch (e) { console.error("[marking] timer", e && e.message); }
+      if (!deferSweep) try { n = await require("./marking").releaseExpired(); } catch (e) { console.error("[marking] timer", e && e.message); }
       return { statusCode: 200, body: "released " + n + "; reconcile " + JSON.stringify(rec) };
     } catch (e) {
       console.error("[marking] timer release error", e && e.stack);
@@ -1424,17 +1439,25 @@ module.exports.handler = async function handler(event) {
   if (action === "ping") {
     const out = { ok: true, версия: BUILD };
     if (process.env.ORDERS_DATABASE_URL) {
-      try {
-        const db = require("./db").orders;
-        await pendingEnsure(db);
-        await ordersLogEnsure(db);
-        await require("./crm").ensure(db);
-        await db.query("SELECT 1 FROM pending_orders LIMIT 1");
-        out.ordersReady = true;
-      } catch (e) {
-        console.error("[orders] health", e.code);
-        out.ordersReady = false;
-      }
+      const { stores } = require("./db");
+      await Promise.all(stores.map(async db => {
+        const field = db.label + "Ready";
+        try {
+          await pendingEnsure(db);
+          await ordersLogEnsure(db);
+          await require("./crm").ensure(db);
+          await db.withTx(async tx => {
+            await tx.query("SAVEPOINT health");
+            await tx.query("INSERT INTO pending_orders(order_id,manager_text) VALUES ($1,'probe')",
+              ["probe-" + crypto.randomUUID()]);
+            await tx.query("ROLLBACK TO SAVEPOINT health");
+          });
+          out[field] = true;
+        } catch (e) {
+          console.error("[orders] health", db.label, e.code);
+          out[field] = false;
+        }
+      }));
     }
     try { out.split = require("./ypay").enabled(); } catch (e) { out.split = false; }
     /* Свой же адрес, как его видит функция. Не секрет — спрашивающему
@@ -1460,7 +1483,6 @@ module.exports.handler = async function handler(event) {
     if (deferSweep && event.queryStringParameters.scheduled === "1") {
       return reply(200, { ok: true, deferred: true }, origin);
     }
-    await retryPaidNotifications().catch(e => console.error("[paid] retry", e.message));
     const rec = await reconcilePending(false).catch((e) => ({ ok: false, error: e && e.message }));
     return reply(200, { ok: !!rec.ok, checked: rec.checked || 0, paid: (rec.paid || []).length, split: rec.split || [], throttled: !!rec.throttled }, origin);
   }
@@ -1735,8 +1757,6 @@ module.exports.handler = async function handler(event) {
   try {
     /* Подтягиваем товары из базы: без этого новый товар из админки
        не пройдёт проверку цены и покупатель увидит «Неизвестный товар». */
-    await refreshCatalog();
-
     /* Webhook НЕ ограничиваем: его зовёт PayKeeper, а не посетитель, и он
        подписан секретным словом. Потерять уведомление об оплате из-за
        лимита — хуже, чем принять лишний запрос. */
@@ -1760,7 +1780,8 @@ module.exports.handler = async function handler(event) {
     const pubIp = rlPub.clientIp(event);
     if (pubIp) {
       const pubGate = await rlPub.hit(
-        "order:" + pubIp, ORDER_MAX_PER_HOUR, ORDER_WINDOW_SEC);
+        "order:" + pubIp, ORDER_MAX_PER_HOUR, ORDER_WINDOW_SEC,
+        require("./db").forOrder(body.orderId));
       if (!pubGate.ok) {
         console.warn("[order] превышен лимит заказов:", pubIp, pubGate.hits);
         return reply(429, {
@@ -1771,6 +1792,7 @@ module.exports.handler = async function handler(event) {
       console.warn("[order] адрес покупателя не определён — лимит не применяется");
     }
 
+    if (action !== "ypay-create" && !(action === "notify" && body.payment === "online_paid")) await refreshCatalog();
     if (action === "notify") return await handleNotify(body, origin);
     if (action === "ypay-create") return await createSplit(body, origin);
     return await createInvoice(body, origin);

@@ -106,7 +106,10 @@ function initSubscriptionPage() {
   recalc();
 
   /* Кнопка неактивна, пока не отмечено согласие */
-  const consent = page.querySelector("[data-subscription-consent]");
+  const dayField = page.querySelector("[data-order-day]");
+    const day = dayField.querySelector("input");
+    day.min = new Date(Date.now() + 10800000).toISOString().slice(0, 10);
+    const consent = page.querySelector("[data-subscription-consent]");
   const submitBtn = page.querySelector("[data-subscription-submit]");
   function syncConsent() {
     if (!submitBtn) return;
@@ -120,6 +123,7 @@ function initSubscriptionPage() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (consent && !consent.checked) return;
+    if (!day.disabled && !day.reportValidity()) return;
 
     /* Способ связи обязателен — без него менеджеру некому подтвердить заказ */
     const contact = window.PalomaContact
@@ -148,13 +152,15 @@ function initSubscriptionPage() {
       "Получение: " + (lbl.fulfillment || "—"),
       "Сумма: " + fmt(money),
     );
-    if (contact.summary) lines.push("Связь для подтверждения: " + contact.summary);
+    if (!day.disabled) lines.push("Дата первого букета: " + day.value);
+      if (contact.summary) lines.push("Связь для подтверждения: " + contact.summary);
 
     window.palomaPayOnline({
       id: "subscription",
       name: isTrial ? "Цветочная подписка (пробная неделя)" : "Цветочная подписка",
       total: money,
       details: lines.join("\n"),
+      meta: { deliveryInfo: { format: state.fulfillment, date: day.disabled ? "" : day.value } },
       button: submitBtn,
     });
   });

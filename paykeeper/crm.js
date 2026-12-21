@@ -18,10 +18,10 @@
    для студии заказа не существовало. Теперь они видны сразу. */
 const STATUSES = ["pending", "new", "work", "done", "cancelled"];
 
-let ready = false;
+const ready = new WeakSet();
 
 async function ensure(db) {
-  if (ready) return;
+  if (ready.has(db)) return;
   await db.query(
     "CREATE TABLE IF NOT EXISTS crm_orders (" +
       " order_id text PRIMARY KEY," +
@@ -44,7 +44,7 @@ async function ensure(db) {
   await db.query(
     "CREATE INDEX IF NOT EXISTS crm_orders_created_idx ON crm_orders (created_at DESC)",
   );
-  ready = true;
+  ready.add(db);
 }
 
 function str(v, max) {
@@ -75,7 +75,7 @@ async function save(orderId, kind, text, meta, initialStatus, transaction) {
   const m = meta || {};
   const start = STATUSES.indexOf(initialStatus) >= 0 ? initialStatus : "new";
   try {
-    const db = require("./db").orders;
+    const db = require("./db").forOrder(orderId);
     await ensure(db);
     await (transaction || db).query(
       "INSERT INTO crm_orders" +
@@ -124,7 +124,7 @@ async function save(orderId, kind, text, meta, initialStatus, transaction) {
 async function markDelivered(orderId) {
   if (!(process.env.ORDERS_DATABASE_URL || process.env.DATABASE_URL)) return;
   try {
-    const db = require("./db").orders;
+    const db = require("./db").forOrder(orderId);
     await ensure(db);
     await db.query(
       "UPDATE crm_orders SET tg_delivered = true WHERE order_id = $1",
@@ -141,8 +141,22 @@ async function markDelivered(orderId) {
    kind — тип записи
    from/to — даты (YYYY-MM-DD), включительно
    limit/offset — постранично */
-async function list(params) {
-  const db = require("./db").orders;
+async function list(params = {}) {
+  const size = Math.min(Math.max(Number(params.limit) || 50, 1), 200);
+  const start = Math.max(Math.trunc(Number(params.offset) || 0), 0);
+  const { data, partial } = await require("./db").acrossStores(db =>
+    listStore(db, params, start + size));
+  const counts = {};
+  for (const page of data) {
+    for (const status of STATUSES) counts[status] = (counts[status] || 0) + (page.counts[status] || 0);
+  }
+  const orders = data.flatMap(page => page.orders)
+    .sort((a,b) => new Date(b.created_at) - new Date(a.created_at))
+    .slice(start, start + size);
+  return { orders, counts, partial, estimates: require("./db").estimates() };
+}
+
+async function listStore(db, params, limit) {
   await ensure(db);
   const p = params || {};
   const where = [];
@@ -183,14 +197,11 @@ async function list(params) {
   }
 
   const sql = where.length ? " WHERE " + where.join(" AND ") : "";
-  const limit = Math.min(Math.max(Number(p.limit) || 50, 1), 200);
-  const offset = Math.max(Number(p.offset) || 0, 0);
-
   const rows = await db.query(
     "SELECT order_id, kind, status, client_name, phone, email, messenger," +
       " total, items, delivery, payment, text, note, tg_delivered, created_at, updated_at" +
       " FROM crm_orders" + sql +
-      " ORDER BY created_at DESC LIMIT " + limit + " OFFSET " + offset,
+      " ORDER BY created_at DESC LIMIT " + limit,
     args,
   );
 
@@ -227,7 +238,7 @@ async function list(params) {
 
 /* Смена статуса и/или заметки менеджера. */
 async function update(orderId, patch) {
-  const db = require("./db").orders;
+  const db = require("./db").forOrder(orderId);
   await ensure(db);
   const id = str(orderId, 64);
   if (!id) return { ok: false, error: "Не указан номер заказа" };

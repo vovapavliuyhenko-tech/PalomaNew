@@ -82,8 +82,12 @@
     }
 
     /* email — только для электронного, адрес — только для доставки */
+    const dayField = page.querySelector("[data-order-day]");
+    const day = dayField.querySelector("input");
+    day.min = new Date(Date.now() + 10800000).toISOString().slice(0, 10);
     function updateConditionalFields() {
       var isElectronic = state.format === "electronic";
+      dayField.hidden = day.disabled = isElectronic;
       var isDelivery = state.format === "delivery";
       if (emailField) {
         emailField.hidden = !isElectronic;
@@ -176,6 +180,7 @@
       e.preventDefault();
 
       if (gcConsent && !gcConsent.checked) return;
+    if (!day.disabled && !day.reportValidity()) return;
 
       if (!state.amount || state.amount < 1000) {
         flash(state.custom ? customInput : amountsWrap);
@@ -224,6 +229,7 @@
       if (state.format === "electronic") lines.push("Email для отправки: " + email);
       if (state.format === "delivery") lines.push("Адрес доставки: " + address);
       if (message) lines.push("Поздравление: " + message);
+      if (!day.disabled) lines.push("Дата получения: " + day.value);
       if (contact.summary) lines.push("Связь для подтверждения: " + contact.summary);
 
       window.palomaPayOnline({
@@ -231,7 +237,8 @@
         name: "Подарочный сертификат",
         total: state.amount,
         details: lines.join("\n"),
-        button: gcSubmit,
+        meta: { deliveryInfo: { format: state.format, date: day.disabled ? "" : day.value } },
+      button: gcSubmit,
       });
     });
 
