@@ -1,4 +1,4 @@
-/* PALOMA — запасная копия каталога: снимок базы на 2026-12-04 (tools/build-seo.mjs при публикации).
+/* PALOMA — запасная копия каталога: снимок базы на 2026-12-22 (tools/build-seo.mjs при публикации).
    Сайт берёт каталог из базы (products-live.js); эта копия видна, только если сервер не ответил. */
 window.PALOMA_PRODUCTS = [
   {
@@ -2712,7 +2712,8 @@ window.PALOMA_PRODUCTS = [
     "placeholderGradient": {
       "main": "linear-gradient(135deg, #b98a5a, #7c5730)",
       "hover": "linear-gradient(135deg, #a97a4c, #6a4926)"
-    }
+    },
+    "imageHover": null
   },
   {
     "id": "acc32",
@@ -2920,7 +2921,8 @@ window.PALOMA_PRODUCTS = [
     "placeholderGradient": {
       "main": "linear-gradient(135deg, #7a2f4a, #431628)",
       "hover": "linear-gradient(135deg, #6a2740, #331020)"
-    }
+    },
+    "imageHover": null
   },
   {
     "id": "n35",
@@ -4587,45 +4589,6 @@ window.PALOMA_PRODUCTS = [
     "composition": ""
   },
   {
-    "id": "p1791800000019",
-    "desc": "20 мини-пралине разных вкусов: фундук, грецкий орех с карамелью, кокос, имбирь с семенами чиа, малина с розовым перцем и другие — в молочном шоколаде. Масса 170 г, 548 ккал / 100 г.",
-    "name": "Мини-пралине «Счастье», 20 шт. Ассорти",
-    "slug": "mini-praline-schaste-20-sht-assorti",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/schaste-mini-20.jpg",
-    "price": 2200,
-    "sizes": [
-      {
-        "code": "one",
-        "label": "Один размер",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "photoSize": null,
-    "priceFrom": false,
-    "categories": [
-      "vases"
-    ],
-    "composition": ""
-  },
-  {
     "id": "p1791800000020",
     "desc": "36 мини-пралине 14 вкусов в молочном и горьком шоколаде: ваниль с фундуком, кофе, карамель с грецким орехом, грильяж, кунжут с морской солью, фисташка с базиликом, вишня с миндалём, лаванда и другие. Масса 306 г, 540 ккал / 100 г.",
     "name": "Мини-пралине «Счастье», 36 шт. Ассорти",
@@ -4711,45 +4674,6 @@ window.PALOMA_PRODUCTS = [
     "badge": "Новинка",
     "image": "images/paloma/catalog/schaste-kids-shokolad.jpg",
     "price": 380,
-    "sizes": [
-      {
-        "code": "one",
-        "label": "Один размер",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "photoSize": null,
-    "priceFrom": false,
-    "categories": [
-      "vases"
-    ],
-    "composition": ""
-  },
-  {
-    "id": "p1791800000026",
-    "desc": "Детская коллекция «Счастье»: 6 мини-пралине в молочном шоколаде с любимыми детскими вкусами — малина, клубника, кокос, ваниль и печенье. В сказочной коробочке KIDS. Масса 51 г, 558 ккал / 100 г.",
-    "name": "Набор конфет «Счастье» KIDS",
-    "slug": "nabor-konfet-schaste-kids",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/schaste-kids-nabor.jpg",
-    "price": 690,
     "sizes": [
       {
         "code": "one",
@@ -4868,7 +4792,7 @@ window.PALOMA_PRODUCTS = [
     "name": "Амариллис в воске «Чёрное золото»",
     "slug": "amarillis-v-voske-chernoe-zoloto",
     "badge": "Новинка",
-    "image": "images/paloma/catalog/amarillis-vosk-chernoe-zoloto.jpg",
+    "image": "images/paloma/catalog/amaryllis-img_1078.webp",
     "price": 3655,
     "sizes": [
       {
@@ -4902,47 +4826,6 @@ window.PALOMA_PRODUCTS = [
       "season"
     ],
     "composition": "Луковица амариллиса в чёрном воске, золотая и серебряная поталь"
-  },
-  {
-    "id": "p1791800000031",
-    "desc": "Амариллис в глубоком бордовом воске с серебряной поталью — праздничный и благородный. Луковица амариллиса (гиппеаструма) покрыта воском: он удерживает влагу, поэтому поливать, подкармливать и пересаживать её не нужно — всё для цветения уже есть внутри. Поставьте в светлое тёплое место, и через несколько недель вырастет высокий цветонос с крупными цветами-колокольчиками. Долгоиграющий подарок вместо букета: радует несколько недель, на Новый год и праздники, коллегам и близким. Доставим по Новороссийску.",
-    "name": "Амариллис в воске «Бордо и серебро»",
-    "slug": "amarillis-v-voske-bordo-serebro",
-    "badge": "Новинка",
-    "image": "images/paloma/catalog/amarillis-vosk-bordo-serebro.jpg",
-    "price": 3655,
-    "sizes": [
-      {
-        "code": "one",
-        "label": "Один размер",
-        "priceDelta": 0
-      }
-    ],
-    "addons": [
-      {
-        "id": "card",
-        "label": "Открытка",
-        "price": 350
-      },
-      {
-        "id": "vase",
-        "label": "Ваза",
-        "price": 1200
-      },
-      {
-        "id": "coffee",
-        "label": "Кофе с собой",
-        "price": 320
-      }
-    ],
-    "adTitle": "Амариллис в воске «Бордо и серебро»",
-    "photoSize": null,
-    "priceFrom": false,
-    "categories": [
-      "amaryllis",
-      "season"
-    ],
-    "composition": "Луковица амариллиса в бордовом воске, серебряная поталь"
   },
   {
     "id": "p1791800000032",
@@ -4991,7 +4874,8 @@ window.PALOMA_PRODUCTS = [
     "name": "Амариллис в воске «Розовый свитер»",
     "slug": "amarillis-v-voske-rozovyy-sviter",
     "badge": "Новинка",
-    "image": "images/paloma/catalog/amarillis-vosk-sviter-rozovyy.jpg",
+    "image": "images/paloma/catalog/amaryllis-img_0936.webp",
+    "imageHover": "images/paloma/catalog/amaryllis-img_1047.webp",
     "price": 3950,
     "sizes": [
       {
@@ -5032,7 +4916,8 @@ window.PALOMA_PRODUCTS = [
     "name": "Амариллис в бархатном воске «Красный бархат»",
     "slug": "amarillis-v-voske-krasnyy-barhat",
     "badge": "Новинка",
-    "image": "images/paloma/catalog/amarillis-vosk-barhat-krasnyy.jpg",
+    "image": "images/paloma/catalog/amaryllis-img_0935.webp",
+    "imageHover": "images/paloma/catalog/amaryllis-img_1046.webp",
     "price": 3950,
     "sizes": [
       {
@@ -5080,7 +4965,7 @@ window.PALOMA_PRODUCTS = [
     "composition": "Луковица амариллиса в белом воске, жемчужные бусы, лента PALOMA",
     "desc": "Амариллис в белоснежном воске, обвитый нитями жемчуга, с бантом из ленты PALOMA — нежный и праздничный. Луковица амариллиса (гиппеаструма) покрыта воском: он удерживает влагу, поэтому поливать, подкармливать и пересаживать её не нужно — всё для цветения уже есть внутри. Поставьте в светлое тёплое место, и через несколько недель вырастет высокий цветонос с крупными цветами-колокольчиками. Долгоиграющий подарок вместо букета: радует несколько недель, на праздники, коллегам и близким. Доставим по Новороссийску.",
     "adTitle": "Амариллис в воске «Жемчужный»",
-    "image": "images/paloma/catalog/amarillis-vosk-belyy-zhemchug.jpg",
+    "image": "images/paloma/catalog/amaryllis-img_1048.webp",
     "price": 3655,
     "priceFrom": false,
     "sizes": [
@@ -7466,7 +7351,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400101",
@@ -7486,7 +7372,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400102",
@@ -7506,7 +7393,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400103",
@@ -7526,7 +7414,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400104",
@@ -7546,7 +7435,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400105",
@@ -7566,7 +7456,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400106",
@@ -7586,7 +7477,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400107",
@@ -7607,7 +7499,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400108",
@@ -7628,7 +7521,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400109",
@@ -7648,7 +7542,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400110",
@@ -7668,7 +7563,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400111",
@@ -7688,7 +7584,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400112",
@@ -7731,7 +7628,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400114",
@@ -7751,7 +7649,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400115",
@@ -7771,7 +7670,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400116",
@@ -7791,7 +7691,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "p1797350400117",
@@ -7811,7 +7712,8 @@ window.PALOMA_PRODUCTS = [
         "priceDelta": 0
       }
     ],
-    "addons": []
+    "addons": [],
+    "imageHover": null
   },
   {
     "id": "ny-paloma-karlsbach-shar",
@@ -7922,5 +7824,101 @@ window.PALOMA_PRODUCTS = [
       }
     ],
     "priceFrom": false
+  },
+  {
+    "active": true,
+    "badge": "Новинка",
+    "id": "amaryllis-white",
+    "slug": "amarillis-v-voske-belyy",
+    "name": "Амариллис в белом воске",
+    "adTitle": "Амариллис в белом воске",
+    "desc": "Луковица амариллиса (гиппеаструма) в гладком белом воске. Воск удерживает влагу, поэтому поливать и пересаживать луковицу не нужно. Поставьте её в светлое тёплое место — цветонос появится через несколько недель.",
+    "composition": "Луковица амариллиса в воске «Белый»",
+    "image": "images/paloma/catalog/amaryllis-img_1049.webp",
+    "price": 3655,
+    "priceFrom": false,
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "categories": [
+      "amaryllis",
+      "season"
+    ]
+  },
+  {
+    "active": true,
+    "badge": "Новинка",
+    "id": "amaryllis-blue",
+    "slug": "amarillis-v-voske-goluboy",
+    "name": "Амариллис в голубом воске",
+    "adTitle": "Амариллис в голубом воске",
+    "desc": "Луковица амариллиса (гиппеаструма) в нежном голубом воске. Воск удерживает влагу, поэтому поливать и пересаживать луковицу не нужно. Поставьте её в светлое тёплое место — цветонос появится через несколько недель.",
+    "composition": "Луковица амариллиса в воске «Голубой лёд»",
+    "image": "images/paloma/catalog/amaryllis-img_1050.webp",
+    "price": 3655,
+    "priceFrom": false,
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "categories": [
+      "amaryllis",
+      "season"
+    ]
+  },
+  {
+    "active": true,
+    "badge": "Новинка",
+    "id": "amaryllis-gold",
+    "slug": "amarillis-v-voske-zolotoy",
+    "name": "Амариллис в золотистом воске",
+    "adTitle": "Амариллис в золотистом воске",
+    "desc": "Луковица амариллиса (гиппеаструма) в тёплом золотистом воске. Воск удерживает влагу, поэтому поливать и пересаживать луковицу не нужно. Поставьте её в светлое тёплое место — цветонос появится через несколько недель.",
+    "composition": "Луковица амариллиса в воске «Золотой»",
+    "image": "images/paloma/catalog/amaryllis-img_1051.webp",
+    "price": 3655,
+    "priceFrom": false,
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "categories": [
+      "amaryllis",
+      "season"
+    ]
+  },
+  {
+    "active": true,
+    "badge": "Новинка",
+    "id": "amaryllis-ribbon",
+    "slug": "amarillis-v-voske-s-goluboy-lentoy",
+    "name": "Амариллис в белом воске с голубой лентой",
+    "adTitle": "Амариллис в белом воске с голубой лентой",
+    "desc": "Амариллис в белом воске с голубой лентой и бантом. Луковица покрыта воском, который удерживает влагу, поэтому поливать и пересаживать её не нужно. Поставьте в светлое тёплое место — цветонос появится через несколько недель.",
+    "composition": "Луковица амариллиса в воске «Голубой бант»",
+    "image": "images/paloma/catalog/amaryllis-img_1054.webp",
+    "price": 3950,
+    "priceFrom": false,
+    "sizes": [
+      {
+        "code": "one",
+        "label": "Один размер",
+        "priceDelta": 0
+      }
+    ],
+    "categories": [
+      "amaryllis",
+      "season"
+    ]
   }
 ];

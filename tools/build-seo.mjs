@@ -49,7 +49,21 @@ async function loadProducts() {
       const d = await r.json();
       if (d && d.ok && Array.isArray(d.products) && d.products.length > 20) {
         console.log("товары из", base, d.products.length);
-        return d.products;
+        const ctx = { window: {} };
+        vm.runInNewContext(read("paloma-products.js"), ctx);
+        const localAmaryllis = (ctx.window.PALOMA_PRODUCTS || []).filter((p) =>
+          Array.isArray(p.categories) && p.categories.includes("amaryllis"),
+        );
+        const localById = new Map(localAmaryllis.map((p) => [p.id, p]));
+        const seen = new Set();
+        const merged = d.products.map((p) => {
+          const local = localById.get(p.id);
+          if (!local) return p;
+          seen.add(p.id);
+          return { ...p, ...local };
+        });
+        localAmaryllis.forEach((p) => { if (!seen.has(p.id)) merged.push(p); });
+        return merged;
       }
     } catch (e) { console.log("нет ответа", base, e.message); }
   }
@@ -258,7 +272,7 @@ function yml(list) {
 
 /* ── запуск ── */
 /* Сняты с сайта, даже если база ещё не обновилась (проданы / убраны владельцем) — как HIDDEN_IDS в products-live.js */
-const HIDDEN = new Set(["p1791800000030", "p1791800000031", "p1791800000035", "acc40", "p1791800000026", "p1791800000019", "p1791800000022", "p1791800000023", "p1791800000024", "m10", "w2", "acc73", "acc18", "p1791622445922", "acc45", "acc71", "p1791622442625", "p1791622441952", "n4", "n7", "n6", "n2", "p1791800000001", "d1", "p1791800000005", "p1790858038885", "n5", "n29", "n30", "n42", "n48", "p1791622443933", "acc57", "acc55", "acc52", "acc53"]);
+const HIDDEN = new Set(["p1791800000031", "acc40", "p1791800000026", "p1791800000019", "p1791800000022", "p1791800000023", "p1791800000024", "m10", "w2", "acc73", "acc18", "p1791622445922", "acc45", "acc71", "p1791622442625", "p1791622441952", "n4", "n7", "n6", "n2", "p1791800000001", "d1", "p1791800000005", "p1790858038885", "n5", "n29", "n30", "n42", "n48", "p1791622443933", "acc57", "acc55", "acc52", "acc53"]);
 const products = (await loadProducts()).filter((p) => p && p.slug && p.name && p.price > 0 && !HIDDEN.has(p.id) &&
   !/хризантем|бигуди|сантини|chrysant|[hx]rizantem/i.test([p.name, p.composition, p.desc, p.slug].join(" ")));
 /* Новогодние игрушки заведены кодом 24.11.2026: база о них не знает. Подхватываем

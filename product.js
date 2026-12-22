@@ -51,6 +51,20 @@
     },
   ];
 
+  const PACKAGING_PRICE = 200;
+  const PACKAGING = [
+    ["magic", "Волшебный мир", "gift-wrap-img_1033.webp"],
+    ["winter-music", "Музыка зимы", "gift-wrap-img_1034.webp"],
+    ["city", "Городские истории", "gift-wrap-img_1042.webp"],
+    ["sweet", "Сладкий Новый год", "gift-wrap-img_1035.webp"],
+    ["winter-tale", "Зимняя сказка", "gift-wrap-img_1036.webp"],
+    ["circus", "Цирк", "gift-wrap-img_1037.webp"],
+    ["new-year-plans", "Новогодние планы", "gift-wrap-img_1038.webp"],
+    ["home-stories", "Домашние истории", "gift-wrap-img_1039.webp"],
+    ["feast", "Праздничный стол", "gift-wrap-img_1041.webp"],
+    ["snowmen", "Снеговики", "gift-wrap-img_1040.webp"],
+  ].map(([id, name, file]) => ({ id, name, image: "images/paloma/catalog/" + file }));
+
   const notFoundEl = document.getElementById("pdpNotFound");
   const mainPh = document.getElementById("pdpMainPh");
   const mainImg = document.getElementById("pdpMainImg");
@@ -90,6 +104,8 @@
   const importantBody = document.getElementById("pdpImportantBody");
   const similarSection = document.getElementById("pdpSimilar");
   const similarGrid = document.getElementById("pdpSimilarGrid");
+  const wrapOpen = document.getElementById("pdpWrapOpen");
+  const wrapSelected = document.getElementById("pdpWrapSelected");
 
   let fulfillMode = "delivery";
 
@@ -101,6 +117,8 @@
   let budgetMode = false;
   let budgetTotal = 0;
   let toastTimer = null;
+  let selectedPackaging = null;
+  let wrapDialog = null;
 
   function esc(str) {
     return String(str)
@@ -275,7 +293,7 @@
        прибавляя дельту выбранного размера. */
     const base =
       rawProduct && rawProduct.price != null ? rawProduct.price : product.price;
-    const total = budgetMode ? product.price : base + sizePriceDelta;
+    const total = (budgetMode ? product.price : base + sizePriceDelta) + (selectedPackaging ? PACKAGING_PRICE : 0);
     priceEl.textContent =
       formatPrice(total);
   }
@@ -736,14 +754,14 @@
         : sizeBtnsEl?.querySelector(".pdp-size-btn.is-active")?.textContent?.trim() ||
           selectedSize ||
           "M";
-      const lineId = budgetMode
+      const lineId = (budgetMode
         ? `${product.id}-b${unitPrice}`
-        : `${product.id}-${selectedSize || "m"}`;
+        : `${product.id}-${selectedSize || "m"}`) + (selectedPackaging ? `-wrap-${selectedPackaging.id}` : "");
 
       addToCart({
         id: lineId,
         name: product.name,
-        price: unitPrice,
+        price: unitPrice + (selectedPackaging ? PACKAGING_PRICE : 0),
         qty,
         size: sizeLabel,
         addons: collectExtras(),
@@ -866,6 +884,7 @@
 
   function collectExtras() {
     const extras = [];
+    if (selectedPackaging) extras.push(`Упаковка «${selectedPackaging.name}» (+${formatPrice(PACKAGING_PRICE)})`);
     extras.push(fulfillMode === "pickup" ? "Самовывоз" : "Доставка");
     if (deliveryDate && deliveryDate.value) {
       extras.push("Дата: " + deliveryDate.value);
@@ -880,6 +899,58 @@
       if (rn || rp) extras.push("Получатель: " + [rn, rp].filter(Boolean).join(", "));
     }
     return extras;
+  }
+
+  function initPackagingPicker() {
+    if (!wrapOpen || !wrapSelected || !document.body) return;
+    wrapDialog = document.createElement("div");
+    wrapDialog.className = "pdp-wrap-dialog";
+    wrapDialog.id = "pdpWrapDialog";
+    wrapDialog.hidden = true;
+    wrapDialog.innerHTML = `
+      <button type="button" class="pdp-wrap-dialog__backdrop" data-wrap-close aria-label="Закрыть выбор упаковки"></button>
+      <section class="pdp-wrap-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="pdpWrapTitle" tabindex="-1">
+        <header class="pdp-wrap-dialog__head">
+          <div><p class="pdp-wrap-dialog__eyebrow">Подарочная упаковка</p><h2 id="pdpWrapTitle">Выберите оформление</h2></div>
+          <button type="button" class="pdp-wrap-dialog__close" data-wrap-close aria-label="Закрыть">×</button>
+        </header>
+        <div class="pdp-wrap-dialog__grid"></div>
+      </section>`;
+    document.body.appendChild(wrapDialog);
+    const grid = wrapDialog.querySelector(".pdp-wrap-dialog__grid");
+    grid.innerHTML = PACKAGING.map((option) => `
+      <article class="pdp-wrap-option">
+        <img src="${esc(option.image)}" alt="Упаковка «${esc(option.name)}»" loading="lazy" decoding="async">
+        <div class="pdp-wrap-option__body"><h3>${esc(option.name)}</h3><p>Подарочная бумага и лента</p><strong>+ ${formatPrice(PACKAGING_PRICE)}</strong>
+          <button type="button" data-wrap-option="${esc(option.id)}">Выбрать</button></div>
+      </article>`).join("");
+    wrapOpen.addEventListener("click", () => {
+      wrapDialog.hidden = false;
+      document.body.classList.add("pdp-wrap-open");
+      wrapDialog.querySelector(".pdp-wrap-dialog__panel")?.focus();
+    });
+    wrapDialog.addEventListener("click", (event) => {
+      if (event.target.closest("[data-wrap-close]")) closePackagingDialog();
+      const button = event.target.closest("[data-wrap-option]");
+      if (!button) return;
+      selectedPackaging = PACKAGING.find((option) => option.id === button.dataset.wrapOption) || null;
+      if (selectedPackaging) {
+        wrapSelected.textContent = `Выбрано: ${selectedPackaging.name} · + ${formatPrice(PACKAGING_PRICE)}`;
+        wrapOpen.classList.add("is-selected");
+      }
+      updatePriceDisplay();
+      closePackagingDialog();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && wrapDialog && !wrapDialog.hidden) closePackagingDialog();
+    });
+  }
+
+  function closePackagingDialog() {
+    if (!wrapDialog) return;
+    wrapDialog.hidden = true;
+    document.body.classList.remove("pdp-wrap-open");
+    wrapOpen?.focus();
   }
 
   function renderSimilar() {
@@ -948,6 +1019,7 @@
       return;
     }
 
+    initPackagingPicker();
     renderProduct();
     /* Цель: просмотр карточки товара (только для реально найденного товара). */
     if (window.palomaGoal) window.palomaGoal("view_product");

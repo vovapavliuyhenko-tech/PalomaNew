@@ -53,8 +53,10 @@
      строку лучше убрать. Сейчас пусто: правки 30.09.2026 перенесены в базу. */
   var PRODUCT_OVERRIDES = {
     p1791800000032: { price: 3950 },
-    p1791800000033: { price: 3950 },
-    p1791800000034: { price: 3950 },
+    p1791800000030: { image: "images/paloma/catalog/amaryllis-img_1078.webp" },
+    p1791800000033: { price: 3950, image: "images/paloma/catalog/amaryllis-img_0936.webp", imageHover: "images/paloma/catalog/amaryllis-img_1047.webp" },
+    p1791800000034: { price: 3950, image: "images/paloma/catalog/amaryllis-img_0935.webp", imageHover: "images/paloma/catalog/amaryllis-img_1046.webp" },
+    p1791800000035: { image: "images/paloma/catalog/amaryllis-img_1048.webp" },
     acc31: { categories: ["vases"] },
     acc39: { categories: ["vases"] },
   };
@@ -62,7 +64,7 @@
   /* Сняты с продажи (по просьбе владельца). Убираем из любого списка —
      из базы, из запасного каталога и из кэша браузера. */
   var HIDDEN_IDS = {
-    p1791800000030: 1, p1791800000031: 1, p1791800000035: 1, /* амариллисы сняты с продажи */
+    p1791800000031: 1,
     acc40: 1, p1791800000026: 1, p1791800000019: 1,
     p1791800000022: 1, p1791800000023: 1, p1791800000024: 1,
     m10: 1, w2: 1, /* Жёлтые гладиолусы, Классический Гладиолус — 29.10.2026 */
@@ -144,6 +146,15 @@
       list.forEach(function (p) { if (p) haveNy[p.id] = 1; });
       BUILT_IN.forEach(function (p) {
         if (p && /^(?:ny(?:\d+|-paloma-[a-z0-9-]+)|p17973504001(?:0\d|1[0-7]))$/.test(p.id) && !haveNy[p.id] && !HIDDEN_IDS[p.id]) list.push(p);
+      });
+    }
+    /* Амариллисы с новыми фотографиями добавлены в локальный каталог; пока
+       их нет в API, сохраняем их в витрине и поверх старых записей API. */
+    if (BUILT_IN.length) {
+      var haveAmaryllis = {};
+      list.forEach(function (p) { if (p) haveAmaryllis[p.id] = 1; });
+      BUILT_IN.forEach(function (p) {
+        if (p && Array.isArray(p.categories) && p.categories.indexOf("amaryllis") >= 0 && !haveAmaryllis[p.id] && !HIDDEN_IDS[p.id]) list.push(p);
       });
     }
     list = list.map(function (p) {
