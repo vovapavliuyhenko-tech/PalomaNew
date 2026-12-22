@@ -74,7 +74,7 @@
      Механика та же — .ea-panel на телефоне relative/height:auto, у медиа
      задана высота (72/62vh), поэтому sticky пиннит его, а непрозрачный текст
      проезжает сверху. */
-  #ea-home-hero .ea-hero__left,
+  :is(#ea-home-hero, #circus) .ea-hero__left,
   #ea-home-philo .ea-philo__media {
     position: sticky !important;
     top: 0 !important;
@@ -83,7 +83,7 @@
   /* в philo медиа в DOM идёт после текста — поднимаем его наверх */
   #ea-home-philo .ea-philo__media { order: -1 !important; }
 
-  #ea-home-hero .ea-hero__right,
+  :is(#ea-home-hero, #circus) .ea-hero__right,
   #ea-home-philo .ea-philo__text {
     position: relative;
     z-index: 3;
@@ -93,9 +93,9 @@
     box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.12);
   }
   #ea-home-philo .ea-philo__text { border-bottom: none !important; }
-  #ea-home-hero.ea-panel,
+  :is(#ea-home-hero, #circus).ea-panel,
   #ea-home-philo.ea-panel,
-  #ea-home-hero .ea-hero__left { overflow: visible !important; }
+  :is(#ea-home-hero, #circus) .ea-hero__left { overflow: visible !important; }
 
   /* ─── ОФОРМЛЕНИЕ (event-decoration): единый эффект наложения на трёх блоках —
      hero (#top), «философия» (#philosophy) и «Оформить событие» (#contact).

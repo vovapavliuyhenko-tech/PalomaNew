@@ -73,8 +73,8 @@
   .ea-philo .ea-eyebrow { font-size: 18px !important; }
   .ea-philo__p { font-size: 12px !important; line-height: 1.6 !important; }
   /* Блоки «Оформляем…» и «Философия» — прежней высоты, текст по центру */
-  #ea-home-hero .ea-hero__right { min-height: 500px; display: flex; flex-direction: column; justify-content: space-between; }
-  #ea-home-hero .ea-hero__mid { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+  :is(#ea-home-hero, #circus) .ea-hero__right { min-height: 500px; display: flex; flex-direction: column; justify-content: space-between; }
+  :is(#ea-home-hero, #circus) .ea-hero__mid { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
   #ea-home-philo .ea-philo__text { min-height: 500px; display: flex; flex-direction: column; justify-content: flex-start; padding: 34px 36px 48.72px !important; }
   #ea-home-philo .ea-philo__p { text-align: center !important; }
   /* Как в блоке выше: надпись сверху, заголовок с текстом посередине, логотип внизу */
