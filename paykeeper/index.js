@@ -20,7 +20,7 @@ const crypto = require("crypto");
 
 /* Дата сборки архива. Видна в ?a=ping — по ней проверяют, что в облако
    загрузился именно свежий paloma-pay.zip, а не старый. */
-const BUILD = "orders-standby-v2";
+const BUILD = "orders-paykeeper-v3";
 
 /* ── настройки из переменных окружения функции ── */
 const PK_SERVER = (process.env.PK_SERVER || "https://paloma.server.paykeeper.ru").replace(/\/+$/, "");
@@ -903,13 +903,21 @@ async function createInvoice(body, origin) {
     console.error("[crm] pending save skipped", e && e.message);
   }
 
-  const tokenRes = await pkFetch("/info/settings/token/", {
-    headers: { Authorization: AUTH },
-  }, 10000);
-  const tokenJson = await tokenRes.json().catch(() => ({}));
-  const token = tokenJson && tokenJson.token;
-  if (!tokenRes.ok || !token) {
-    console.error("[paykeeper] token failed", tokenRes.status, JSON.stringify(tokenJson));
+  // Получение токена не создаёт счёт. Повторяем только этот шаг.
+  let token;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await pkFetch("/info/settings/token/", { headers: { Authorization: AUTH } }, 4000);
+      if (res.ok) token = (await res.json())?.token;
+      if (token) break;
+      console.error("[paykeeper] token", orderId, attempt, res.status);
+      if (res.status >= 400 && res.status < 500) break;
+    } catch (e) {
+      console.error("[paykeeper] token", orderId, attempt, e.cause?.code || e.name);
+    }
+  }
+  if (!token) {
+    if (reservation) await require("./marking").cancelOrderRelease(orderId, "token failed");
     return reply(502, { error: "PayKeeper не выдал токен" }, origin);
   }
 
@@ -926,7 +934,9 @@ async function createInvoice(body, origin) {
   if (body.email) form.set("client_email", String(body.email).slice(0, 128));
   if (body.phone) form.set("client_phone", String(body.phone).replace(/\D/g, "").slice(0, 16));
 
-  const invRes = await pkFetch("/change/invoice/preview/", {
+  let invRes, invJson;
+  try {
+    invRes = await pkFetch("/change/invoice/preview/", {
     method: "POST",
     headers: {
       Authorization: AUTH,
@@ -934,7 +944,14 @@ async function createInvoice(body, origin) {
     },
     body: form.toString(),
   }, 12000);
-  const invJson = await invRes.json().catch(() => ({}));
+    invJson = await invRes.json();
+    if (invRes.status >= 500 || !invJson || (!invJson.invoice_id && !invJson.msg)) {
+      throw new Error("UnconfirmedInvoice");
+    }
+  } catch (e) {
+    console.error("[paykeeper] invoice uncertain", orderId, invRes?.status, e.cause?.code || e.name);
+    return reply(502, { invoiceUnknown: true, error: "Нет подтверждения от PayKeeper. Проверьте счёт по номеру заказа." }, origin);
+  }
   const invoiceId = invJson && invJson.invoice_id;
 
   if (!invRes.ok || !invoiceId) {

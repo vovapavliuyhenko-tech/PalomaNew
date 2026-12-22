@@ -1435,6 +1435,7 @@
     /* Обрыв связи на телефоне (Safari пишет «Load failed», Chrome — «Failed
        to fetch») — повторяем запрос до двух раз с паузой, прежде чем считать,
        что оплата не создалась. Ответ сервера с ошибкой не повторяем. */
+    let invoiceUnknown = false;
     const sendCreate = async (payload) => {
       for (let attempt = 0; ; attempt++) {
         const ctrl = typeof AbortController === "function" ? new AbortController() : null;
@@ -1490,6 +1491,7 @@
         data = await res.json().catch(() => ({}));
       }
       if (!res.ok || !data.paymentUrl) {
+        invoiceUnknown = !split && (data.invoiceUnknown || res.status === 500 || res.status === 409);
         throw new Error(data.error || "Не удалось создать оплату");
       }
 
@@ -1506,9 +1508,10 @@
       let delivered = false;
       try {
         delivered = await notifyManagerOfOrder(orderData, {
-          header: "❗ ЗАКАЗ БЕЗ ОПЛАТЫ — онлайн-оплата не создалась",
+          header: invoiceUnknown ? "❗ ПРОВЕРЬТЕ СЧЁТ В PAYKEEPER" : "❗ ЗАКАЗ БЕЗ ОПЛАТЫ — онлайн-оплата не создалась",
           note:
-            (split ? "Клиент выбрал Яндекс Сплит, но заказ в Яндекс Пэй не создался.\n"
+            (invoiceUnknown ? "До повторного выставления счёта проверьте статус по номеру заказа.\n"
+              : split ? "Клиент выбрал Яндекс Сплит, но заказ в Яндекс Пэй не создался.\n"
               : "Клиент выбрал оплату картой, но счёт не выставился.\n") +
             "Причина: " + reason + "\n" +
             "СВЯЖИТЕСЬ С КЛИЕНТОМ и согласуйте оплату.",

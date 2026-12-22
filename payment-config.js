@@ -48,6 +48,8 @@ window.palomaFetch = function (query, init) {
   if (main && !mainDown) list.push({ url: main, ms: backup ? 7000 : 60000, main: true });
   if (backup) list.push({ url: backup, ms: 15000 });
   if (main && mainDown) list.push({ url: main, ms: 15000, main: true });
+  // Не обрываем создание счёта, пока банк ещё может ответить.
+  if (query === "?a=create") list.forEach(function (server) { server.ms = 32000; });
 
   function attempt(i) {
     if (i >= list.length) return Promise.reject(new Error("сервер не отвечает"));

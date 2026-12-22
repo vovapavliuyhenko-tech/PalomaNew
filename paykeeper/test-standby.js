@@ -62,8 +62,20 @@ async function post(orderId, price=10587) {
   const list=await require("./crm").list();
   assert.equal(list.orders.length,2);
   assert.ok(list.orders.some(x=>x.kind==="online_paid"));
+  let tokens = 0;
+  global.fetch = async url => {
+    if (url.includes("preview")) {
+      invoices++;
+      throw new Error("lost response");
+    }
+    if (!tokens++) throw new Error("connection reset");
+    return Response.json({token:"test"});
+  };
+  assert.ok((await post("ORD-TEST04")).invoiceUnknown);
+  assert.ok((await post("ORD-TEST04")).error);
+  assert.equal(tokens,2);
   offline.add("reserve");
   assert.equal((await post("ORD-TEST03-R1")).retryStandby,false);
-  assert.equal(invoices,2);
+  assert.equal(invoices,3);
   console.log("OK");
 })().catch(err=>{console.error(err);process.exitCode=1;});
