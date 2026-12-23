@@ -155,7 +155,7 @@
       var haveAmaryllis = {};
       list.forEach(function (p) { if (p) haveAmaryllis[p.id] = 1; });
       BUILT_IN.forEach(function (p) {
-        if (p && Array.isArray(p.categories) && p.categories.indexOf("amaryllis") >= 0 && !haveAmaryllis[p.id] && !HIDDEN_IDS[p.id]) list.push(p);
+        if (p && Array.isArray(p.categories) && p.categories.some(function (cat) { return cat === "amaryllis" || cat === "packaging"; }) && !haveAmaryllis[p.id] && !HIDDEN_IDS[p.id]) list.push(p);
       });
     }
     list = list.map(function (p) {

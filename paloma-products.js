@@ -8001,5 +8001,205 @@ window.PALOMA_PRODUCTS = [
       "amaryllis",
       "season"
     ]
+  },
+  {
+    "id": "gift-wrap-magic",
+    "slug": "upakovka-magic",
+    "name": "Подарочная упаковка «Волшебный мир»",
+    "desc": "Один лист подарочной бумаги с рисунком «Волшебный мир».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1033.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-winter-music",
+    "slug": "upakovka-winter-music",
+    "name": "Подарочная упаковка «Музыка зимы»",
+    "desc": "Один лист подарочной бумаги с рисунком «Музыка зимы».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1034.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-city",
+    "slug": "upakovka-city",
+    "name": "Подарочная упаковка «Городские истории»",
+    "desc": "Один лист подарочной бумаги с рисунком «Городские истории».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1042.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-sweet",
+    "slug": "upakovka-sweet",
+    "name": "Подарочная упаковка «Сладкий Новый год»",
+    "desc": "Один лист подарочной бумаги с рисунком «Сладкий Новый год».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1035.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-winter-tale",
+    "slug": "upakovka-winter-tale",
+    "name": "Подарочная упаковка «Зимняя сказка»",
+    "desc": "Один лист подарочной бумаги с рисунком «Зимняя сказка».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1036.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-circus",
+    "slug": "upakovka-circus",
+    "name": "Подарочная упаковка «Цирк»",
+    "desc": "Один лист подарочной бумаги с рисунком «Цирк».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1037.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-new-year-plans",
+    "slug": "upakovka-new-year-plans",
+    "name": "Подарочная упаковка «Новогодние планы»",
+    "desc": "Один лист подарочной бумаги с рисунком «Новогодние планы».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1038.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-home-stories",
+    "slug": "upakovka-home-stories",
+    "name": "Подарочная упаковка «Домашние истории»",
+    "desc": "Один лист подарочной бумаги с рисунком «Домашние истории».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1039.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-feast",
+    "slug": "upakovka-feast",
+    "name": "Подарочная упаковка «Праздничный стол»",
+    "desc": "Один лист подарочной бумаги с рисунком «Праздничный стол».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1041.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "gift-wrap-snowmen",
+    "slug": "upakovka-snowmen",
+    "name": "Подарочная упаковка «Снеговики»",
+    "desc": "Один лист подарочной бумаги с рисунком «Снеговики».",
+    "composition": "Подарочная бумага, 1 лист",
+    "image": "images/paloma/catalog/gift-wrap-img_1040.webp",
+    "price": 350,
+    "active": true,
+    "categories": [
+      "packaging"
+    ],
+    "sizes": [
+      {
+        "code": "one",
+        "label": "1 лист",
+        "priceDelta": 0
+      }
+    ]
   }
 ];

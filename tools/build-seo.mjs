@@ -51,10 +51,10 @@ async function loadProducts() {
         console.log("товары из", base, d.products.length);
         const ctx = { window: {} };
         vm.runInNewContext(read("paloma-products.js"), ctx);
-        const localAmaryllis = (ctx.window.PALOMA_PRODUCTS || []).filter((p) =>
-          Array.isArray(p.categories) && p.categories.includes("amaryllis"),
+        const localProducts = (ctx.window.PALOMA_PRODUCTS || []).filter((p) =>
+          Array.isArray(p.categories) && p.categories.some((category) => category === "amaryllis" || category === "packaging"),
         );
-        const localById = new Map(localAmaryllis.map((p) => [p.id, p]));
+        const localById = new Map(localProducts.map((p) => [p.id, p]));
         const seen = new Set();
         const merged = d.products.map((p) => {
           const local = localById.get(p.id);
@@ -62,7 +62,7 @@ async function loadProducts() {
           seen.add(p.id);
           return { ...p, ...local };
         });
-        localAmaryllis.forEach((p) => { if (!seen.has(p.id)) merged.push(p); });
+        localProducts.forEach((p) => { if (!seen.has(p.id)) merged.push(p); });
         return merged;
       }
     } catch (e) { console.log("нет ответа", base, e.message); }
@@ -79,6 +79,7 @@ const CATS = {
   authors: { label: "Авторские букеты", h1: "Авторские букеты в Новороссийске", text: "Авторские букеты флористов PALOMA: сезонные цветы, необычные сочетания и фактурная зелень. Каждый букет собирается вручную — перед отправкой пришлём фото." },
   wedding: { label: "Свадебные букеты", h1: "Свадебные букеты и букет невесты", text: "Свадебные букеты PALOMA в Новороссийске: букет невесты, бутоньерки и композиции для церемонии. Подберём цветы под платье и стиль свадьбы, согласуем детали заранее." },
   compositions: { label: "Композиции и корзины", h1: "Цветочные композиции и корзины", text: "Цветочные корзины и композиции PALOMA — подарок, который не нужно ставить в вазу. Хризантемы, гортензии, розы и сезонные цветы с доставкой по Новороссийску." },
+  packaging: { label: "Упаковка", h1: "Подарочная упаковка", text: "Подарочная бумага PALOMA. Каждый вариант можно заказать отдельно по 350 ₽ за лист." },
   vases: { label: "Вазы и подарки", h1: "Вазы и подарки к букету", text: "Дизайнерские вазы, шоколад и подарки к букету в PALOMA. Добавьте к заказу вазу или сладости — доставим вместе с цветами." },
   online: { label: "Онлайн-витрина", h1: "Букеты в наличии — онлайн-витрина", text: "Онлайн-витрина PALOMA: букеты, которые можно заказать прямо сейчас с доставкой по Новороссийску, Геленджику и Анапе. Фото букета — до отправки." },
   season: { label: "Самый сезон", h1: "Новогодние подарки и амариллисы", text: "Новогодние композиции PALOMA, амариллисы в воске и открытки." },
@@ -90,7 +91,7 @@ const CATS = {
 const minPrice = (p) => (Number(p.price) || 0) + Math.min(0, ...((p.sizes || []).map((s) => s.priceDelta || 0)));
 const maxPrice = (p) => (Number(p.price) || 0) + Math.max(0, ...((p.sizes || []).map((s) => s.priceDelta || 0)));
 const cats = (p) => (Array.isArray(p.categories) ? p.categories : p.category ? [p.category] : []);
-const isGift = (p) => cats(p).length && cats(p).every((c) => c === "vases");
+const isGift = (p) => cats(p).length && cats(p).every((c) => c === "vases" || c === "packaging");
 /* не букет: амариллисы в воске, новогодние подарки — без слова «букет» в заголовке */
 const isNotBouquet = (p) => cats(p).includes("newyear") || cats(p).includes("amaryllis") || /в воске|^амариллис/i.test(p.name || "");
 const purl = (p) => `/buket/${encodeURIComponent(p.slug || p.id)}/`;
@@ -227,7 +228,7 @@ function sitemap(urls) {
 }
 
 /* Порядок «основного» типа товара для фида: сначала форма букета, вазы — последними */
-const TYPE_ORDER = ["mono", "duo", "authors", "compositions", "wedding", "amaryllis", "vases"];
+const TYPE_ORDER = ["mono", "duo", "authors", "compositions", "wedding", "amaryllis", "packaging", "vases"];
 
 /* Название для рекламы в <name> фида (ТЗ feed-ad-titles). На сайте — прежнее name.
    adTitle берём из базы; если база его ещё не отдала — из запасной копии каталога.

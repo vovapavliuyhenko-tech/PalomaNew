@@ -1019,7 +1019,10 @@
       return;
     }
 
-    initPackagingPicker();
+    const isPackaging = String(product.id).startsWith("gift-wrap-");
+    const packagingPicker = document.getElementById("pdpWrapPicker");
+    if (packagingPicker) packagingPicker.hidden = isPackaging;
+    if (!isPackaging) initPackagingPicker();
     renderProduct();
     /* Цель: просмотр карточки товара (только для реально найденного товара). */
     if (window.palomaGoal) window.palomaGoal("view_product");

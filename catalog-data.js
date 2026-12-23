@@ -8,6 +8,7 @@
 
   const CATEGORY_LABELS = {
     newyear: "Новый год",
+    packaging: "Упаковка",
     amaryllis: "Амариллисы в воске",
     online: "Онлайн-витрина",
     season: "Самый сезон",
