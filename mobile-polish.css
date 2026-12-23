@@ -368,6 +368,10 @@
   }
 }
 
+@media (min-width: 769px) {
+  #categories .home-categories__item--mobile { display: none; }
+}
+
 @media (max-width: 600px) {
 
   /* ─── ГЛАВНАЯ ─────────────────────────────────────────── */
