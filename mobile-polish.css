@@ -35,7 +35,19 @@
 /* ─── КОФЕЙНЯ: блоки «Лимонады», «Десерты», «Кофе на дом» ───
    Фото/видео «прилипает» сверху, а текстовая карточка со скруглённым
    верхом НАПЛЫВАЕТ ПОВЕРХ него при скролле (как шторки на ПК). */
+#circus .circus-cta-short { display: none; }
+
 @media (max-width: 900px) {
+  #circus > .ea-hero__left { order: -1; }
+  #circus .circus-cta-full { display: none; }
+  #circus .circus-cta-short { display: inline; }
+  #circus .ea-hero__right .ea-btn {
+    padding-inline: 12px;
+    gap: 8px;
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  #circus .ea-hero__btn-txt { white-space: nowrap; }
+  #circus .ea-btn svg { flex-shrink: 0; }
   /* фото/видео прилипает к верху и остаётся, пока листаем секцию */
   #cf-lemon .cf-hero__left,
   #cf-sweet .cf-hero__left,
