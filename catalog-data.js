@@ -10,6 +10,7 @@
     newyear: "Новый год",
     packaging: "Упаковка",
     amaryllis: "Амариллисы в воске",
+    packaging: "Упаковка",
     online: "Онлайн-витрина",
     season: "Самый сезон",
     bestsellers: "Бестселлеры",
