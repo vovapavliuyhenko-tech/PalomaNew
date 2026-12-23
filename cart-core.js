@@ -83,7 +83,23 @@ window.PalomaCart = (function () {
   function getItems() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return Array.isArray(raw) ? raw : [];
+      if (!Array.isArray(raw)) return [];
+      for (const item of raw) {
+        const id = String(item?.id || "");
+        const wrapped = id.includes("-wrap-");
+        if (/^(p179180000003[0-5]|amaryllis-(white|blue|gold|ribbon))(-|$)/.test(id)) {
+          item.price = 3950 + (wrapped ? 350 : 0);
+          if (id.startsWith("p1791800000033")) item.name = "Амариллис в воске «С розовым бантом»";
+        }
+        if (wrapped && Array.isArray(item.addons)) {
+          item.addons = item.addons.map(label => {
+            if (!/^Упаковка «.*» \(\+200/.test(label)) return label;
+            if (!/^(p179180000003[0-5]|amaryllis-)/.test(id)) item.price = Number(item.price) + 150;
+            return label.replace("» (+200", "», 1 лист (+350");
+          });
+        }
+      }
+      return raw;
     } catch {
       return [];
     }

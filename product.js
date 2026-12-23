@@ -44,14 +44,14 @@
     {
       id: "addon-gift-wrap",
       name: "Подарочная упаковка",
-      price: 200,
+      price: 350,
       placeholderBg: "linear-gradient(135deg,#d4c8b8,#8a7860)",
       image: "",
       category: "vases",
     },
   ];
 
-  const PACKAGING_PRICE = 200;
+  const PACKAGING_PRICE = 350;
   const PACKAGING = [
     ["magic", "Волшебный мир", "gift-wrap-img_1033.webp"],
     ["winter-music", "Музыка зимы", "gift-wrap-img_1034.webp"],
@@ -884,7 +884,7 @@
 
   function collectExtras() {
     const extras = [];
-    if (selectedPackaging) extras.push(`Упаковка «${selectedPackaging.name}» (+${formatPrice(PACKAGING_PRICE)})`);
+    if (selectedPackaging) extras.push(`Упаковка «${selectedPackaging.name}», 1 лист (+${formatPrice(PACKAGING_PRICE)})`);
     extras.push(fulfillMode === "pickup" ? "Самовывоз" : "Доставка");
     if (deliveryDate && deliveryDate.value) {
       extras.push("Дата: " + deliveryDate.value);
@@ -921,7 +921,7 @@
     grid.innerHTML = PACKAGING.map((option) => `
       <article class="pdp-wrap-option">
         <img src="${esc(option.image)}" alt="Упаковка «${esc(option.name)}»" loading="lazy" decoding="async">
-        <div class="pdp-wrap-option__body"><h3>${esc(option.name)}</h3><p>Подарочная бумага и лента</p><strong>+ ${formatPrice(PACKAGING_PRICE)}</strong>
+        <div class="pdp-wrap-option__body"><h3>${esc(option.name)}</h3><p>1 лист бумаги и лента</p><strong>+ ${formatPrice(PACKAGING_PRICE)}</strong>
           <button type="button" data-wrap-option="${esc(option.id)}">Выбрать</button></div>
       </article>`).join("");
     wrapOpen.addEventListener("click", () => {

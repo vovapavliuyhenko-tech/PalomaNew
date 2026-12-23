@@ -53,10 +53,10 @@
      строку лучше убрать. Сейчас пусто: правки 30.09.2026 перенесены в базу. */
   var PRODUCT_OVERRIDES = {
     p1791800000032: { price: 3950 },
-    p1791800000030: { image: "images/paloma/catalog/amaryllis-img_1078.webp" },
-    p1791800000033: { price: 3950, image: "images/paloma/catalog/amaryllis-img_0936.webp", imageHover: "images/paloma/catalog/amaryllis-img_1047.webp" },
+    p1791800000030: { price: 3950, image: "images/paloma/catalog/amaryllis-img_1078.webp" },
+    p1791800000033: { name: "Амариллис в воске «С розовым бантом»", adTitle: "Амариллис в воске «С розовым бантом»", desc: "Амариллис в белом воске с розовым атласным бантом и жемчужинами. Не требует полива.", price: 3950, image: "images/paloma/catalog/amaryllis-img_0936.webp", imageHover: null },
     p1791800000034: { price: 3950, image: "images/paloma/catalog/amaryllis-img_0935.webp", imageHover: "images/paloma/catalog/amaryllis-img_1046.webp" },
-    p1791800000035: { image: "images/paloma/catalog/amaryllis-img_1048.webp" },
+    p1791800000035: { price: 3950, image: "images/paloma/catalog/amaryllis-img_1048.webp" },
     acc31: { categories: ["vases"] },
     acc39: { categories: ["vases"] },
   };
@@ -93,6 +93,7 @@
       }
       var extra = p && PINNED_CATEGORIES[p.id];
       var over = p && PRODUCT_OVERRIDES[p.id];
+      if (p && (p.categories || []).includes("amaryllis")) over = Object.assign({}, over, {price: 3950});
       if (!extra && !over) return p;
       var copy = {};
       for (var k in p) copy[k] = p[k];
@@ -188,7 +189,7 @@
   var SHOWCASE_CAT = "online";
   var SHOWCASE_TITLE = "Что подарить на Новый год";
   var SHOWCASE_LINK = "catalog.html?cat=season";
-  var SHOWCASE_MAX = 12;
+  var SHOWCASE_MAX = 14;
 
   function esc(s) {
     return String(s == null ? "" : s)
